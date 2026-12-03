@@ -1,0 +1,66 @@
+{
+  "name": "@kugelblitz104/habit-tracker-data",
+  "version": "0.1.0",
+  "description": "Platform-neutral data layer (generated API client, query hooks, KPI maths) shared by the Habit Tracker web and mobile apps.",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kugelblitz104/habit-tracker-data.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "exports": {
+    "./api": {
+      "types": "./dist/api/index.d.ts",
+      "default": "./dist/api/index.js"
+    },
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepublishOnly": "bun run build",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "generate-api": "openapi --input http://localhost:8080/openapi.json --output ./src/api --client axios",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "^5.80.0",
+    "axios": "^1.9.0",
+    "react": ">=19"
+  },
+  "devDependencies": {
+    "@tanstack/react-query": "5.80.5",
+    "@types/node": "^20",
+    "@types/react": "^19.1.2",
+    "axios": "^1.9.0",
+    "openapi-typescript-codegen": "^0.29.0",
+    "prettier": "3.9.6",
+    "react": "^19.1.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.7"
+  },
+  "prettier": {
+    "arrowParens": "always",
+    "bracketSpacing": true,
+    "endOfLine": "lf",
+    "jsxSingleQuote": true,
+    "printWidth": 100,
+    "quoteProps": "as-needed",
+    "semi": true,
+    "singleQuote": true,
+    "tabWidth": 4,
+    "trailingComma": "none",
+    "useTabs": false
+  }
+}

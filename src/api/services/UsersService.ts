@@ -1,0 +1,179 @@
+/* generated using openapi-typescript-codegen -- do not edit */
+/* istanbul ignore file */
+/* tslint:disable */
+/* eslint-disable */
+import type { UserCreate } from '../models/UserCreate';
+import type { UserList } from '../models/UserList';
+import type { UserRead } from '../models/UserRead';
+import type { UserUpdate } from '../models/UserUpdate';
+import type { CancelablePromise } from '../core/CancelablePromise';
+import { OpenAPI } from '../core/OpenAPI';
+import { request as __request } from '../core/request';
+export class UsersService {
+    /**
+     * List all users
+     * Get a paginated list of all users in the system.
+     * Regular users can only see their own account.
+     * Admins can see all users.
+     *
+     * - **limit**: Maximum number of users to return (default: 5, max: 100)
+     * - **offset**: Number of users to skip (default: 0)
+     *
+     * Returns a list of users with pagination metadata including total count.
+     * @param limit Maximum number of users to return (1-100)
+     * @param offset Number of users to skip
+     * @returns UserList Successful Response
+     * @throws ApiError
+     */
+    public static listUsersUsersGet(
+        limit: number = 5,
+        offset?: number,
+    ): CancelablePromise<UserList> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/users/',
+            query: {
+                'limit': limit,
+                'offset': offset,
+            },
+            errors: {
+                404: `Not found`,
+                422: `Validation Error`,
+            },
+        });
+    }
+    /**
+     * Get current authenticated user
+     * Retrieve the currently authenticated user's details.
+     * @returns UserRead Successful Response
+     * @throws ApiError
+     */
+    public static readCurrentUserUsersMeGet(): CancelablePromise<UserRead> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/users/me',
+            errors: {
+                404: `Not found`,
+            },
+        });
+    }
+    /**
+     * Get a user by ID
+     * Retrieve a specific user by their ID.
+     *
+     * - **user_id**: The unique identifier of the user to retrieve
+     * @param userId
+     * @returns UserRead Successful Response
+     * @throws ApiError
+     */
+    public static readUserUsersUserIdGet(
+        userId: number,
+    ): CancelablePromise<UserRead> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/users/{user_id}',
+            path: {
+                'user_id': userId,
+            },
+            errors: {
+                404: `Not found`,
+                422: `Validation Error`,
+            },
+        });
+    }
+    /**
+     * Replace a user (full update)
+     * Replace all fields of an existing user. All fields must be provided.
+     *
+     * This performs a full replacement of the user resource.
+     * Use PATCH if you want to update only specific fields.
+     *
+     * - **user_id**: The unique identifier of the user to update
+     * @param userId
+     * @param requestBody
+     * @returns UserRead Successful Response
+     * @throws ApiError
+     */
+    public static updateUserUsersUserIdPut(
+        userId: number,
+        requestBody: UserCreate,
+    ): CancelablePromise<UserRead> {
+        return __request(OpenAPI, {
+            method: 'PUT',
+            url: '/users/{user_id}',
+            path: {
+                'user_id': userId,
+            },
+            body: requestBody,
+            mediaType: 'application/json',
+            errors: {
+                404: `Not found`,
+                422: `Validation Error`,
+            },
+        });
+    }
+    /**
+     * Update a user (partial update)
+     * Update specific fields of an existing user. Only provided fields will be updated.
+     *
+     * This performs a partial update of the user resource.
+     * Use PUT if you want to replace the entire resource.
+     *
+     * - **user_id**: The unique identifier of the user to update
+     *
+     * You can update any combination of these fields:
+     * - **username**: Unique username for the user
+     * - **first_name**: User's first name
+     * - **last_name**: User's last name
+     * - **email**: User's email address
+     * - **plaintext_password**: New password for the user
+     * @param userId
+     * @param requestBody
+     * @returns UserRead Successful Response
+     * @throws ApiError
+     */
+    public static patchUserUsersUserIdPatch(
+        userId: number,
+        requestBody: UserUpdate,
+    ): CancelablePromise<UserRead> {
+        return __request(OpenAPI, {
+            method: 'PATCH',
+            url: '/users/{user_id}',
+            path: {
+                'user_id': userId,
+            },
+            body: requestBody,
+            mediaType: 'application/json',
+            errors: {
+                404: `Not found`,
+                422: `Validation Error`,
+            },
+        });
+    }
+    /**
+     * Delete a user
+     * Delete a user by their ID.
+     *
+     * - **user_id**: The unique identifier of the user to delete
+     *
+     * This action cannot be undone.
+     * @param userId
+     * @returns any Successful Response
+     * @throws ApiError
+     */
+    public static deleteUserUsersUserIdDelete(
+        userId: number,
+    ): CancelablePromise<any> {
+        return __request(OpenAPI, {
+            method: 'DELETE',
+            url: '/users/{user_id}',
+            path: {
+                'user_id': userId,
+            },
+            errors: {
+                404: `Not found`,
+                422: `Validation Error`,
+            },
+        });
+    }
+}
