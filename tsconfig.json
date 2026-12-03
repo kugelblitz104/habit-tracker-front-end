@@ -2,14 +2,6 @@
     "extends": "expo/tsconfig.base",
     "compilerOptions": {
         "strict": true,
-        "noUncheckedIndexedAccess": true,
-        "paths": {
-            "@/*": ["../habit-tracker-front-end/src/*"],
-            "@tanstack/react-query": ["./node_modules/@tanstack/react-query"],
-            "react": ["./node_modules/@types/react"],
-            "react/*": ["./node_modules/@types/react/*"],
-            "axios": ["./node_modules/axios"],
-            "lucide-react": ["./node_modules/lucide-react-native"]
-        }
+        "noUncheckedIndexedAccess": true
     }
 }

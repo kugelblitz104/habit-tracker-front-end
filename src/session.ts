@@ -1,6 +1,6 @@
-import { OpenAPI } from '@/api';
-import { Login } from '@/features/auth/api/login';
-import { isTokenExpired } from '@/lib/token-utils';
+import { OpenAPI } from '@kugelblitz104/habit-tracker-data/api';
+import { Login } from '@kugelblitz104/habit-tracker-data/features/auth/api/login';
+import { isTokenExpired } from '@kugelblitz104/habit-tracker-data/lib/token-utils';
 import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
 

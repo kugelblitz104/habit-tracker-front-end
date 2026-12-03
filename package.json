@@ -4,6 +4,7 @@
   "main": "index.ts",
   "dependencies": {
     "@expo/metro-runtime": "~58.0.18",
+    "@kugelblitz104/habit-tracker-data": "^0.1.0",
     "@tanstack/react-query": "^5.108.4",
     "axios": "^1.22.0",
     "expo": "~58.1.1",

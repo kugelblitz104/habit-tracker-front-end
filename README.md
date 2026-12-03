@@ -2,12 +2,12 @@
 
 Expo (React Native) client for the `habit-tracker` backend.
 
-The data layer is imported from the sibling `habit-tracker-front-end/src` through the `@/`
-alias (`metro.config.js` at runtime, `tsconfig.json` for types), so both repos must be
-checked out side by side. Packages those shared files import resolve from this app's
-`node_modules`.
+The data layer (API client, query hooks, KPI maths) comes from the private package
+`@kugelblitz104/habit-tracker-data` on GitHub Packages, shared with the web app. `.npmrc`
+reads a personal access token with `read:packages` from `GITHUB_TOKEN`.
 
 ```bash
+export GITHUB_TOKEN=<token with read:packages>
 bun install
 bun run android      # or: bun run web
 bunx tsc --noEmit
