@@ -19,19 +19,10 @@ import {
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { router, Stack } from 'expo-router';
 import type { ReactNode } from 'react';
-import {
-    ActivityIndicator,
-    Alert,
-    Pressable,
-    RefreshControl,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View
-} from 'react-native';
+import { Alert, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useApp } from './app-context';
-import { Dot, formStyles } from './form-ui';
+import { Dot, formStyles, LoadState } from './form-ui';
 import { HabitCalendar } from './habit-calendar';
 import { colors } from './theme';
 import { useHabit } from './use-habit';
@@ -46,17 +37,7 @@ const shortDate = (value: string) =>
 export const HabitDetail = ({ habitId }: { habitId: number }) => {
     const query = useHabit(habitId);
     if (query.data) return <Detail habit={query.data} />;
-    return (
-        <View style={formStyles.placeholder}>
-            {query.error ? (
-                <Text style={formStyles.error}>
-                    {apiErrorMessage(query.error, 'Could not load this habit')}
-                </Text>
-            ) : (
-                <ActivityIndicator color={colors.text} />
-            )}
-        </View>
-    );
+    return <LoadState error={query.error} fallback='Could not load this habit' />;
 };
 
 const Detail = ({ habit }: { habit: HabitRead }) => {

@@ -13,6 +13,9 @@ type DateFieldProps = {
     /** `YYYY-MM-DD` or `HH:MM[:SS]`; empty when unset. */
     value: string;
     onChange: (value: string) => void;
+    maximumDate?: Date;
+    /** Hides the clear button. */
+    required?: boolean;
 };
 
 const toDate = (mode: 'date' | 'time', value: string): Date => {
@@ -42,13 +45,25 @@ const display = (mode: 'date' | 'time', value: string): string =>
           });
 
 /** A date or time that opens the system picker, with a button to clear it. */
-export const DateField = ({ label, mode, value, onChange }: DateFieldProps) => {
+export const DateField = ({
+    label,
+    mode,
+    value,
+    onChange,
+    maximumDate,
+    required
+}: DateFieldProps) => {
     const [open, setOpen] = useState(false);
     const pick = (_event: unknown, date: Date) => onChange(fromDate(mode, date));
 
     const show = () => {
         if (Platform.OS === 'android') {
-            DateTimePickerAndroid.open({ value: toDate(mode, value), mode, onValueChange: pick });
+            DateTimePickerAndroid.open({
+                value: toDate(mode, value),
+                mode,
+                maximumDate,
+                onValueChange: pick
+            });
         } else {
             setOpen(!open);
         }
@@ -67,7 +82,7 @@ export const DateField = ({ label, mode, value, onChange }: DateFieldProps) => {
                         {value ? display(mode, value) : label}
                     </Text>
                 </Pressable>
-                {value !== '' && (
+                {value !== '' && !required && (
                     <Pressable
                         accessibilityRole='button'
                         accessibilityLabel={`Clear ${label.toLowerCase()}`}
@@ -82,6 +97,7 @@ export const DateField = ({ label, mode, value, onChange }: DateFieldProps) => {
                 <DateTimePicker
                     value={toDate(mode, value)}
                     mode={mode}
+                    maximumDate={maximumDate}
                     display='spinner'
                     themeVariant='dark'
                     onValueChange={pick}

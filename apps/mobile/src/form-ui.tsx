@@ -1,15 +1,18 @@
 import { router, Stack, usePreventRemove } from 'expo-router';
 import type { ReactNode } from 'react';
 import {
+    ActivityIndicator,
     Alert,
     KeyboardAvoidingView,
     Pressable,
     ScrollView,
     StyleSheet,
+    Switch,
     Text,
     View
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { colors } from './theme';
 
 /** Asks before leaving a screen with unsaved changes. Returns a way to leave without asking. */
@@ -85,6 +88,32 @@ export const Field = ({ label, children }: { label: string; children: ReactNode 
     </View>
 );
 
+type SwitchRowProps = { label: string; value: boolean; onChange: (value: boolean) => void };
+
+export const SwitchRow = ({ label, value, onChange }: SwitchRowProps) => (
+    <View style={styles.switchRow}>
+        <Text style={formStyles.text}>{label}</Text>
+        <Switch
+            accessibilityLabel={label}
+            value={value}
+            onValueChange={onChange}
+            trackColor={{ true: colors.accent, false: colors.border }}
+            thumbColor={colors.text}
+        />
+    </View>
+);
+
+/** Fills a screen whose record has not loaded: a spinner, or why it failed. */
+export const LoadState = ({ error, fallback }: { error: unknown; fallback: string }) => (
+    <View style={formStyles.placeholder}>
+        {error ? (
+            <Text style={formStyles.error}>{apiErrorMessage(error, fallback)}</Text>
+        ) : (
+            <ActivityIndicator color={colors.text} />
+        )}
+    </View>
+);
+
 export const Dot = ({ color }: { color: string }) => (
     <View style={[styles.dot, { backgroundColor: color }]} />
 );
@@ -148,6 +177,7 @@ const styles = StyleSheet.create({
     content: { padding: 16, gap: 16 },
     field: { gap: 6 },
     label: { color: colors.muted, fontSize: 13 },
+    switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     dot: { width: 10, height: 10, borderRadius: 5 },
     save: { color: colors.accent, fontSize: 16, fontWeight: '700' },
     disabled: { opacity: 0.4 }
