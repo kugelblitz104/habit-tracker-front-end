@@ -1,8 +1,11 @@
-import { formatHumanDuration } from '@/features/time-entries/utils/format-duration';
-import { useEntryContextName } from '@/features/time-entries/hooks/use-entry-context-name';
-import { useEntryProject } from '@/features/time-entries/hooks/use-entry-project';
+import { formatHumanDuration } from '@kugelblitz104/habit-tracker-data/features/time-entries/utils/format-duration';
+import { useEntryContextName } from '@kugelblitz104/habit-tracker-data/features/time-entries/hooks/use-entry-context-name';
+import { useEntryProject } from '@kugelblitz104/habit-tracker-data/features/time-entries/hooks/use-entry-project';
 import { useDayTimeEntries } from '@kugelblitz104/habit-tracker-data/features/journal/api/get-day-time-entries';
-import { localClockLabel, totalTimeSeconds } from '../utils/day-summary';
+import {
+    localClockLabel,
+    totalTimeSeconds
+} from '@kugelblitz104/habit-tracker-data/features/journal/utils/day-summary';
 import { DayRow, DaySection } from './day-section';
 
 type DayTimeLogProps = {

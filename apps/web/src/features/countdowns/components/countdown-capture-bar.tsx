@@ -15,7 +15,10 @@ import { toast } from 'react-toastify';
 import { markJustCreated } from '@/lib/just-created';
 import { useCreateCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/create-countdowns';
 import { useCountdownCategories } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdown-categories';
-import { parseCountdownInput, type CountdownTokenType } from '../utils/parse-countdown-input';
+import {
+    parseCountdownInput,
+    type CountdownTokenType
+} from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/parse-countdown-input';
 
 /** Accent per recognized quick-add token, painted by the highlight overlay. */
 const COUNTDOWN_TOKEN_COLORS: Record<CountdownTokenType, string> = {

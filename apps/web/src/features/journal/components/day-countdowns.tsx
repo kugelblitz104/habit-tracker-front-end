@@ -1,6 +1,6 @@
 import { useCountdownCategories } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdown-categories';
 import { useCountdowns } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdowns';
-import { countdownOccursOn } from '@/features/countdowns/utils/countdown';
+import { countdownOccursOn } from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
 import { formatCompactTime } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
 import { DayRow, DaySection } from './day-section';
 

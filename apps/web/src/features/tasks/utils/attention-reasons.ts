@@ -1,5 +1,5 @@
 import type { TaskRead } from '@kugelblitz104/habit-tracker-data/api';
-import { getCountdown } from '@/features/countdowns/utils/countdown';
+import { getCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
 import { parseLocalDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 

@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/buttons/button';
 import { useDeleteCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/delete-countdowns';
 import { useUpdateCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/update-countdowns';
 import { CountdownCard } from '@/features/countdowns/components/countdown-card';
-import type { Countdown } from '@/features/countdowns/utils/countdown';
+import type { Countdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
 import { Archive, ArchiveRestore, Pencil, Trash2 } from 'lucide-react';
 import { toast } from 'react-toastify';
 import { useJustCreated } from '@/lib/just-created';

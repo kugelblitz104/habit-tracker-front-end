@@ -2,11 +2,9 @@ import { describe, expect, it } from 'vitest';
 
 import {
     applyPastRule,
-    COUNTDOWN_GROUPS,
     countdownHero,
     countdownOccursOn,
     getCountdown,
-    groupColor,
     occurrenceLabel,
     repeatLabel,
     type Countdown
@@ -235,14 +233,6 @@ describe('repeatLabel', () => {
         // 30 March 2026 is the 5th Monday -> "last".
         expect(repeatLabel('monthly_weekday', '2026-03-30')).toBe('Monthly (last Mon)');
         expect(repeatLabel('monthly_weekday')).toBe('Monthly');
-    });
-});
-
-describe('groupColor', () => {
-    it('resolves a color for every group', () => {
-        for (const { key, color } of COUNTDOWN_GROUPS) {
-            expect(groupColor(key)).toBe(color);
-        }
     });
 });
 

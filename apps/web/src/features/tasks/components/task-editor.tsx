@@ -19,7 +19,7 @@ import { StatusControl } from './status-control';
 import { TaskReminderField } from './task-reminder-field';
 import { SubtaskSection } from './subtask-section';
 import { useTimeEntrySummary } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/get-time-entries';
-import { formatHumanDuration } from '@/features/time-entries/utils/format-duration';
+import { formatHumanDuration } from '@kugelblitz104/habit-tracker-data/features/time-entries/utils/format-duration';
 import {
     DateTimeField,
     EstimatedEffortField,

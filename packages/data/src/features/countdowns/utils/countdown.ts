@@ -1,7 +1,4 @@
-import {
-    parseLocalDate,
-    toLocalDateString
-} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { parseLocalDate, toLocalDateString } from '../../../lib/date-utils';
 
 /**
  * Time-to-due model for the Countdown surfaces. Everything derives from a
@@ -194,22 +191,13 @@ export const getCountdown = (
     return { dueMs, daysUntil, overdue, label, group, urgency, recurs };
 };
 
-/** Presentation metadata per urgency bucket — accent color + human label. */
-export const URGENCY_META: Record<CountdownUrgency, { label: string; color: string }> = {
-    overdue: { label: 'Passed', color: 'var(--color-danger)' },
-    now: { label: 'Due now', color: 'var(--color-now-accent)' },
-    soon: { label: 'This week', color: 'var(--color-soon-label)' },
-    later: { label: 'Later', color: 'var(--color-whenever-text)' },
-    past: { label: 'Past', color: 'var(--color-text-faint)' }
-};
-
 /** Section metadata for the time-grouped Countdown view, in display order. */
-export const COUNTDOWN_GROUPS: { key: CountdownGroup; label: string; color: string }[] = [
-    { key: 'overdue', label: 'Passed', color: 'var(--color-danger)' },
-    { key: 'today', label: 'Today', color: 'var(--color-now-accent)' },
-    { key: 'week', label: 'This week', color: 'var(--color-soon-label)' },
-    { key: 'later', label: 'Later', color: 'var(--color-whenever-text)' },
-    { key: 'past', label: 'Past', color: 'var(--color-text-faint)' }
+export const COUNTDOWN_GROUPS: { key: CountdownGroup; label: string }[] = [
+    { key: 'overdue', label: 'Passed' },
+    { key: 'today', label: 'Today' },
+    { key: 'week', label: 'This week' },
+    { key: 'later', label: 'Later' },
+    { key: 'past', label: 'Past' }
 ];
 
 /**
@@ -234,10 +222,6 @@ export const applyPastRule = (calc: Countdown, taskId: number | null | undefined
         urgency: 'past'
     };
 };
-
-/** Urgency accent color for a group (the hero number's color). */
-export const groupColor = (group: CountdownGroup): string =>
-    COUNTDOWN_GROUPS.find((g) => g.key === group)!.color;
 
 /**
  * The prominent hero readout for a countdown card: a big value + a small unit.

@@ -1,4 +1,4 @@
-import type { CountdownCategoryRead, CountdownRead } from '@kugelblitz104/habit-tracker-data/api';
+import type { CountdownCategoryRead, CountdownRead } from '../../../api';
 
 /** Group name shown for countdowns with no category. */
 export const UNCATEGORIZED = 'Other';
@@ -22,14 +22,6 @@ export const colorOf = (
     colorFor: Map<number, string | undefined>,
     categoryId: CountdownRead['category_id']
 ): string | undefined => (categoryId == null ? undefined : colorFor.get(categoryId));
-
-/**
- * Left-border accent for a countdown card: its group's colour, or the plain card
- * border when the countdown has no group or the group has no colour. A card
- * never carries a colour of its own, so a group's members always match.
- */
-export const cardAccent = (categoryColor: string | undefined): string =>
-    categoryColor ?? 'var(--surface-card-border)';
 
 /**
  * Category id to name, from the profile's category records. The grouped view

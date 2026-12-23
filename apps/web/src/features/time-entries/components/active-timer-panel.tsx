@@ -6,9 +6,9 @@ import { Link } from 'react-router';
 import { useActiveTimeEntry } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/get-time-entries';
 import { useEditableEntryLabel } from '../hooks/use-editable-entry-label';
 import { useElapsedSeconds } from '../hooks/use-elapsed-seconds';
-import { useEntryContextName } from '../hooks/use-entry-context-name';
+import { useEntryContextName } from '@kugelblitz104/habit-tracker-data/features/time-entries/hooks/use-entry-context-name';
 import { useStopActiveTimer } from '../hooks/use-stop-active-timer';
-import { formatClock } from '../utils/format-duration';
+import { formatClock } from '@kugelblitz104/habit-tracker-data/features/time-entries/utils/format-duration';
 
 /**
  * Compact active-timer indicator for the Today surface: shows the running

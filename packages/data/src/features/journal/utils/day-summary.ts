@@ -1,16 +1,7 @@
-import type {
-    HabitRead,
-    TaskRead,
-    TimeEntryRead,
-    TrackerRead
-} from '@kugelblitz104/habit-tracker-data/api';
-import { formatCompactTime } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
-import { isAutoSkipped } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/tracker-utils';
-import {
-    parseLocalDate,
-    parseServerDate,
-    toLocalDateString
-} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import type { HabitRead, TaskRead, TimeEntryRead, TrackerRead } from '../../../api';
+import { formatCompactTime } from '../../../features/tasks/utils/task-format';
+import { isAutoSkipped } from '../../../features/trackers/utils/tracker-utils';
+import { parseLocalDate, parseServerDate, toLocalDateString } from '../../../lib/date-utils';
 
 const pad = (value: number) => String(value).padStart(2, '0');
 

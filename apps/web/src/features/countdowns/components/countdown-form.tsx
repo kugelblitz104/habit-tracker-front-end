@@ -5,7 +5,7 @@ import {
     CountdownFormFields,
     type CountdownFormValues
 } from '@/features/countdowns/components/countdown-form-fields';
-import type { CountdownRepeat } from '@/features/countdowns/utils/countdown';
+import type { CountdownRepeat } from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 

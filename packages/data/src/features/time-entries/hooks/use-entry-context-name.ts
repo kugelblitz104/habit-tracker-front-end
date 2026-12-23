@@ -1,6 +1,6 @@
-import type { TimeEntryRead } from '@kugelblitz104/habit-tracker-data/api';
-import { useProjects } from '@kugelblitz104/habit-tracker-data/features/projects/api/get-projects';
-import { useTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
+import type { TimeEntryRead } from '../../../api';
+import { useProjects } from '../../../features/projects/api/get-projects';
+import { useTasks } from '../../../features/tasks/api/get-tasks';
 import { useMemo } from 'react';
 
 type UseEntryContextNameOptions = {
