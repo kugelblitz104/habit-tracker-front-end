@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { HabitGrid } from './src/habit-grid';
-import { restoreSession, signOut } from './src/session';
+import { keepSessionFresh, restoreSession, signOut } from './src/session';
 import { SignIn } from './src/sign-in';
 import { colors } from './src/theme';
 
@@ -14,15 +14,16 @@ const queryClient = createQueryClient();
 export default function App() {
     const [signedIn, setSignedIn] = useState<boolean | null>(null);
 
-    useEffect(() => {
-        restoreSession().then(setSignedIn);
-    }, []);
-
     const handleSignOut = async () => {
         await signOut();
         queryClient.clear();
         setSignedIn(false);
     };
+
+    useEffect(() => {
+        restoreSession().then(setSignedIn);
+        return keepSessionFresh(handleSignOut);
+    }, []);
 
     return (
         <QueryClientProvider client={queryClient}>
