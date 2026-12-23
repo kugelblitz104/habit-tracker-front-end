@@ -1,9 +1,9 @@
 .DS_Store
-/node_modules/
+node_modules/
 
 # React Router
-/.react-router/
-/build/
+/apps/web/.react-router/
+/apps/web/build/
 
 /.idea/
 
@@ -14,10 +14,10 @@
 .env.production
 
 # Playwright
-/test-results/
-/playwright-report/
-/blob-report/
-/playwright/.cache/
+/apps/web/test-results/
+/apps/web/playwright-report/
+/apps/web/blob-report/
+/apps/web/playwright/.cache/
 .last-run.json
 
 # Claude Code: local-only agent config and guidance. CLAUDE.local.md is the

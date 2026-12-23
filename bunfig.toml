@@ -1,0 +1,3 @@
+[install]
+# One copy of react, react-query and axios at the root, shared by the apps and packages/data.
+linker = "hoisted"

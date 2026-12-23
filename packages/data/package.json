@@ -1,0 +1,30 @@
+{
+  "name": "@kugelblitz104/habit-tracker-data",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Platform-neutral data layer (generated API client, query hooks, KPI maths) shared by the Habit Tracker web and mobile apps.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./api": "./src/api/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
+    "generate-api": "openapi --input http://localhost:8080/openapi.json --output ./src/api --client axios"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": "catalog:",
+    "axios": "catalog:",
+    "react": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "catalog:",
+    "openapi-typescript-codegen": "^0.29.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.7"
+  }
+}
