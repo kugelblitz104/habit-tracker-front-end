@@ -1,6 +1,6 @@
 import { AuthSubmitButton } from '@/components/ui/buttons/auth-submit-button';
-import { Login } from '@/features/auth/api/login';
-import { apiErrorMessage } from '@/lib/api-error-message';
+import { Login } from '@kugelblitz104/habit-tracker-data/features/auth/api/login';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { useAuth } from '@/lib/auth-context';
 import { sanitizeFormData, sanitizeUsername } from '@/lib/input-sanitization';
 import { Fieldset } from '@headlessui/react';

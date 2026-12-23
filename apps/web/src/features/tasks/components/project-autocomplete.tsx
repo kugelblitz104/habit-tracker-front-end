@@ -1,4 +1,4 @@
-import type { ProjectRead } from '@/api';
+import type { ProjectRead } from '@kugelblitz104/habit-tracker-data/api';
 import { MENU_ITEM_CLASS, POPOVER_PANEL_CLASS, popoverPanelStyle } from '@/components/ui/menu';
 
 /**

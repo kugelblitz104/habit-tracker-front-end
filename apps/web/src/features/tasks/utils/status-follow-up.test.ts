@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { TaskStatus } from '@/types/types';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { buildFollowUpPatch, statusFollowUpKind } from './status-follow-up';
 
 describe('statusFollowUpKind', () => {

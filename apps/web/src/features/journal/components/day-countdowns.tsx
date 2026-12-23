@@ -1,5 +1,5 @@
-import { useCountdownCategories } from '@/features/countdowns/api/get-countdown-categories';
-import { useCountdowns } from '@/features/countdowns/api/get-countdowns';
+import { useCountdownCategories } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdown-categories';
+import { useCountdowns } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdowns';
 import { countdownOccursOn } from '@/features/countdowns/utils/countdown';
 import { formatCompactTime } from '@/features/tasks/utils/task-format';
 import { DayRow, DaySection } from './day-section';

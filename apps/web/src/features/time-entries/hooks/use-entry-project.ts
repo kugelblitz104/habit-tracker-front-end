@@ -1,5 +1,5 @@
-import type { TimeEntryRead } from '@/api';
-import { useProjects } from '@/features/projects/api/get-projects';
+import type { TimeEntryRead } from '@kugelblitz104/habit-tracker-data/api';
+import { useProjects } from '@kugelblitz104/habit-tracker-data/features/projects/api/get-projects';
 import { useMemo } from 'react';
 
 export type EntryProject = { name: string; color: string };

@@ -1,5 +1,5 @@
-import type { JournalEntryRead } from '@/api';
-import { shiftDay } from '@/lib/date-utils';
+import type { JournalEntryRead } from '@kugelblitz104/habit-tracker-data/api';
+import { shiftDay } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 
 type EntryFields = Pick<JournalEntryRead, 'entry_date' | 'body' | 'gratitude' | 'day_quality'>;
 

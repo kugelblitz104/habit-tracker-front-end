@@ -1,4 +1,4 @@
-import type { TaskRead } from '@/api';
+import type { TaskRead } from '@kugelblitz104/habit-tracker-data/api';
 import { statusRank } from './task-controls';
 
 /**

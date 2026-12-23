@@ -8,9 +8,9 @@ import { HabitDetailPane } from '@/features/habits/components/details/habit-deta
 import { TodayHabitsPanel } from '@/features/habits/components/today/today-habits-panel';
 import { useHabitDetailPane } from '@/features/habits/hooks/use-habit-detail-pane';
 import { ReconciliationNudge } from '@/features/reconciliation/components/reconciliation-nudge';
-import { useProjects } from '@/features/projects/api/get-projects';
+import { useProjects } from '@kugelblitz104/habit-tracker-data/features/projects/api/get-projects';
 import { useProjectsById } from '@/features/projects/hooks/use-projects-by-id';
-import { useTasks } from '@/features/tasks/api/get-tasks';
+import { useTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
 import { BandSection } from '@/features/tasks/components/band-section';
 import { CompletedSection } from '@/features/tasks/components/completed-section';
 import {
@@ -25,9 +25,12 @@ import { countGroupedTasks, groupTasksByBand } from '@/features/tasks/utils/task
 import { formatShortDate } from '@/features/tasks/utils/task-format';
 import type { SluggedEntity } from '@/lib/entity-ref';
 import { useStartTaskTimer } from '@/features/time-entries/hooks/use-start-task-timer';
-import { parseServerDate, toLocalDateString } from '@/lib/date-utils';
+import {
+    parseServerDate,
+    toLocalDateString
+} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { useAuth } from '@/lib/auth-context';
-import { TaskStatus } from '@/types/types';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { useCallback, useMemo, useState } from 'react';
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];

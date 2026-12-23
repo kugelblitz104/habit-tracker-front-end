@@ -1,8 +1,8 @@
-import type { HabitRead } from '@/api';
+import type { HabitRead } from '@kugelblitz104/habit-tracker-data/api';
 import { legibleOnDark } from '@/components/ui/label';
-import { getFrequencyString } from '@/features/habits/utils/frequency-label';
+import { getFrequencyString } from '@kugelblitz104/habit-tracker-data/features/habits/utils/frequency-label';
 import { useTrackerToggle } from '@/features/trackers/hooks/use-tracker-toggle';
-import { DisplayStatus } from '@/types/types';
+import { DisplayStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { Check, ChevronsRight } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router';

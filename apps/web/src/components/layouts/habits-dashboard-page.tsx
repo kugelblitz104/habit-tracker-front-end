@@ -1,7 +1,7 @@
-import type { HabitRead } from '@/api';
-import { useCreateHabit } from '@/features/habits/api/create-habits';
-import { useHabits } from '@/features/habits/api/get-habits';
-import { habitKeys } from '@/features/habits/api/query-keys';
+import type { HabitRead } from '@kugelblitz104/habit-tracker-data/api';
+import { useCreateHabit } from '@kugelblitz104/habit-tracker-data/features/habits/api/create-habits';
+import { useHabits } from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habits';
+import { habitKeys } from '@kugelblitz104/habit-tracker-data/features/habits/api/query-keys';
 import { HabitCaptureForm } from '@/features/habits/components/habit-capture-form';
 import { HabitDetailPane } from '@/features/habits/components/details/habit-detail-pane';
 import { HabitList } from '@/features/habits/components/dashboard/habit-list';
@@ -15,16 +15,16 @@ import {
 import {
     useHabitKpisBatch,
     useHabitTrackersBatch
-} from '@/features/habits/hooks/use-habit-batch-data';
+} from '@kugelblitz104/habit-tracker-data/features/habits/hooks/use-habit-batch-data';
 import {
     buildHabitRowData,
     countHabitsLeft,
     countHabitsLeftFromFlags
-} from '@/features/habits/utils/habit-row-data';
+} from '@kugelblitz104/habit-tracker-data/features/habits/utils/habit-row-data';
 import { CaptureBar } from '@/features/tasks/components/capture-bar';
 import { PageShell } from '@/components/layouts/page-shell';
 import { useAuth } from '@/lib/auth-context';
-import { toLocalDateString } from '@/lib/date-utils';
+import { toLocalDateString } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { useOpenFromSearchState } from '@/lib/use-open-from-search-state';
 import { useResponsiveLayout, DASHBOARD_DAYS_BY_SIZE } from '@/lib/use-responsive-layout';
 import { RollingNumber } from '@/components/ui/rolling-number';
@@ -33,7 +33,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { Navigate } from 'react-router';
 import { ErrorPage } from './error-page';
-import { useSortHabits } from '@/features/habits/api/update-habits';
+import { useSortHabits } from '@kugelblitz104/habit-tracker-data/features/habits/api/update-habits';
 import { toast } from 'react-toastify';
 
 const ghostButton =

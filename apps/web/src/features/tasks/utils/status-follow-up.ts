@@ -1,5 +1,5 @@
-import type { TaskUpdate } from '@/api';
-import { TaskStatus } from '@/types/types';
+import type { TaskUpdate } from '@kugelblitz104/habit-tracker-data/api';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 
 /**
  * The two statuses that mean nothing on their own: Blocked needs a reason for

@@ -1,8 +1,8 @@
 import { buttonClass, buttonStyle } from '@/components/ui/buttons/button-styles';
-import { useClosedTasks } from '@/features/tasks/api/get-closed-tasks';
-import { useUpdateTask } from '@/features/tasks/api/update-tasks';
-import { parseServerDate } from '@/lib/date-utils';
-import { TaskStatus } from '@/types/types';
+import { useClosedTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-closed-tasks';
+import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
+import { parseServerDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/react';
 import { ChevronRight } from 'lucide-react';
 import { toast } from 'react-toastify';

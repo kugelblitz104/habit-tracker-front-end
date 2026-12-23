@@ -5,8 +5,8 @@ import {
     themedInputClass,
     themedInputStyle
 } from '@/components/ui/forms/input-styles';
-import { apiErrorMessage } from '@/lib/api-error-message';
-import { updateUser } from '@/features/users/api/update-users';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import { updateUser } from '@kugelblitz104/habit-tracker-data/features/users/api/update-users';
 import { useAuth } from '@/lib/auth-context';
 import { validationPatterns } from '@/lib/input-sanitization';
 import { useForm, type SubmitHandler } from 'react-hook-form';

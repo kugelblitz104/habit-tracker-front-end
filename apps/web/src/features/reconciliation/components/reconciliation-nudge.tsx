@@ -1,6 +1,6 @@
 import { Banner } from '@/components/ui/banner';
 import { useAuth } from '@/lib/auth-context';
-import { toLocalDateString } from '@/lib/date-utils';
+import { toLocalDateString } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { Scale } from 'lucide-react';
 import { useState } from 'react';
 

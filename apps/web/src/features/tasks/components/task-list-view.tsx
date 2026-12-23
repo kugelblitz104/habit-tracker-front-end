@@ -1,6 +1,6 @@
-import type { ProjectRead, TaskRead } from '@/api';
+import type { ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
 import { Button } from '@/components/ui/buttons/button';
-import type { TaskStatus } from '@/types/types';
+import type { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { ChevronRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { computeBand, toActiveBand } from '../utils/compute-band';

@@ -1,4 +1,4 @@
-import type { ProfileRead } from '@/api';
+import type { ProfileRead } from '@kugelblitz104/habit-tracker-data/api';
 import { ThemedMenuItems } from '@/components/ui/menu';
 import { ProfileAvatar } from '@/features/profiles/components/profile-avatar';
 import { Menu, MenuButton, MenuItem } from '@headlessui/react';

@@ -9,8 +9,8 @@ import { useAuth } from '@/lib/auth-context';
 import { useNow } from '@/lib/use-now';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { useCountdownCategories } from '../api/get-countdown-categories';
-import { useCountdowns } from '../api/get-countdowns';
+import { useCountdownCategories } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdown-categories';
+import { useCountdowns } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdowns';
 import { COUNTDOWN_RANGE_PRESETS, useCountdownWindow } from '../hooks/use-countdown-window';
 import {
     buildCategoryColorMap,

@@ -1,5 +1,5 @@
 import { ToggleButton } from '@/components/ui/buttons/toggle-button';
-import type { DropdownOption } from '@/types/types';
+import type { DropdownOption } from '@kugelblitz104/habit-tracker-data/types/types';
 
 type FilterListProps = {
     filterOptions: DropdownOption[];

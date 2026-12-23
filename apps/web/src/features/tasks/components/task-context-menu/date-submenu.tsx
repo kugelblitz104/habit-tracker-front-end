@@ -1,5 +1,9 @@
 import { Input } from '@/components/ui/forms/input';
-import { parseLocalDate, shiftDay, toLocalDateString } from '@/lib/date-utils';
+import {
+    parseLocalDate,
+    shiftDay,
+    toLocalDateString
+} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { formatShortDate } from '../../utils/task-format';
 import { DATE_QUICK_SETS, Divider, SubHeader, itemClass } from './shared';
 

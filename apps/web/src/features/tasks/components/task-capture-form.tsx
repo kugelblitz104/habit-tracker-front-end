@@ -1,13 +1,13 @@
-import type { TaskCreate } from '@/api';
+import type { TaskCreate } from '@kugelblitz104/habit-tracker-data/api';
 import { CaptureFormCard } from '@/components/ui/forms/capture-form-card';
 import { formLabelClass } from '@/components/ui/forms/form-field-styles';
 import { useAuth } from '@/lib/auth-context';
 import { sanitizeMultilineText } from '@/lib/input-sanitization';
-import { TaskStatus } from '@/types/types';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { toast } from 'react-toastify';
 import { markJustCreated } from '@/lib/just-created';
-import { useCreateTask } from '../api/create-tasks';
+import { useCreateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/create-tasks';
 import { parseTaskInput } from '../utils/parse-task-input';
 import type { TaskCaptureDraft } from './task-capture-bar';
 import { HighlightedInput } from '@/components/ui/forms/highlighted-input';

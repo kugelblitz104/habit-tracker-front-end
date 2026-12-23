@@ -1,6 +1,17 @@
 [build]
 builder = "dockerfile"
 dockerfilePath = "Dockerfile"
+# Changes to apps/mobile alone do not redeploy the web app.
+watchPatterns = [
+    "/apps/web/**",
+    "/packages/data/**",
+    "/package.json",
+    "/bun.lock",
+    "/bunfig.toml",
+    "/Dockerfile",
+    "/.dockerignore",
+    "/railway.toml"
+]
 
 [deploy]
 healthcheckPath = "/"

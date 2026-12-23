@@ -1,4 +1,4 @@
-import { parseServerDate } from './date-utils';
+import { parseServerDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 
 const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;

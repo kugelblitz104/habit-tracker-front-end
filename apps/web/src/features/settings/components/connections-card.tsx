@@ -1,10 +1,10 @@
-import type { CalendarConnectionRead, ProfileRead } from '@/api';
+import type { CalendarConnectionRead, ProfileRead } from '@kugelblitz104/habit-tracker-data/api';
 import { EmberToggle } from '@/components/ui/forms/ember-toggle';
-import { useCreateCalendarConnection } from '@/features/calendar/api/create-calendar-connections';
-import { useDeleteCalendarConnection } from '@/features/calendar/api/delete-calendar-connections';
-import { useCalendarConnections } from '@/features/calendar/api/get-calendar-connections';
-import { useUpdateCalendarConnection } from '@/features/calendar/api/update-calendar-connections';
-import { apiErrorMessage } from '@/lib/api-error-message';
+import { useCreateCalendarConnection } from '@kugelblitz104/habit-tracker-data/features/calendar/api/create-calendar-connections';
+import { useDeleteCalendarConnection } from '@kugelblitz104/habit-tracker-data/features/calendar/api/delete-calendar-connections';
+import { useCalendarConnections } from '@kugelblitz104/habit-tracker-data/features/calendar/api/get-calendar-connections';
+import { useUpdateCalendarConnection } from '@kugelblitz104/habit-tracker-data/features/calendar/api/update-calendar-connections';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { Pencil, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'react-toastify';

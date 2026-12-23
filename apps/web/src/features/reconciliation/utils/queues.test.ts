@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { makeHabit, makeProject, makeTask } from '@/test-support/factories';
-import { TaskStatus } from '@/types/types';
+import {
+    makeHabit,
+    makeProject,
+    makeTask
+} from '@kugelblitz104/habit-tracker-data/test-support/factories';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 
 import {
     DEFAULT_STALE_HABIT_DAYS,

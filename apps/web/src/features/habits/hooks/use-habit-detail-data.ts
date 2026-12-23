@@ -7,23 +7,32 @@ import type {
     TrackerLite,
     TrackerRead,
     TrackerUpdate
-} from '@/api';
-import { deleteHabit } from '@/features/habits/api/delete-habits';
-import { getHabit } from '@/features/habits/api/get-habits';
-import { getHabitKpis, useHabitKpis } from '@/features/habits/api/get-habit-kpis';
-import { useHabitStreaks } from '@/features/habits/api/get-habit-streaks';
-import { habitKeys, invalidateHabits } from '@/features/habits/api/query-keys';
-import { updateHabit } from '@/features/habits/api/update-habits';
-import { getTrackersLite } from '@/features/trackers/api/get-trackers';
-import { invalidateHabitTrackers, trackerKeys } from '@/features/trackers/api/query-keys';
-import { useTrackerMutations } from '@/features/trackers/hooks/use-tracker-mutations';
+} from '@kugelblitz104/habit-tracker-data/api';
+import { deleteHabit } from '@kugelblitz104/habit-tracker-data/features/habits/api/delete-habits';
+import { getHabit } from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habits';
+import {
+    getHabitKpis,
+    useHabitKpis
+} from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habit-kpis';
+import { useHabitStreaks } from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habit-streaks';
+import {
+    habitKeys,
+    invalidateHabits
+} from '@kugelblitz104/habit-tracker-data/features/habits/api/query-keys';
+import { updateHabit } from '@kugelblitz104/habit-tracker-data/features/habits/api/update-habits';
+import { getTrackersLite } from '@kugelblitz104/habit-tracker-data/features/trackers/api/get-trackers';
+import {
+    invalidateHabitTrackers,
+    trackerKeys
+} from '@kugelblitz104/habit-tracker-data/features/trackers/api/query-keys';
+import { useTrackerMutations } from '@kugelblitz104/habit-tracker-data/features/trackers/hooks/use-tracker-mutations';
 import {
     adaptKpisToServerShape,
     adaptStreaksToServerShape
-} from '@/features/trackers/utils/kpi-adapter';
-import { reconcileHabitKpis } from '@/features/trackers/utils/habit-kpi-cache';
-import { toLocalDateString } from '@/lib/date-utils';
-import { TrackerStatus } from '@/types/types';
+} from '@kugelblitz104/habit-tracker-data/features/trackers/utils/kpi-adapter';
+import { reconcileHabitKpis } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/habit-kpi-cache';
+import { toLocalDateString } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { TrackerStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { toast } from 'react-toastify';

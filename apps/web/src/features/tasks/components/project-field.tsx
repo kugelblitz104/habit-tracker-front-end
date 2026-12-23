@@ -4,8 +4,8 @@ import {
     formLabelClass
 } from '@/components/ui/forms/form-field-styles';
 import { SelectOption } from '@/components/ui/forms/select-option';
-import { useCreateProject } from '@/features/projects/api/create-projects';
-import { useProjects } from '@/features/projects/api/get-projects';
+import { useCreateProject } from '@kugelblitz104/habit-tracker-data/features/projects/api/create-projects';
+import { useProjects } from '@kugelblitz104/habit-tracker-data/features/projects/api/get-projects';
 import { randomProjectColor } from '@/features/projects/utils/project-colors';
 import { Check, X } from 'lucide-react';
 import { useId, useState, type KeyboardEvent } from 'react';

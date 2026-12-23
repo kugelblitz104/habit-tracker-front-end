@@ -1,6 +1,6 @@
-import type { ProjectRead, TaskRead } from '@/api';
-import { parseLocalDate } from '@/lib/date-utils';
-import { TaskStatus } from '@/types/types';
+import type { ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
+import { parseLocalDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { Ban, ClipboardCopy, Pencil, TriangleAlert, X } from 'lucide-react';
 import { Link } from 'react-router';
 import { getCountdown } from '@/features/countdowns/utils/countdown';

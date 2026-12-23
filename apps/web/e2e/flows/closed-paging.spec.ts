@@ -3,7 +3,7 @@ import type { APIRequestContext } from '@playwright/test';
 import { authHeaders, type Account } from '../fixtures/api';
 import { stampFrom } from '../fixtures/clock';
 import { expect, gotoAppRoute, signIn, test } from '../fixtures/test';
-import { TaskStatus } from '@/types/types';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 
 /**
  * Paging for the "Closed" disclosure.

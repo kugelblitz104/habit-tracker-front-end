@@ -1,4 +1,4 @@
-import type { HabitRead } from '@/api';
+import type { HabitRead } from '@kugelblitz104/habit-tracker-data/api';
 import { ConfirmModal } from '@/components/ui/modals/confirm-modal';
 import { Label } from '@/components/ui/label';
 

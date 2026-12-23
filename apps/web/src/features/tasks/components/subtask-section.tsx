@@ -1,11 +1,11 @@
-import type { TaskRead } from '@/api';
+import type { TaskRead } from '@kugelblitz104/habit-tracker-data/api';
 import {
     formFieldClass,
     formFieldStyle,
     formLabelClass
 } from '@/components/ui/forms/form-field-styles';
 import { QueryState } from '@/components/ui/query-state';
-import { TaskStatus } from '@/types/types';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import {
     closestCenter,
     DndContext,
@@ -21,12 +21,12 @@ import { ArrowUpFromLine, FolderInput, GripVertical, Trash2 } from 'lucide-react
 import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { toast } from 'react-toastify';
 import { markJustCreated } from '@/lib/just-created';
-import { useCreateTask } from '../api/create-tasks';
-import { useDeleteTask } from '../api/delete-tasks';
-import { useTasks } from '../api/get-tasks';
-import { taskKeys } from '../api/query-keys';
-import { useSortTasks } from '../api/sort-tasks';
-import { useUpdateTask } from '../api/update-tasks';
+import { useCreateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/create-tasks';
+import { useDeleteTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/delete-tasks';
+import { useTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
+import { taskKeys } from '@kugelblitz104/habit-tracker-data/features/tasks/api/query-keys';
+import { useSortTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/sort-tasks';
+import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
 import { sortSubtasks } from '../utils/subtasks';
 import { ParentTaskAutocomplete } from './parent-task-autocomplete';
 import { SubtaskRow } from './subtask-row';

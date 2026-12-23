@@ -2,9 +2,9 @@ import { PageShell } from '@/components/layouts/page-shell';
 import { Button } from '@/components/ui/buttons/button';
 import { QueryState } from '@/components/ui/query-state';
 import { CARD_SURFACE_CLASS, CARD_SURFACE_STYLE } from '@/components/ui/surface-styles';
-import { useJournalEntries } from '@/features/journal/api/get-journal-entries';
-import { useJournalEntry } from '@/features/journal/api/get-journal-entry';
-import { useUpsertJournalEntry } from '@/features/journal/api/upsert-journal-entry';
+import { useJournalEntries } from '@kugelblitz104/habit-tracker-data/features/journal/api/get-journal-entries';
+import { useJournalEntry } from '@kugelblitz104/habit-tracker-data/features/journal/api/get-journal-entry';
+import { useUpsertJournalEntry } from '@kugelblitz104/habit-tracker-data/features/journal/api/upsert-journal-entry';
 import { DayCompletedTasks } from '@/features/journal/components/day-completed-tasks';
 import { DayCountdowns } from '@/features/journal/components/day-countdowns';
 import { DayCreatedTasks } from '@/features/journal/components/day-created-tasks';
@@ -16,9 +16,14 @@ import { JournalEditor } from '@/features/journal/components/journal-editor';
 import { firstUnwrittenDay } from '@/features/journal/utils/first-unwritten-day';
 import { TaskDetailPane } from '@/features/tasks/components/task-detail-pane';
 import { useTaskDetailPane } from '@/features/tasks/hooks/use-task-detail-pane';
-import { apiErrorMessage } from '@/lib/api-error-message';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { useAuth } from '@/lib/auth-context';
-import { isValidDay, parseLocalDate, shiftDay, toLocalDateString } from '@/lib/date-utils';
+import {
+    isValidDay,
+    parseLocalDate,
+    shiftDay,
+    toLocalDateString
+} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { useNow } from '@/lib/use-now';
 import { Bell, SkipForward } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';

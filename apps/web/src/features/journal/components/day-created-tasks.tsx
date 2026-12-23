@@ -1,7 +1,7 @@
 import { STATUS_META } from '@/features/tasks/components/status-config';
 import type { SluggedEntity } from '@/lib/entity-ref';
-import { TaskStatus } from '@/types/types';
-import { useDayCreatedTasks } from '../api/get-day-tasks';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import { useDayCreatedTasks } from '@kugelblitz104/habit-tracker-data/features/journal/api/get-day-tasks';
 import { closedOnCreationDay, localClockLabel } from '../utils/day-summary';
 import { DayRow, DaySection } from './day-section';
 

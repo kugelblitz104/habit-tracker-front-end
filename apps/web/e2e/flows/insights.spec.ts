@@ -1,6 +1,6 @@
 import type { APIRequestContext, Locator, Page } from '@playwright/test';
 
-import { TrackerStatus } from '@/types/types';
+import { TrackerStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 
 import { authHeaders, type Account } from '../fixtures/api';
 import { dayFrom } from '../fixtures/clock';

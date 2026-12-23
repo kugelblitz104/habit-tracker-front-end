@@ -1,10 +1,10 @@
-import { toLocalDateString } from '@/lib/date-utils';
+import { toLocalDateString } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { useAuth } from '@/lib/auth-context';
 import { useNow } from '@/lib/use-now';
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
-import { useJournalEntry } from '../api/get-journal-entry';
+import { useJournalEntry } from '@kugelblitz104/habit-tracker-data/features/journal/api/get-journal-entry';
 import { msUntilPromptTime, shouldCatchUp } from '../utils/journal-reminder';
 
 /** One key per profile: "5pm for work, 10pm for personal" is two profiles. */

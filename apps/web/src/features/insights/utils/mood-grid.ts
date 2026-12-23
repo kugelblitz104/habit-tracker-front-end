@@ -1,4 +1,4 @@
-import { parseLocalDate, shiftDay } from '@/lib/date-utils';
+import { parseLocalDate, shiftDay } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 
 /**
  * Week columns for a calendar heatmap ending on `today`, oldest first.

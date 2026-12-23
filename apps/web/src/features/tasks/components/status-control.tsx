@@ -1,12 +1,12 @@
-import type { TaskUpdate } from '@/api';
+import type { TaskUpdate } from '@kugelblitz104/habit-tracker-data/api';
 import { POPOVER_MOTION_CLASS, POPOVER_PANEL_CLASS, popoverPanelStyle } from '@/components/ui/menu';
-import { apiErrorMessage } from '@/lib/api-error-message';
-import { TaskStatus, type TaskBand } from '@/types/types';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import { TaskStatus, type TaskBand } from '@kugelblitz104/habit-tracker-data/types/types';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { Check, ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
-import { useUpdateTask } from '../api/update-tasks';
+import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
 import {
     buildFollowUpPatch,
     statusFollowUpKind,

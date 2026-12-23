@@ -1,4 +1,4 @@
-import type { TaskRead, TaskUpdate } from '@/api';
+import type { TaskRead, TaskUpdate } from '@kugelblitz104/habit-tracker-data/api';
 import { Button } from '@/components/ui/buttons/button';
 import {
     formFieldClass,
@@ -7,18 +7,18 @@ import {
 } from '@/components/ui/forms/form-field-styles';
 import { useAuth } from '@/lib/auth-context';
 import { sanitizeMultilineText } from '@/lib/input-sanitization';
-import { TaskStatus } from '@/types/types';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { modeToOffsets, offsetsToMode } from '@/features/notifications/utils/reminder-offsets';
 import { Trash2 } from 'lucide-react';
 import { useEffect, useState, type KeyboardEvent } from 'react';
 import { toast } from 'react-toastify';
-import { useTasks } from '../api/get-tasks';
-import { useUpdateTask } from '../api/update-tasks';
+import { useTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
+import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
 import { useDeleteTaskWithConfirm } from '../hooks/use-delete-task-with-confirm';
 import { StatusControl } from './status-control';
 import { TaskReminderField } from './task-reminder-field';
 import { SubtaskSection } from './subtask-section';
-import { useTimeEntrySummary } from '@/features/time-entries/api/get-time-entries';
+import { useTimeEntrySummary } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/get-time-entries';
 import { formatHumanDuration } from '@/features/time-entries/utils/format-duration';
 import {
     DateTimeField,

@@ -1,4 +1,4 @@
-import { useProjects } from '@/features/projects/api/get-projects';
+import { useProjects } from '@kugelblitz104/habit-tracker-data/features/projects/api/get-projects';
 import { EntitySelect } from './entity-select';
 
 type ProjectSelectProps = {

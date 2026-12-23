@@ -1,9 +1,9 @@
-import type { TaskRead } from '@/api';
-import { TaskStatus } from '@/types/types';
+import type { TaskRead } from '@kugelblitz104/habit-tracker-data/api';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { Check } from 'lucide-react';
 import { useMemo } from 'react';
-import { useTasks } from '../api/get-tasks';
-import { useUpdateTask } from '../api/update-tasks';
+import { useTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
+import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
 import { useExitingRows } from '../hooks/use-exiting-rows';
 import { sortSubtasks } from '../utils/subtasks';
 

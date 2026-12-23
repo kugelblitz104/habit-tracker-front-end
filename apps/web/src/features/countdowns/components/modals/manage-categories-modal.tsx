@@ -1,18 +1,18 @@
-import type { CountdownCategoryRead } from '@/api';
+import type { CountdownCategoryRead } from '@kugelblitz104/habit-tracker-data/api';
 import { BaseModal } from '@/components/ui/modals/base-modal';
 import { Button } from '@/components/ui/buttons/button';
 import { InlineConfirmAction } from '@/components/ui/inline-confirm-action';
 import { QueryState } from '@/components/ui/query-state';
 import { compactFieldClass, compactFieldStyle } from '@/components/ui/forms/form-field-styles';
-import { useCountdownCategories } from '@/features/countdowns/api/get-countdown-categories';
-import { useUpdateCountdownCategory } from '@/features/countdowns/api/update-countdown-category';
-import { useDeleteCountdownCategory } from '@/features/countdowns/api/delete-countdown-category';
+import { useCountdownCategories } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdown-categories';
+import { useUpdateCountdownCategory } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/update-countdown-category';
+import { useDeleteCountdownCategory } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/delete-countdown-category';
 import {
     shouldSendColor,
     shouldSendRename,
     swatchColor
 } from '@/features/countdowns/utils/category-edits';
-import { apiErrorMessage } from '@/lib/api-error-message';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';

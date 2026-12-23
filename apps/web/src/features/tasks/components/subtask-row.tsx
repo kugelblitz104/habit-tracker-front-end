@@ -1,6 +1,6 @@
-import type { TaskRead } from '@/api';
+import type { TaskRead } from '@kugelblitz104/habit-tracker-data/api';
 import { Input } from '@/components/ui/forms/input';
-import { TaskStatus } from '@/types/types';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import type { DraggableAttributes } from '@dnd-kit/core';
 import {
     useEffect,

@@ -1,6 +1,6 @@
-import { useCreateTimeEntry } from '@/features/time-entries/api/create-time-entries';
-import { apiErrorMessage } from '@/lib/api-error-message';
-import { TimeEntryKind } from '@/types/types';
+import { useCreateTimeEntry } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/create-time-entries';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import { TimeEntryKind } from '@kugelblitz104/habit-tracker-data/types/types';
 import { useCallback } from 'react';
 import { toast } from 'react-toastify';
 

@@ -1,7 +1,7 @@
-import type { TaskRead } from '@/api';
+import type { TaskRead } from '@kugelblitz104/habit-tracker-data/api';
 import { getCountdown } from '@/features/countdowns/utils/countdown';
-import { parseLocalDate } from '@/lib/date-utils';
-import { TaskStatus } from '@/types/types';
+import { parseLocalDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 
 import { computeBand, isStale, STALE_AFTER_DAYS, startOfToday } from './compute-band';
 

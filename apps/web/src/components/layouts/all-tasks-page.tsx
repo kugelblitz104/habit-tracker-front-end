@@ -1,8 +1,8 @@
 import { PageShell } from '@/components/layouts/page-shell';
 import { QueryState } from '@/components/ui/query-state';
-import { useProjects } from '@/features/projects/api/get-projects';
+import { useProjects } from '@kugelblitz104/habit-tracker-data/features/projects/api/get-projects';
 import { useProjectsById } from '@/features/projects/hooks/use-projects-by-id';
-import { useTasks } from '@/features/tasks/api/get-tasks';
+import { useTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
 import {
     TaskCaptureBar,
     type TaskCaptureDraft

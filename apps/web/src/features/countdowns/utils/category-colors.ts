@@ -1,4 +1,4 @@
-import type { CountdownCategoryRead, CountdownRead } from '@/api';
+import type { CountdownCategoryRead, CountdownRead } from '@kugelblitz104/habit-tracker-data/api';
 
 /** Group name shown for countdowns with no category. */
 export const UNCATEGORIZED = 'Other';

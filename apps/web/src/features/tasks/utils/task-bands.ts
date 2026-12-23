@@ -1,5 +1,9 @@
-import type { TaskRead } from '@/api';
-import { ACTIVE_TASK_BANDS, TaskStatus, type TaskBand } from '@/types/types';
+import type { TaskRead } from '@kugelblitz104/habit-tracker-data/api';
+import {
+    ACTIVE_TASK_BANDS,
+    TaskStatus,
+    type TaskBand
+} from '@kugelblitz104/habit-tracker-data/types/types';
 import { computeBand, startOfToday } from './compute-band';
 import { PRIORITY_LOW } from './priority-config';
 import { compareSmart } from './task-controls';

@@ -1,11 +1,11 @@
-import type { TimeEntryRead } from '@/api';
+import type { TimeEntryRead } from '@kugelblitz104/habit-tracker-data/api';
 import { compactFieldClass, compactFieldStyle } from '@/components/ui/forms/form-field-styles';
-import { parseServerDate, toDateTimeLocal } from '@/lib/date-utils';
+import { parseServerDate, toDateTimeLocal } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { ChevronRight, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'react-toastify';
-import { useDeleteTimeEntry } from '../api/delete-time-entries';
-import { useUpdateTimeEntry } from '../api/update-time-entries';
+import { useDeleteTimeEntry } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/delete-time-entries';
+import { useUpdateTimeEntry } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/update-time-entries';
 import type { EntryProject } from '../hooks/use-entry-project';
 import { formatHumanDuration } from '../utils/format-duration';
 import { ProjectSelect } from './project-select';

@@ -3,7 +3,7 @@ import { Input } from '@/components/ui/forms/input';
 import { useAuth } from '@/lib/auth-context';
 import { Square, Timer } from 'lucide-react';
 import { Link } from 'react-router';
-import { useActiveTimeEntry } from '../api/get-time-entries';
+import { useActiveTimeEntry } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/get-time-entries';
 import { useEditableEntryLabel } from '../hooks/use-editable-entry-label';
 import { useElapsedSeconds } from '../hooks/use-elapsed-seconds';
 import { useEntryContextName } from '../hooks/use-entry-context-name';

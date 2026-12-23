@@ -1,6 +1,6 @@
-import { apiErrorMessage } from '@/lib/api-error-message';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { toast } from 'react-toastify';
-import { useStopTimeEntry } from '../api/stop-time-entries';
+import { useStopTimeEntry } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/stop-time-entries';
 
 type ActiveEntryLike = { id: number } | null | undefined;
 

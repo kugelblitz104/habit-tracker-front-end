@@ -1,7 +1,7 @@
-import type { CalendarEventRead } from '@/api';
+import type { CalendarEventRead } from '@kugelblitz104/habit-tracker-data/api';
 import { SegmentedControl } from '@/components/ui/segmented-control';
-import { useCalendarConnections } from '@/features/calendar/api/get-calendar-connections';
-import { useCalendarEvents } from '@/features/calendar/api/get-calendar-events';
+import { useCalendarConnections } from '@kugelblitz104/habit-tracker-data/features/calendar/api/get-calendar-connections';
+import { useCalendarEvents } from '@kugelblitz104/habit-tracker-data/features/calendar/api/get-calendar-events';
 import {
     DAY_PRESETS,
     useScheduleWindowDays
@@ -9,7 +9,11 @@ import {
 import { useHiddenCalendars } from '@/features/calendar/hooks/use-hidden-calendars';
 import { groupUpcomingEvents } from '@/features/calendar/utils/group-upcoming-events';
 import { useAuth } from '@/lib/auth-context';
-import { getBrowserTimeZone, parseLocalDate, toLocalDateString } from '@/lib/date-utils';
+import {
+    getBrowserTimeZone,
+    parseLocalDate,
+    toLocalDateString
+} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { CalendarDays } from 'lucide-react';
 
 // The panel lives on the Today page, so the upcoming list can't grow

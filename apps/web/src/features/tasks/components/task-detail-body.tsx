@@ -1,6 +1,6 @@
-import type { ProjectRead } from '@/api';
+import type { ProjectRead } from '@kugelblitz104/habit-tracker-data/api';
 import { Button } from '@/components/ui/buttons/button';
-import { useProjects } from '@/features/projects/api/get-projects';
+import { useProjects } from '@kugelblitz104/habit-tracker-data/features/projects/api/get-projects';
 import { TaskTimeLog } from '@/features/time-entries/components/task-time-log';
 import { useAuth } from '@/lib/auth-context';
 import { sanitizeMultilineText } from '@/lib/input-sanitization';
@@ -10,7 +10,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'react-router';
 import { toast } from 'react-toastify';
 import { TaskIntegrationActions } from '@/features/integrations/components/task-integration-actions';
-import { useTask, useTasks } from '../api/get-tasks';
+import { useTask, useTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
 import { useDeleteTaskWithConfirm } from '../hooks/use-delete-task-with-confirm';
 import { useTaskStatusChange } from '../hooks/use-task-status-change';
 import { renderTaskMarkdown } from '../utils/task-markdown';
@@ -18,7 +18,7 @@ import { TaskDetailHeader } from './task-detail-header';
 import { TaskDetailSubtasks } from './task-detail-subtasks';
 import { TaskDetailTimestamps } from './task-detail-timestamps';
 import { TaskEditor } from './task-editor';
-import { TaskStatus } from '@/types/types';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 
 type TaskDetailBodyProps = {
     taskId: number;

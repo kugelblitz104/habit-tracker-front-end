@@ -1,5 +1,5 @@
-import type { ProjectRead, TaskRead } from '@/api';
-import { TaskStatus } from '@/types/types';
+import type { ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { STATUS_META } from '../components/status-config';
 import { bandRank, computeBand, startOfToday } from './compute-band';
 import { PRIORITY_LABELS } from './priority-config';

@@ -1,6 +1,6 @@
 import { authHeaders } from '../fixtures/api';
 import { expect, gotoAppRoute, test } from '../fixtures/test';
-import { TaskStatus } from '@/types/types';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 
 /**
  * Grouped by status, the Needs info section starts collapsed: those tasks are

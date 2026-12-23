@@ -1,10 +1,10 @@
-import type { ProjectCreate } from '@/api';
+import type { ProjectCreate } from '@kugelblitz104/habit-tracker-data/api';
 import { CaptureFormCard } from '@/components/ui/forms/capture-form-card';
 import { sanitizeFormData, sanitizeMultilineText, sanitizeText } from '@/lib/input-sanitization';
 import { FormProvider, useForm, type SubmitHandler } from 'react-hook-form';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
-import { useCreateProject } from '../api/create-projects';
+import { useCreateProject } from '@kugelblitz104/habit-tracker-data/features/projects/api/create-projects';
 import { randomProjectColor } from '../utils/project-colors';
 import { ProjectFormFields, type ProjectFormValues } from './project-form-fields';
 

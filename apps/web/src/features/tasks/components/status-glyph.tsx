@@ -1,4 +1,4 @@
-import { TaskStatus } from '@/types/types';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import {
     Circle,
     CircleDashed,

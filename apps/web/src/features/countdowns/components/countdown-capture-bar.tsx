@@ -1,4 +1,4 @@
-import type { CountdownCreate } from '@/api';
+import type { CountdownCreate } from '@kugelblitz104/habit-tracker-data/api';
 import {
     matchByName,
     removeSegmentToken,
@@ -8,13 +8,13 @@ import {
 } from '@/components/ui/forms/capture-tokens';
 import { HighlightedInput } from '@/components/ui/forms/highlighted-input';
 import { formatShortDate } from '@/features/tasks/utils/task-format';
-import { parseLocalDate } from '@/lib/date-utils';
+import { parseLocalDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { Plus } from 'lucide-react';
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { toast } from 'react-toastify';
 import { markJustCreated } from '@/lib/just-created';
-import { useCreateCountdown } from '../api/create-countdowns';
-import { useCountdownCategories } from '../api/get-countdown-categories';
+import { useCreateCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/create-countdowns';
+import { useCountdownCategories } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdown-categories';
 import { parseCountdownInput, type CountdownTokenType } from '../utils/parse-countdown-input';
 
 /** Accent per recognized quick-add token, painted by the highlight overlay. */

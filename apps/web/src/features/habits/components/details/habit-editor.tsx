@@ -1,6 +1,6 @@
-import type { HabitRead, HabitUpdate } from '@/api';
+import type { HabitRead, HabitUpdate } from '@kugelblitz104/habit-tracker-data/api';
 import { CARD_SURFACE_STYLE } from '@/components/ui/surface-styles';
-import { EVERY_DAY } from '@/features/habits/utils/weekday-mask';
+import { EVERY_DAY } from '@kugelblitz104/habit-tracker-data/features/habits/utils/weekday-mask';
 import { sanitizeFormData, sanitizeMultilineText, sanitizeText } from '@/lib/input-sanitization';
 import { useRecentColors } from '@/lib/use-recent-colors';
 import { Trash2, X } from 'lucide-react';

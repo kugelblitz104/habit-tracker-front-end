@@ -1,7 +1,7 @@
-import type { ProjectRead, TaskRead } from '@/api';
+import type { ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
 import { sanitizeText } from '@/lib/input-sanitization';
 import { useLongPress } from '@/lib/use-long-press';
-import { TaskStatus, type TaskBand } from '@/types/types';
+import { TaskStatus, type TaskBand } from '@kugelblitz104/habit-tracker-data/types/types';
 import { useCallback, useRef, useState, type CSSProperties } from 'react';
 import { useLocation } from 'react-router';
 import { useJustCreated } from '@/lib/just-created';

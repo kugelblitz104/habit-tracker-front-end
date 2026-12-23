@@ -1,4 +1,8 @@
-import { ImportService, type ProfileRead, type ProfileUpdate } from '@/api';
+import {
+    ImportService,
+    type ProfileRead,
+    type ProfileUpdate
+} from '@kugelblitz104/habit-tracker-data/api';
 import { Button } from '@/components/ui/buttons/button';
 import { EmberToggle } from '@/components/ui/forms/ember-toggle';
 import {
@@ -7,9 +11,9 @@ import {
     themedInputClass,
     themedInputStyle
 } from '@/components/ui/forms/input-styles';
-import { invalidateJournal } from '@/features/journal/api/query-keys';
-import { useUpdateProfile } from '@/features/profiles/api/update-profiles';
-import { apiErrorMessage } from '@/lib/api-error-message';
+import { invalidateJournal } from '@kugelblitz104/habit-tracker-data/features/journal/api/query-keys';
+import { useUpdateProfile } from '@kugelblitz104/habit-tracker-data/features/profiles/api/update-profiles';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { useQueryClient } from '@tanstack/react-query';
 import { Upload } from 'lucide-react';
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';

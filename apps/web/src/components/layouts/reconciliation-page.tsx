@@ -1,16 +1,16 @@
 import { AppHeader } from '@/components/layouts/app-header';
 import { Button } from '@/components/ui/buttons/button';
 import { CARD_SURFACE_CLASS, CARD_SURFACE_STYLE } from '@/components/ui/surface-styles';
-import { useUpdateHabit } from '@/features/habits/api/update-habits';
-import { useUpdateProfile } from '@/features/profiles/api/update-profiles';
-import { useUpdateProject } from '@/features/projects/api/update-projects';
+import { useUpdateHabit } from '@kugelblitz104/habit-tracker-data/features/habits/api/update-habits';
+import { useUpdateProfile } from '@kugelblitz104/habit-tracker-data/features/profiles/api/update-profiles';
+import { useUpdateProject } from '@kugelblitz104/habit-tracker-data/features/projects/api/update-projects';
 import { DATE_QUICK_SETS } from '@/features/tasks/components/task-context-menu/shared';
 import { useBulkTaskActions } from '@/features/tasks/hooks/use-bulk-task-actions';
 import { useTaskSelection } from '@/features/tasks/hooks/use-task-selection';
 import { useAuth } from '@/lib/auth-context';
-import { shiftDay, toLocalDateString } from '@/lib/date-utils';
+import { shiftDay, toLocalDateString } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { PAGE_MAX_WIDTH } from '@/lib/layout';
-import { TaskStatus } from '@/types/types';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { useCallback, useMemo, useState } from 'react';
 
 import type { QueueRow } from '@/features/reconciliation/components/queue-step';

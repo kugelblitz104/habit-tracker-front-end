@@ -1,7 +1,7 @@
-import type { ProjectRead, TaskRead } from '@/api';
-import { parseLocalDate } from '@/lib/date-utils';
+import type { ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
+import { parseLocalDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { downloadText } from '@/lib/download';
-import { TaskStatus } from '@/types/types';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { STATUS_META } from '../components/status-config';
 import type { TaskSection } from './task-controls';
 import { formatCompactTime, formatShortDate } from './task-format';

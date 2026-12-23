@@ -43,7 +43,7 @@ import { ToastContainer } from 'react-toastify';
 
 // Configure OpenAPI client base URL
 import '@/lib/api-client';
-import { createQueryClient } from '@/lib/react-query';
+import { createQueryClient } from '@kugelblitz104/habit-tracker-data/lib/react-query';
 import { AuthProvider } from '@/lib/auth-context';
 import { LoadingPage } from '@/components/layouts/loading-page';
 import type { Route } from './+types/root';

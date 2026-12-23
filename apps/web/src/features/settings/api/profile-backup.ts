@@ -1,4 +1,8 @@
-import { BackupService, type ImportSummary, type ProfileBackup } from '@/api';
+import {
+    BackupService,
+    type ImportSummary,
+    type ProfileBackup
+} from '@kugelblitz104/habit-tracker-data/api';
 import { downloadText, slugify } from '@/lib/download';
 
 /**

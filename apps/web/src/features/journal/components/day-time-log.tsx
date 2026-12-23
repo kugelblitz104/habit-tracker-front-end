@@ -1,7 +1,7 @@
 import { formatHumanDuration } from '@/features/time-entries/utils/format-duration';
 import { useEntryContextName } from '@/features/time-entries/hooks/use-entry-context-name';
 import { useEntryProject } from '@/features/time-entries/hooks/use-entry-project';
-import { useDayTimeEntries } from '../api/get-day-time-entries';
+import { useDayTimeEntries } from '@kugelblitz104/habit-tracker-data/features/journal/api/get-day-time-entries';
 import { localClockLabel, totalTimeSeconds } from '../utils/day-summary';
 import { DayRow, DaySection } from './day-section';
 

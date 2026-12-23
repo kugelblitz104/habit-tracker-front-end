@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { startOfToday } from '@/features/tasks/utils/compute-band';
-import { makeTask, resetSeq } from '@/test-support/factories';
-import { ACTIVE_TASK_BANDS, TaskStatus } from '@/types/types';
+import { makeTask, resetSeq } from '@kugelblitz104/habit-tracker-data/test-support/factories';
+import { ACTIVE_TASK_BANDS, TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 
 import { countGroupedTasks, groupTasksByBand, SOON_MIN_ROWS, upwardFrom } from './task-bands';
 

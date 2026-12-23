@@ -1,5 +1,5 @@
-import type { TaskRead } from '@/api';
-import { TaskStatus } from '@/types/types';
+import type { TaskRead } from '@kugelblitz104/habit-tracker-data/api';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { useMemo, useState } from 'react';
 
 /** How long a closed row is held for its exit; the row's own fold must end inside it. */

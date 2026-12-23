@@ -1,9 +1,9 @@
-import type { HabitRead, ProfileRead } from '@/api';
-import { getHabits } from '@/features/habits/api/get-habits';
-import { habitKeys } from '@/features/habits/api/query-keys';
+import type { HabitRead, ProfileRead } from '@kugelblitz104/habit-tracker-data/api';
+import { getHabits } from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habits';
+import { habitKeys } from '@kugelblitz104/habit-tracker-data/features/habits/api/query-keys';
 import { RollingNumber } from '@/components/ui/rolling-number';
 import { useResponsiveLayout } from '@/lib/use-responsive-layout';
-import { DisplayStatus } from '@/types/types';
+import { DisplayStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { Switch } from '@headlessui/react';
 import { useQuery } from '@tanstack/react-query';
 import { useCallback, useMemo, useState } from 'react';

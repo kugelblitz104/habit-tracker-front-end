@@ -1,10 +1,10 @@
-import type { TaskUpdate } from '@/api';
-import { apiErrorMessage } from '@/lib/api-error-message';
-import { TaskStatus } from '@/types/types';
+import type { TaskUpdate } from '@kugelblitz104/habit-tracker-data/api';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { Check } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
-import { useUpdateTask } from '../../api/update-tasks';
+import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
 import {
     buildFollowUpPatch,
     statusFollowUpKind,

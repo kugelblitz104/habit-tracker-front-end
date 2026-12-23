@@ -1,5 +1,5 @@
-import { TaskStatus } from '@/types/types';
-import type { ProjectRead, TaskCreate } from '@/api';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import type { ProjectRead, TaskCreate } from '@kugelblitz104/habit-tracker-data/api';
 import {
     matchByName,
     removeSegmentToken,
@@ -8,13 +8,13 @@ import {
     type TokenPill
 } from '@/components/ui/forms/capture-tokens';
 import { formatShortDate } from '../utils/task-format';
-import { parseLocalDate } from '@/lib/date-utils';
+import { parseLocalDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { Plus } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { toast } from 'react-toastify';
 import { markJustCreated } from '@/lib/just-created';
-import { useProjects } from '@/features/projects/api/get-projects';
-import { useCreateTask } from '../api/create-tasks';
+import { useProjects } from '@kugelblitz104/habit-tracker-data/features/projects/api/get-projects';
+import { useCreateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/create-tasks';
 import { parseTaskInput, type TaskTokenType } from '../utils/parse-task-input';
 import { PRIORITY_LABELS } from '../utils/priority-config';
 import { HighlightedInput } from '@/components/ui/forms/highlighted-input';

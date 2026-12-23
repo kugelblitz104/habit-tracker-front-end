@@ -1,4 +1,4 @@
-import type { CountdownRead } from '@/api';
+import type { CountdownRead } from '@kugelblitz104/habit-tracker-data/api';
 import { CARD_SURFACE_STYLE } from '@/components/ui/surface-styles';
 import { cardAccent } from '@/features/countdowns/utils/category-colors';
 import {
@@ -9,7 +9,7 @@ import {
     type Countdown
 } from '@/features/countdowns/utils/countdown';
 import { formatCompactTime, formatShortDate } from '@/features/tasks/utils/task-format';
-import { parseLocalDate, parseServerDate } from '@/lib/date-utils';
+import { parseLocalDate, parseServerDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { ExternalLink, Repeat } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';

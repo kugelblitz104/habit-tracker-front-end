@@ -1,7 +1,12 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { makeProject, makeTask, projectMap, resetSeq } from '@/test-support/factories';
-import { TaskStatus } from '@/types/types';
+import {
+    makeProject,
+    makeTask,
+    projectMap,
+    resetSeq
+} from '@kugelblitz104/habit-tracker-data/test-support/factories';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 
 import { startOfToday } from './compute-band';
 import { groupTasksByBand } from './task-bands';

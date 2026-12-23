@@ -6,11 +6,11 @@ import {
     formLabelClass
 } from '@/components/ui/forms/form-field-styles';
 import { SelectOption } from '@/components/ui/forms/select-option';
-import { useCountdownCategories } from '@/features/countdowns/api/get-countdown-categories';
-import { useCreateCountdownCategory } from '@/features/countdowns/api/create-countdown-category';
+import { useCountdownCategories } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdown-categories';
+import { useCreateCountdownCategory } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/create-countdown-category';
 // Shared palette with quick-created projects, so a new group is never colourless.
 import { randomProjectColor } from '@/features/projects/utils/project-colors';
-import { apiErrorMessage } from '@/lib/api-error-message';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { Check, X } from 'lucide-react';
 import { useId, useState, type KeyboardEvent } from 'react';
 import { toast } from 'react-toastify';

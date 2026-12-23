@@ -1,10 +1,10 @@
-import type { ProfileRead } from '@/api';
+import type { ProfileRead } from '@kugelblitz104/habit-tracker-data/api';
 import { Button } from '@/components/ui/buttons/button';
 import { InlineConfirmAction } from '@/components/ui/inline-confirm-action';
-import { useCreateProfile } from '@/features/profiles/api/create-profiles';
-import { useDeleteProfile } from '@/features/profiles/api/delete-profiles';
+import { useCreateProfile } from '@kugelblitz104/habit-tracker-data/features/profiles/api/create-profiles';
+import { useDeleteProfile } from '@kugelblitz104/habit-tracker-data/features/profiles/api/delete-profiles';
 import { ProfileAvatar } from '@/features/profiles/components/profile-avatar';
-import { apiErrorMessage } from '@/lib/api-error-message';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { useAuth } from '@/lib/auth-context';
 import { Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';

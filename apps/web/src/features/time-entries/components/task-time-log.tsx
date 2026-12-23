@@ -1,4 +1,4 @@
-import { useTimeEntries } from '../api/get-time-entries';
+import { useTimeEntries } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/get-time-entries';
 import { formatHumanDuration } from '../utils/format-duration';
 import { TimeLogSection } from './time-log-section';
 

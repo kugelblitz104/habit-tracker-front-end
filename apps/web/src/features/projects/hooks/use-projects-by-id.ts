@@ -1,4 +1,4 @@
-import type { ProjectRead } from '@/api';
+import type { ProjectRead } from '@kugelblitz104/habit-tracker-data/api';
 import { useMemo } from 'react';
 
 /**

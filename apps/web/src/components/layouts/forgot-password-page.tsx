@@ -1,5 +1,5 @@
 import { AuthSubmitButton } from '@/components/ui/buttons/auth-submit-button';
-import { ForgotPassword } from '@/features/auth/api/forgot-password';
+import { ForgotPassword } from '@kugelblitz104/habit-tracker-data/features/auth/api/forgot-password';
 import { sanitizeEmail, sanitizeFormData, validationPatterns } from '@/lib/input-sanitization';
 import { Fieldset } from '@headlessui/react';
 import { useState } from 'react';

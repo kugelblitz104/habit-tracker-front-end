@@ -1,8 +1,8 @@
-import type { TaskRead } from '@/api';
-import { useIntegrationConnections } from '@/features/integrations/api/get-integration-connections';
-import { usePublishTask } from '@/features/integrations/api/publish-task';
-import { apiErrorMessage } from '@/lib/api-error-message';
-import { useUpdateTask } from '@/features/tasks/api/update-tasks';
+import type { TaskRead } from '@kugelblitz104/habit-tracker-data/api';
+import { useIntegrationConnections } from '@kugelblitz104/habit-tracker-data/features/integrations/api/get-integration-connections';
+import { usePublishTask } from '@kugelblitz104/habit-tracker-data/features/integrations/api/publish-task';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
 import { externalLinkChipStyle, linkSourcePatch, sourceFromUrl } from '@/lib/external-link';
 import { ExternalLink, Link2, Pencil, Send, Unlink } from 'lucide-react';
 import { useState } from 'react';

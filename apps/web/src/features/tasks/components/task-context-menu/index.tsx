@@ -1,15 +1,18 @@
-import type { TaskRead, TaskUpdate } from '@/api';
+import type { TaskRead, TaskUpdate } from '@kugelblitz104/habit-tracker-data/api';
 import { POPOVER_PANEL_CLASS, popoverPanelStyle } from '@/components/ui/menu';
-import { useProjects } from '@/features/projects/api/get-projects';
-import { parseLocalDate, toLocalDateString } from '@/lib/date-utils';
-import { TaskStatus } from '@/types/types';
-import { useCreateCountdown } from '@/features/countdowns/api/create-countdowns';
+import { useProjects } from '@kugelblitz104/habit-tracker-data/features/projects/api/get-projects';
+import {
+    parseLocalDate,
+    toLocalDateString
+} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import { useCreateCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/create-countdowns';
 import { AlarmClock, ListPlus, Pencil, Timer, Trash2 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router';
 import { toast } from 'react-toastify';
-import { useUpdateTask } from '../../api/update-tasks';
+import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
 import { useDeleteTaskWithConfirm } from '../../hooks/use-delete-task-with-confirm';
 import { PRIORITY_LEVELS } from '../../utils/priority-config';
 import { formatShortDate } from '../../utils/task-format';

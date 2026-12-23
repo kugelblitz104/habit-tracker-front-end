@@ -1,4 +1,4 @@
-import type { ProjectRead, TaskRead } from '@/api';
+import type { ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
 import {
     buildTaskSections,
     isClosedStatus,
@@ -7,7 +7,7 @@ import {
     type TaskControlsState
 } from '@/features/tasks/utils/task-controls';
 import { downloadMarkdownFile, renderTasksMarkdown } from '@/features/tasks/utils/task-markdown';
-import { toLocalDateString } from '@/lib/date-utils';
+import { toLocalDateString } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { slugify } from '@/lib/download';
 import { useCallback, useMemo } from 'react';
 

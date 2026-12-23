@@ -1,17 +1,26 @@
-import type { HabitRead, TrackerCreate, TrackerLite, TrackerRead, TrackerUpdate } from '@/api';
+import type {
+    HabitRead,
+    TrackerCreate,
+    TrackerLite,
+    TrackerRead,
+    TrackerUpdate
+} from '@kugelblitz104/habit-tracker-data/api';
 import { NoteDialog } from '@/features/habits/components/modals/note-dialog';
-import { useNoteDialog } from '@/features/habits/hooks/use-note-dialog';
-import { getTracker } from '@/features/trackers/api/get-trackers';
+import { useNoteDialog } from '@kugelblitz104/habit-tracker-data/features/habits/hooks/use-note-dialog';
+import { getTracker } from '@kugelblitz104/habit-tracker-data/features/trackers/api/get-trackers';
 import {
     createNewTracker,
     findTrackerByDate,
     getDisplayStatusForDate,
-    getNextTrackerState,
-    NotePip
-} from '@/features/trackers/utils/tracker-utils';
-import { parseLocalDate, toLocalDateString } from '@/lib/date-utils';
+    getNextTrackerState
+} from '@kugelblitz104/habit-tracker-data/features/trackers/utils/tracker-utils';
+import { NotePip } from '@/features/trackers/components/tracker-icons';
+import {
+    parseLocalDate,
+    toLocalDateString
+} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { useLongPress } from '@/lib/use-long-press';
-import { DisplayStatus, TrackerStatus } from '@/types/types';
+import { DisplayStatus, TrackerStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { useQuery } from '@tanstack/react-query';
 import type { CSSProperties } from 'react';
 import { useMemo, useState } from 'react';

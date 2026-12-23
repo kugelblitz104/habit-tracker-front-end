@@ -3,7 +3,10 @@ import { useDetailOrigin } from '@/components/layouts/detail-origin';
 import { BackLink } from '@/components/ui/back-link';
 import { ErrorPage } from '@/components/layouts/error-page';
 import { LoadingContent } from '@/components/layouts/loading-page';
-import { getTaskQueryOptions, useTaskBySlug } from '@/features/tasks/api/get-tasks';
+import {
+    getTaskQueryOptions,
+    useTaskBySlug
+} from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
 import { TaskDetailBody } from '@/features/tasks/components/task-detail-body';
 import { parseEntityRef } from '@/lib/entity-ref';
 import { useAuth } from '@/lib/auth-context';

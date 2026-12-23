@@ -4,10 +4,14 @@ import { FrequencyPicker } from '@/components/ui/forms/frequency-picker';
 import { LabeledSwitch } from '@/components/ui/forms/labeled-switch';
 import { TextField } from '@/components/ui/forms/text-field';
 import { TimePicker } from '@/components/ui/forms/time-picker';
-import { hasDay, toggleDay, weekdayColumns } from '@/features/habits/utils/weekday-mask';
+import {
+    hasDay,
+    toggleDay,
+    weekdayColumns
+} from '@kugelblitz104/habit-tracker-data/features/habits/utils/weekday-mask';
 import { useAuth } from '@/lib/auth-context';
 import { validationPatterns } from '@/lib/input-sanitization';
-import type { Frequency } from '@/types/types';
+import type { Frequency } from '@kugelblitz104/habit-tracker-data/types/types';
 import { Field, Fieldset, Label, Textarea } from '@headlessui/react';
 import { Controller, useFormContext } from 'react-hook-form';
 

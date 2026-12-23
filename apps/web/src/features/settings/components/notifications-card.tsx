@@ -1,8 +1,12 @@
-import { PushService, type ProfileRead, type ProfileUpdate } from '@/api';
+import {
+    PushService,
+    type ProfileRead,
+    type ProfileUpdate
+} from '@kugelblitz104/habit-tracker-data/api';
 import { Button } from '@/components/ui/buttons/button';
 import { EmberToggle } from '@/components/ui/forms/ember-toggle';
 import { themedInputClass, themedInputStyle } from '@/components/ui/forms/input-styles';
-import { useVapidPublicKey } from '@/features/notifications/api/get-vapid-key';
+import { useVapidPublicKey } from '@kugelblitz104/habit-tracker-data/features/notifications/api/get-vapid-key';
 import { OffsetChips } from '@/features/notifications/components/offset-chips';
 import {
     isProfileRegistered,
@@ -11,8 +15,8 @@ import {
     unmarkProfileRegistered
 } from '@/features/notifications/utils/device-registration';
 import { base64UrlToBytes } from '@/features/notifications/utils/device-registration';
-import { useUpdateProfile } from '@/features/profiles/api/update-profiles';
-import { apiErrorMessage } from '@/lib/api-error-message';
+import { useUpdateProfile } from '@kugelblitz104/habit-tracker-data/features/profiles/api/update-profiles';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { Send } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { toast } from 'react-toastify';

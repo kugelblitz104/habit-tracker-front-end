@@ -1,4 +1,4 @@
-import type { ProjectRead } from '@/api';
+import type { ProjectRead } from '@kugelblitz104/habit-tracker-data/api';
 import { BackLink } from '@/components/ui/back-link';
 import { Button } from '@/components/ui/buttons/button';
 import { Pencil } from 'lucide-react';

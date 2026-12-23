@@ -1,5 +1,5 @@
 import { formLabelClass } from '@/components/ui/forms/form-field-styles';
-import { type Frequency } from '@/types/types';
+import { type Frequency } from '@kugelblitz104/habit-tracker-data/types/types';
 import { Field, Input, Label, Radio, RadioGroup } from '@headlessui/react';
 import { useState } from 'react';
 

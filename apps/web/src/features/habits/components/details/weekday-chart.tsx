@@ -1,4 +1,4 @@
-import { weekdayColumns } from '@/features/habits/utils/weekday-mask';
+import { weekdayColumns } from '@kugelblitz104/habit-tracker-data/features/habits/utils/weekday-mask';
 import { DetailPanel } from './detail-panel';
 
 type WeekdayChartProps = {

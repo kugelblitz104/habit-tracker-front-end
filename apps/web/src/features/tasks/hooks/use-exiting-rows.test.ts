@@ -1,5 +1,5 @@
-import type { TaskRead } from '@/api';
-import { TaskStatus } from '@/types/types';
+import type { TaskRead } from '@kugelblitz104/habit-tracker-data/api';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { describe, expect, it } from 'vitest';
 import { withHeldRows } from './use-exiting-rows';
 

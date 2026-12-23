@@ -1,6 +1,6 @@
-import type { ProfileRead, ProfileUpdate } from '@/api';
-import { useUpdateProfile } from '@/features/profiles/api/update-profiles';
-import { apiErrorMessage } from '@/lib/api-error-message';
+import type { ProfileRead, ProfileUpdate } from '@kugelblitz104/habit-tracker-data/api';
+import { useUpdateProfile } from '@kugelblitz104/habit-tracker-data/features/profiles/api/update-profiles';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { Minus, Plus } from 'lucide-react';
 import { toast } from 'react-toastify';
 

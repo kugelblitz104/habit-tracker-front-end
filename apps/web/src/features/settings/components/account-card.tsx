@@ -1,7 +1,7 @@
-import type { UserUpdate } from '@/api';
+import type { UserUpdate } from '@kugelblitz104/habit-tracker-data/api';
 import { UpdateUserForm } from '@/features/auth/components/update-user-form';
-import { apiErrorMessage } from '@/lib/api-error-message';
-import { updateUser } from '@/features/users/api/update-users';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import { updateUser } from '@kugelblitz104/habit-tracker-data/features/users/api/update-users';
 import { useAuth } from '@/lib/auth-context';
 import { useNavigate } from 'react-router';
 import { toast } from 'react-toastify';

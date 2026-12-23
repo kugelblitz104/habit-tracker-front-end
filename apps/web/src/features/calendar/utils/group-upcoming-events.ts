@@ -1,4 +1,4 @@
-import type { CalendarEventRead } from '@/api';
+import type { CalendarEventRead } from '@kugelblitz104/habit-tracker-data/api';
 
 export type UpcomingDay = { date: string; events: CalendarEventRead[] };
 

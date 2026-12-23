@@ -1,8 +1,8 @@
 import { Button } from '@/components/ui/buttons/button';
 import { exportHabits, importHabits } from '@/features/habits/api/import-export-habits';
-import { invalidateHabits } from '@/features/habits/api/query-keys';
+import { invalidateHabits } from '@kugelblitz104/habit-tracker-data/features/habits/api/query-keys';
 import { exportProfileEntity, type BackupEntity } from '@/features/settings/api/profile-backup';
-import { apiErrorMessage } from '@/lib/api-error-message';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { exportTasksMarkdown } from '@/features/tasks/api/export-tasks';
 import { useAuth } from '@/lib/auth-context';
 import { useQueryClient } from '@tanstack/react-query';

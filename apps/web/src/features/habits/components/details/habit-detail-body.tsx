@@ -5,9 +5,12 @@ import { StreakChart } from '@/features/habits/components/details/streak-chart';
 import { WeekdayChart } from '@/features/habits/components/details/weekday-chart';
 import { DeleteHabitModal } from '@/features/habits/components/modals/delete-habit-modal';
 import { useHabitDetailData } from '@/features/habits/hooks/use-habit-detail-data';
-import { EVERY_DAY, formatReminder } from '@/features/habits/utils/weekday-mask';
+import {
+    EVERY_DAY,
+    formatReminder
+} from '@kugelblitz104/habit-tracker-data/features/habits/utils/weekday-mask';
 import { useAuth } from '@/lib/auth-context';
-import { parseServerDate } from '@/lib/date-utils';
+import { parseServerDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { Archive, ArchiveRestore, Bell, MessageCircleQuestion, Pencil, Trash } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { useEffect, useState } from 'react';

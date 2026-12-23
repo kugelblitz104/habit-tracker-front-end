@@ -1,4 +1,7 @@
-import { parseLocalDate, toLocalDateString } from '@/lib/date-utils';
+import {
+    parseLocalDate,
+    toLocalDateString
+} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 
 /**
  * Time-to-due model for the Countdown surfaces. Everything derives from a

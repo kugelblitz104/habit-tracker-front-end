@@ -1,4 +1,9 @@
-.react-router
-build
-node_modules
-README.md
+**/.react-router
+**/build
+**/node_modules
+**/.env
+**/.expo
+**/dist
+.git
+.claude
+**/*.md

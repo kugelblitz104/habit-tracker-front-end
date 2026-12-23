@@ -1,4 +1,4 @@
-import type { ProjectRead, ProjectUpdate } from '@/api';
+import type { ProjectRead, ProjectUpdate } from '@kugelblitz104/habit-tracker-data/api';
 import { CARD_SURFACE_STYLE } from '@/components/ui/surface-styles';
 import { sanitizeFormData, sanitizeMultilineText, sanitizeText } from '@/lib/input-sanitization';
 import { useRecentColors } from '@/lib/use-recent-colors';

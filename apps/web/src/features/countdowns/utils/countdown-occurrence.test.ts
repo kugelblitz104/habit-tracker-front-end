@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { parseLocalDate } from '@/lib/date-utils';
+import { parseLocalDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import parityDoc from '@/test-support/countdown-occurrence-cases.json';
 
 import { type CountdownRepeat, nextOccurrence } from './countdown';

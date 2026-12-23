@@ -1,6 +1,6 @@
 import { Listbox, ListboxButton, ListboxOption, ListboxOptions } from '@headlessui/react';
 import { ArrowDownRight, ArrowUpRight, ChevronDown } from 'lucide-react';
-import type { DropdownOption, SortDirection } from '@/types/types';
+import type { DropdownOption, SortDirection } from '@kugelblitz104/habit-tracker-data/types/types';
 import { POPOVER_MOTION_CLASS } from '@/components/ui/menu';
 
 type SortListProps = {

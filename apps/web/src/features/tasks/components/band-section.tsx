@@ -1,5 +1,5 @@
-import type { ProjectRead, TaskRead } from '@/api';
-import type { TaskStatus } from '@/types/types';
+import type { ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
+import type { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { ChevronRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useExitingRows } from '../hooks/use-exiting-rows';

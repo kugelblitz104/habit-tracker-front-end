@@ -2,7 +2,7 @@ import { CaptureFormCard } from '@/components/ui/forms/capture-form-card';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import { markJustCreated } from '@/lib/just-created';
-import { useCreateCountdown } from '../api/create-countdowns';
+import { useCreateCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/create-countdowns';
 import type { CountdownCaptureDraft } from './countdown-capture-bar';
 import { CountdownFormFields, type CountdownFormValues } from './countdown-form-fields';
 

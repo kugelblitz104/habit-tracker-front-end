@@ -3,7 +3,7 @@ import type { APIRequestContext, Locator, Page } from '@playwright/test';
 import { authHeaders, type Account } from '../fixtures/api';
 import { dayFrom } from '../fixtures/clock';
 import { GOLDEN } from '../fixtures/golden-profile';
-import { TaskStatus } from '@/types/types';
+import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { expect, gotoAppRoute, taskRowTitle, test } from '../fixtures/test';
 
 /**

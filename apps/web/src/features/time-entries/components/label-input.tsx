@@ -1,6 +1,6 @@
 import { Input } from '@/components/ui/forms/input';
 import { useId, useMemo } from 'react';
-import { useTimeEntries } from '../api/get-time-entries';
+import { useTimeEntries } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/get-time-entries';
 
 type LabelInputProps = {
     profileId: number | null | undefined;

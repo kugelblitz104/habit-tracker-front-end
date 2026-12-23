@@ -1,4 +1,4 @@
-import type { JournalEntryRead } from '@/api';
+import type { JournalEntryRead } from '@kugelblitz104/habit-tracker-data/api';
 
 /**
  * The reminder's decision logic, kept pure so it can be tested without a

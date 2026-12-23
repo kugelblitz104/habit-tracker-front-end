@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useUpdateTimeEntry } from '../api/update-time-entries';
+import { useUpdateTimeEntry } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/update-time-entries';
 
 type ActiveEntryLike = { id: number; label?: string | null } | null | undefined;
 

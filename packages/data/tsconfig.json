@@ -1,0 +1,17 @@
+{
+    "include": ["src", "vitest.config.ts"],
+    "compilerOptions": {
+        "lib": ["ES2022"],
+        "types": ["node"],
+        "target": "ES2022",
+        "module": "esnext",
+        "moduleResolution": "bundler",
+        "verbatimModuleSyntax": true,
+        "noEmit": true,
+        "resolveJsonModule": true,
+        "skipLibCheck": true,
+        "strict": true,
+        "forceConsistentCasingInFileNames": true,
+        "noUncheckedIndexedAccess": true
+    }
+}

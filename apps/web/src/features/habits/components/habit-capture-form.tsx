@@ -1,10 +1,10 @@
-import type { HabitCreate } from '@/api';
+import type { HabitCreate } from '@kugelblitz104/habit-tracker-data/api';
 import { CaptureFormCard } from '@/components/ui/forms/capture-form-card';
-import { EVERY_DAY } from '@/features/habits/utils/weekday-mask';
+import { EVERY_DAY } from '@kugelblitz104/habit-tracker-data/features/habits/utils/weekday-mask';
 import { sanitizeFormData, sanitizeMultilineText, sanitizeText } from '@/lib/input-sanitization';
 import { FormProvider, useForm, type SubmitHandler } from 'react-hook-form';
 import { toast } from 'react-toastify';
-import { useCreateHabit } from '../api/create-habits';
+import { useCreateHabit } from '@kugelblitz104/habit-tracker-data/features/habits/api/create-habits';
 import { HabitFormFields, type HabitFormValues } from './details/habit-form-fields';
 
 type HabitCaptureFormProps = {

@@ -1,12 +1,12 @@
-import type { CountdownRead } from '@/api';
+import type { CountdownRead } from '@kugelblitz104/habit-tracker-data/api';
 import { BaseModal } from '@/components/ui/modals/base-modal';
 import { Button } from '@/components/ui/buttons/button';
 import { DetailPane } from '@/components/layouts/detail-pane';
 import { PageShell } from '@/components/layouts/page-shell';
 import { QueryState } from '@/components/ui/query-state';
 import { CARD_SURFACE_STYLE } from '@/components/ui/surface-styles';
-import { useCountdownCategories } from '@/features/countdowns/api/get-countdown-categories';
-import { useCountdowns } from '@/features/countdowns/api/get-countdowns';
+import { useCountdownCategories } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdown-categories';
+import { useCountdowns } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdowns';
 import {
     CountdownCaptureBar,
     type CountdownCaptureDraft

@@ -1,4 +1,4 @@
-import { toLocalDateString } from '@/lib/date-utils';
+import { toLocalDateString } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { isPastPromptTime, msUntilPromptTime, shouldCatchUp } from './journal-reminder';
 

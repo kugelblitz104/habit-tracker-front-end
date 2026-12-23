@@ -1,4 +1,4 @@
-import type { UserRead, UserUpdate } from '@/api';
+import type { UserRead, UserUpdate } from '@kugelblitz104/habit-tracker-data/api';
 import { Button } from '@/components/ui/buttons/button';
 import {
     fieldLabelClass,

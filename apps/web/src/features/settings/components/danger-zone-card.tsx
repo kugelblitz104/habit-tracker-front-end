@@ -5,9 +5,9 @@ import {
     deleteAllTasks,
     deleteAllTimeEntries,
     deleteAllTrackers
-} from '@/features/settings/api/bulk-delete';
-import { apiErrorMessage } from '@/lib/api-error-message';
-import { deleteUser } from '@/features/users/api/delete-users';
+} from '@kugelblitz104/habit-tracker-data/features/settings/api/bulk-delete';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import { deleteUser } from '@kugelblitz104/habit-tracker-data/features/users/api/delete-users';
 import { DeleteUserDataModal } from '@/features/users/components/delete-user-data-modal';
 import { useAuth } from '@/lib/auth-context';
 import { useQueryClient } from '@tanstack/react-query';

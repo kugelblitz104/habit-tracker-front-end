@@ -1,5 +1,5 @@
-import { OpenAPI } from '@/api';
-import { Refresh } from '@/features/auth/api/refresh';
+import { OpenAPI } from '@kugelblitz104/habit-tracker-data/api';
+import { Refresh } from '@kugelblitz104/habit-tracker-data/features/auth/api/refresh';
 import axios from 'axios';
 
 // Configure the OpenAPI generated client

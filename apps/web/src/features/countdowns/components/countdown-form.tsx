@@ -1,6 +1,6 @@
-import type { CountdownRead } from '@/api';
+import type { CountdownRead } from '@kugelblitz104/habit-tracker-data/api';
 import { Button } from '@/components/ui/buttons/button';
-import { useUpdateCountdown } from '@/features/countdowns/api/update-countdowns';
+import { useUpdateCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/update-countdowns';
 import {
     CountdownFormFields,
     type CountdownFormValues

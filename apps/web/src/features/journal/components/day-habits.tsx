@@ -1,8 +1,8 @@
-import { useHabits } from '@/features/habits/api/get-habits';
-import { shiftDay } from '@/lib/date-utils';
-import { TrackerStatus } from '@/types/types';
+import { useHabits } from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habits';
+import { shiftDay } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { TrackerStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { Check, Minus, SkipForward } from 'lucide-react';
-import { useDayTrackers } from '../api/get-day-trackers';
+import { useDayTrackers } from '@kugelblitz104/habit-tracker-data/features/journal/api/get-day-trackers';
 import { habitsExpectedOn } from '../utils/day-summary';
 import { DayRow, DaySection } from './day-section';
 

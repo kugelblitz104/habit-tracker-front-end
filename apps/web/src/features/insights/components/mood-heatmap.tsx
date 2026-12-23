@@ -1,6 +1,9 @@
-import { useJournalEntries } from '@/features/journal/api/get-journal-entries';
+import { useJournalEntries } from '@kugelblitz104/habit-tracker-data/features/journal/api/get-journal-entries';
 import { DAY_QUALITY_GROUPS, dayQualityColor } from '@/features/journal/utils/day-quality';
-import { parseLocalDate, toLocalDateString } from '@/lib/date-utils';
+import {
+    parseLocalDate,
+    toLocalDateString
+} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { useMemo } from 'react';
 import { Link } from 'react-router';
 import { buildMoodWeeks } from '../utils/mood-grid';

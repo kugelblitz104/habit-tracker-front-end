@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { toast } from 'react-toastify';
 import { markJustCreated } from '@/lib/just-created';
-import { useCreateTask } from '../api/create-tasks';
+import { useCreateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/create-tasks';
 import type { MenuPoint } from './task-context-menu/index';
 
 type SubtaskQuickAddProps = {

@@ -1,4 +1,4 @@
-import type { ProfileRead } from '@/api';
+import type { ProfileRead } from '@kugelblitz104/habit-tracker-data/api';
 
 type ProfileAvatarProps = {
     profile: ProfileRead | null | undefined;

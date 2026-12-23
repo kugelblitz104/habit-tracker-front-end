@@ -1,6 +1,11 @@
 import { Button } from '@/components/ui/buttons/button';
 import { fieldClass, fieldStyle } from '@/components/ui/forms/field-tiers';
-import { isValidDay, parseLocalDate, relativeDayLabel, shiftDay } from '@/lib/date-utils';
+import {
+    isValidDay,
+    parseLocalDate,
+    relativeDayLabel,
+    shiftDay
+} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
 
