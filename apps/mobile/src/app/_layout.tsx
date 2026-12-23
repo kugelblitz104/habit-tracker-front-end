@@ -40,6 +40,12 @@ export default function RootLayout() {
                         >
                             <Stack.Screen name='(tabs)' options={{ headerShown: false }} />
                             <Stack.Screen name='task/[id]' options={{ title: 'Task' }} />
+                            <Stack.Screen name='habit/[id]' options={{ title: 'Habit' }} />
+                            <Stack.Screen name='habit/new' options={{ title: 'New habit' }} />
+                            <Stack.Screen
+                                name='habit/edit/[id]'
+                                options={{ title: 'Edit habit' }}
+                            />
                         </Stack>
                     </AppProvider>
                 ) : (

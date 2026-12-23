@@ -1,43 +1,44 @@
 import type { HabitRead } from '@kugelblitz104/habit-tracker-data/api';
-import { getHabitKpis } from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habit-kpis';
 import { useHabits } from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habits';
 import {
     useHabitKpisBatch,
     useHabitTrackersBatch
 } from '@kugelblitz104/habit-tracker-data/features/habits/hooks/use-habit-batch-data';
 import {
+    sortOptions,
+    useHabitListSort
+} from '@kugelblitz104/habit-tracker-data/features/habits/hooks/use-habit-list-sort';
+import {
     buildHabitRowData,
+    streakMap,
     type HabitRowData
 } from '@kugelblitz104/habit-tracker-data/features/habits/utils/habit-row-data';
-import { invalidateHabitTrackers } from '@kugelblitz104/habit-tracker-data/features/trackers/api/query-keys';
-import { useTrackerMutations } from '@kugelblitz104/habit-tracker-data/features/trackers/hooks/use-tracker-mutations';
 import { cycleTrackerOptimistically } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/cycle-tracker';
-import {
-    patchHabitTrackersBatch,
-    reconcileHabitKpis
-} from '@kugelblitz104/habit-tracker-data/features/trackers/utils/habit-kpi-cache';
+import { patchHabitTrackersBatch } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/habit-kpi-cache';
 import { getDisplayStatusForDate } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/tracker-utils';
 import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { toLocalDateString } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { DisplayStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { useQueryClient } from '@tanstack/react-query';
+import { router } from 'expo-router';
 import { Flame } from 'lucide-react-native';
-import { useMemo, useRef } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import {
     ActivityIndicator,
-    Alert,
-    FlatList,
     Pressable,
     RefreshControl,
+    SectionList,
     StyleSheet,
     Text,
     View
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from './app-context';
+import { OptionSheet } from './option-sheet';
 import { ScreenHeader } from './screen-header';
 import { colors } from './theme';
 import { useToday } from './use-today';
+import { useTrackerWrites } from './use-tracker-writes';
 
 const DAYS = 7;
 const weekday = new Intl.DateTimeFormat('en-US', { weekday: 'narrow' });
@@ -61,23 +62,23 @@ export const HabitGrid = () => {
     const trackersBatch = useHabitTrackersBatch({ profileId, days: DAYS, endDate });
     const kpisBatch = useHabitKpisBatch({ profileId });
 
-    const habits = useMemo(
-        () => (habitsQuery.data?.habits ?? []).filter((h) => !h.archived),
-        [habitsQuery.data]
-    );
+    const habits = useMemo(() => habitsQuery.data?.habits ?? [], [habitsQuery.data]);
     const rows = useMemo(
         () => buildHabitRowData(habits, trackersBatch.byHabit, kpisBatch.byHabit, today),
         [habits, trackersBatch.byHabit, kpisBatch.byHabit, today]
     );
 
     const inFlight = useRef(new Set<string>());
-    const { trackerCreate, trackerUpdate } = useTrackerMutations({
-        onSuccess: (data) => {
-            invalidateHabitTrackers(queryClient, data.habit_id);
-            void reconcileHabitKpis(queryClient, data.habit_id, getHabitKpis);
-        },
-        onError: () => Alert.alert('Failed to update habit. Please try again.')
-    });
+    const { trackerCreate, trackerUpdate } = useTrackerWrites();
+
+    const [grouped, setGrouped] = useState(false);
+    const [pickingSort, setPickingSort] = useState(false);
+    const streaks = useMemo(() => streakMap(rows), [rows]);
+    const list = useHabitListSort(habits, streaks, grouped);
+    const showArchived = list.selectedFilters.includes('archived');
+    const sections = (list.groupedHabits ?? [['', list.sortedHabits] as const])
+        .filter(([, data]) => data.length > 0)
+        .map(([title, data]) => ({ title, data }));
 
     const toggle = (habitId: number, date: Date) => {
         const row = rows.get(habitId);
@@ -100,6 +101,26 @@ export const HabitGrid = () => {
     return (
         <SafeAreaView edges={['top']} style={styles.container}>
             <ScreenHeader title='Habits' />
+            <View style={styles.actions}>
+                <Action
+                    label='New'
+                    accessibilityLabel='New habit'
+                    onPress={() => router.push('/habit/new')}
+                />
+                <Action
+                    label={`${list.selectedSort.label} ${list.sortDirection === 'asc' ? '↑' : '↓'}`}
+                    accessibilityLabel={`Sort: ${list.selectedSort.label}, ${list.sortDirection === 'asc' ? 'ascending' : 'descending'}`}
+                    onPress={() => setPickingSort(true)}
+                />
+                <Action label='Group' selected={grouped} onPress={() => setGrouped(!grouped)} />
+                <Action
+                    label='Archived'
+                    selected={showArchived}
+                    onPress={() =>
+                        list.handleFilterChange({ field: 'archived', label: 'Archived' })
+                    }
+                />
+            </View>
 
             <View style={styles.row}>
                 <View style={styles.nameCell} />
@@ -113,9 +134,17 @@ export const HabitGrid = () => {
             {loading ? (
                 <ActivityIndicator color={colors.text} style={{ marginTop: 32 }} />
             ) : (
-                <FlatList
-                    data={habits}
+                <SectionList
+                    sections={sections}
                     keyExtractor={(h) => String(h.id)}
+                    stickySectionHeadersEnabled={false}
+                    renderSectionHeader={({ section }) =>
+                        section.title ? (
+                            <Text accessibilityRole='header' style={styles.section}>
+                                {section.title}
+                            </Text>
+                        ) : null
+                    }
                     refreshControl={<RefreshControl refreshing={false} onRefresh={refresh} />}
                     ListEmptyComponent={
                         <Text style={loadError ? styles.error : styles.muted}>
@@ -134,9 +163,40 @@ export const HabitGrid = () => {
                     )}
                 />
             )}
+            {pickingSort && (
+                <OptionSheet
+                    title='Sort by (pick again to reverse)'
+                    options={sortOptions.map(({ field, label }) => ({ value: field, label }))}
+                    selected={list.selectedSort.field}
+                    onSelect={(field) => {
+                        const option = sortOptions.find((o) => o.field === field);
+                        if (option) list.handleSortChange(option);
+                    }}
+                    onClose={() => setPickingSort(false)}
+                />
+            )}
         </SafeAreaView>
     );
 };
+
+type ActionProps = {
+    label: string;
+    accessibilityLabel?: string;
+    selected?: boolean;
+    onPress: () => void;
+};
+
+const Action = ({ label, accessibilityLabel, selected, onPress }: ActionProps) => (
+    <Pressable
+        accessibilityRole='button'
+        accessibilityLabel={accessibilityLabel}
+        accessibilityState={selected === undefined ? undefined : { selected }}
+        onPress={onPress}
+        style={[styles.action, selected && { borderColor: colors.accent }]}
+    >
+        <Text style={{ color: selected ? colors.accent : colors.text }}>{label}</Text>
+    </Pressable>
+);
 
 type HabitRowProps = {
     habit: HabitRead;
@@ -147,8 +207,13 @@ type HabitRowProps = {
 
 const HabitRow = ({ habit, row, dates, onToggle }: HabitRowProps) => (
     <View style={styles.row}>
-        <View style={styles.nameCell}>
-            <Text style={styles.name} numberOfLines={1}>
+        <Pressable
+            accessibilityRole='button'
+            accessibilityLabel={`${habit.name}, streak ${row?.streak ?? 0}. Open details`}
+            onPress={() => router.push(`/habit/${habit.id}`)}
+            style={styles.nameCell}
+        >
+            <Text style={[styles.name, habit.archived && styles.muted]} numberOfLines={1}>
                 {habit.name}
             </Text>
             {row && row.streak > 0 ? (
@@ -159,7 +224,7 @@ const HabitRow = ({ habit, row, dates, onToggle }: HabitRowProps) => (
             ) : (
                 <Text style={styles.muted}>–</Text>
             )}
-        </View>
+        </Pressable>
         {dates.map((date) => {
             const status = getDisplayStatusForDate(
                 row?.trackers ?? [],
@@ -195,6 +260,17 @@ const cellStyle = (status: DisplayStatus, color: string) => {
 
 const styles = StyleSheet.create({
     container: { flex: 1, paddingHorizontal: 16 },
+    actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 8 },
+    action: {
+        minHeight: 40,
+        justifyContent: 'center',
+        paddingHorizontal: 12,
+        borderRadius: 8,
+        borderWidth: 1,
+        borderColor: colors.border,
+        backgroundColor: colors.surface
+    },
+    section: { color: colors.muted, fontSize: 13, fontWeight: '600', marginTop: 12 },
     muted: { color: colors.muted },
     error: { color: colors.danger },
     row: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 6 },
