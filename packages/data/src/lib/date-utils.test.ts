@@ -135,7 +135,7 @@ describe('parseServerDate', () => {
         const naive = '2026-07-10T16:38:36';
         const asLocalWallTime = new Date(2026, 6, 10, 16, 38, 36);
         expect(parseServerDate(naive).getTime() - asLocalWallTime.getTime()).toBe(
-            -asLocalWallTime.getTimezoneOffset() * 60000
+            0 - asLocalWallTime.getTimezoneOffset() * 60000
         );
     });
 
