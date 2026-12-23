@@ -22,4 +22,5 @@ bun run generate-api   # regenerate the API client from the backend on :8080
 React, its types, React DOM, TanStack Query and Axios are pinned once, in the `catalog` of the root
 `package.json`. Change them there, never in one app: two copies break hooks and contexts.
 
-`Dockerfile` and `railway.toml` are at the root because the web build needs `packages/data`.
+`Dockerfile` is at the root because the web build needs `packages/data`. The health check, restart limit
+and watch paths are set in the Railway service settings.
