@@ -2,16 +2,17 @@
 
 Expo (React Native) client for the `habit-tracker` backend.
 
-The data layer (API client, query hooks, KPI maths) comes from the private package
-`@kugelblitz104/habit-tracker-data` on GitHub Packages, shared with the web app. `.npmrc`
-reads a personal access token with `read:packages` from `GITHUB_TOKEN`.
+The data layer (API client, query hooks, KPI maths) comes from
+[`packages/data`](../../packages/data), shared with the web app.
 
 ```bash
-export GITHUB_TOKEN=<token with read:packages>
-bun install
-bun run android      # or: bun run web
-bunx tsc --noEmit
+bun install           # from the repo root
+bun run android       # from here, or: bun run web
+bun run typecheck
 ```
+
+React, React DOM, TanStack Query and Axios versions come from the root `catalog`. React has to
+match the version React Native expects, so change it there when upgrading Expo.
 
 The API defaults to `http://localhost:8080`. On a phone or emulator set it explicitly:
 
