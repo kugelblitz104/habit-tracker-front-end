@@ -1,10 +1,6 @@
-import type { TaskRead } from '@kugelblitz104/habit-tracker-data/api';
-import {
-    parseLocalDate,
-    parseServerDate,
-    toLocalDateString
-} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
-import { TaskStatus, type TaskBand } from '@kugelblitz104/habit-tracker-data/types/types';
+import type { TaskRead } from '../../../api';
+import { parseLocalDate, parseServerDate, toLocalDateString } from '../../../lib/date-utils';
+import { TaskStatus, type TaskBand } from '../../../types/types';
 
 /**
  * Client-side urgency banding, first match wins. This is the only

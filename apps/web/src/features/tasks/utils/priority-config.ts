@@ -57,13 +57,6 @@ export const PRIORITY_LEVELS: PriorityLevel[] = [
     }
 ];
 
-/**
- * Named because Low is the one level with a rule attached to its exact value:
- * `task-bands.ts` tops Soon up from Low tasks and from no other level. The rest
- * are read positionally out of PRIORITY_LEVELS.
- */
-export const PRIORITY_LOW = 1;
-
 /** Labels only, indexed by priority value — convenience view for chips/sections. */
 export const PRIORITY_LABELS: string[] = PRIORITY_LEVELS.map((level) => level.label);
 

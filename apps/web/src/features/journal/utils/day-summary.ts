@@ -4,7 +4,7 @@ import type {
     TimeEntryRead,
     TrackerRead
 } from '@kugelblitz104/habit-tracker-data/api';
-import { formatCompactTime } from '@/features/tasks/utils/task-format';
+import { formatCompactTime } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
 import { isAutoSkipped } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/tracker-utils';
 import {
     parseLocalDate,

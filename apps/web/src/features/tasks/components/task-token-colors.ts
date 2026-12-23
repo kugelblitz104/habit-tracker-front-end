@@ -1,4 +1,4 @@
-import type { TaskTokenType } from '../utils/parse-task-input';
+import type { TaskTokenType } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/parse-task-input';
 
 /** Accent per recognized quick-add token, painted by the highlight overlay. */
 export const TASK_TOKEN_COLORS: Record<TaskTokenType, string> = {

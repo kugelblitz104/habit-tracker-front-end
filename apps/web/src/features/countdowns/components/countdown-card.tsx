@@ -8,7 +8,10 @@ import {
     repeatLabel,
     type Countdown
 } from '@/features/countdowns/utils/countdown';
-import { formatCompactTime, formatShortDate } from '@/features/tasks/utils/task-format';
+import {
+    formatCompactTime,
+    formatShortDate
+} from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
 import { parseLocalDate, parseServerDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { ExternalLink, Repeat } from 'lucide-react';
 import type { ReactNode } from 'react';

@@ -7,7 +7,7 @@ import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/react
 import { ChevronRight } from 'lucide-react';
 import { toast } from 'react-toastify';
 import { passesDateFilter, type TaskControlsState } from '../utils/task-controls';
-import { formatShortDate } from '../utils/task-format';
+import { formatShortDate } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
 import type { SluggedEntity } from '@/lib/entity-ref';
 import { StatusControl } from './status-control';
 

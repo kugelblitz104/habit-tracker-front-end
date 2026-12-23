@@ -3,7 +3,12 @@ import { getCountdown } from '@/features/countdowns/utils/countdown';
 import { parseLocalDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 
-import { computeBand, isStale, STALE_AFTER_DAYS, startOfToday } from './compute-band';
+import {
+    computeBand,
+    isStale,
+    STALE_AFTER_DAYS,
+    startOfToday
+} from '@kugelblitz104/habit-tracker-data/features/tasks/utils/compute-band';
 
 /**
  * Why a task needs attention, as chip text for the detail header.

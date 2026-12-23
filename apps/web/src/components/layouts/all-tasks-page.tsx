@@ -20,7 +20,8 @@ import { useTaskDetailPane } from '@/features/tasks/hooks/use-task-detail-pane';
 import { useTaskMarkdownExport } from '@/features/tasks/hooks/use-task-markdown-export';
 import { useTaskSelection } from '@/features/tasks/hooks/use-task-selection';
 import { useTaskStatusChange } from '@/features/tasks/hooks/use-task-status-change';
-import { isClosedStatus, showClosedSection } from '@/features/tasks/utils/task-controls';
+import { showClosedSection } from '@/features/tasks/utils/task-controls';
+import { isClosedStatus } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-ranking';
 import {
     readRememberedTaskCount,
     rememberTaskCount

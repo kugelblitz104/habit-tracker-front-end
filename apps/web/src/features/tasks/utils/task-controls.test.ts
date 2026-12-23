@@ -8,8 +8,13 @@ import {
 } from '@kugelblitz104/habit-tracker-data/test-support/factories';
 import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 
-import { startOfToday } from './compute-band';
-import { groupTasksByBand } from './task-bands';
+import { startOfToday } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/compute-band';
+import { groupTasksByBand } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-bands';
+import {
+    compareSmart,
+    isClosedStatus,
+    statusRank
+} from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-ranking';
 import {
     ACTIVE_STATUS_VALUES,
     activeFilterChips,
@@ -17,15 +22,12 @@ import {
     ALL_PRIORITY_VALUES,
     ALL_STATUS_VALUES,
     buildTaskSections,
-    compareSmart,
     DEFAULT_TASK_CONTROLS,
-    isClosedStatus,
     isDefaultControls,
     passesDateFilter,
     showClosedSection,
     sortTasks,
     splitTasksForControls,
-    statusRank,
     type TaskControlsState
 } from './task-controls';
 

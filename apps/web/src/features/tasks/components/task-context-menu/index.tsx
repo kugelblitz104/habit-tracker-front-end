@@ -15,7 +15,7 @@ import { toast } from 'react-toastify';
 import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
 import { useDeleteTaskWithConfirm } from '../../hooks/use-delete-task-with-confirm';
 import { PRIORITY_LEVELS } from '../../utils/priority-config';
-import { formatShortDate } from '../../utils/task-format';
+import { formatShortDate } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
 import { STATUS_META } from '../status-config';
 import { DateSubmenu } from './date-submenu';
 import { PrioritySubmenu } from './priority-submenu';

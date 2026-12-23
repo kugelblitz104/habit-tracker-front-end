@@ -5,7 +5,7 @@ import { HelpCircle, X } from 'lucide-react';
 
 /**
  * The parts the task and countdown quick-capture bars share: the token pills,
- * the `?` cheatsheet, and the two pure helpers behind them. The scanning loops
+ * the `?` cheatsheet, and the pure helper behind them. The scanning loops
  * of the two parsers stay separate on purpose (see ROADMAP Low priority).
  */
 
@@ -34,18 +34,6 @@ export const removeSegmentToken = (segments: HighlightSegment[], type: string): 
         .map((s) => s.text)
         .join('')
         .replace(/^\s+/, '');
-};
-
-/**
- * The id of the item an `@name` token means: an exact case-insensitive match,
- * else a unique prefix match (so "@mark" finds "Marketing"), else null.
- */
-export const matchByName = (items: { id: number; name: string }[], name: string): number | null => {
-    const lower = name.toLowerCase();
-    const exact = items.find((item) => item.name.toLowerCase() === lower);
-    if (exact) return exact.id;
-    const prefix = items.filter((item) => item.name.toLowerCase().startsWith(lower));
-    return prefix.length === 1 ? prefix[0]!.id : null;
 };
 
 export type TokenPill<T extends string> = { type: T; label: string };

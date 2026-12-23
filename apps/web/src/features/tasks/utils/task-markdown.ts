@@ -4,7 +4,10 @@ import { downloadText } from '@/lib/download';
 import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { STATUS_META } from '../components/status-config';
 import type { TaskSection } from './task-controls';
-import { formatCompactTime, formatShortDate } from './task-format';
+import {
+    formatCompactTime,
+    formatShortDate
+} from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
 import { PRIORITY_LABELS } from './priority-config';
 
 /**

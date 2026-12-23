@@ -1,5 +1,5 @@
-import type { TaskRead } from '@kugelblitz104/habit-tracker-data/api';
-import { statusRank } from './task-controls';
+import type { TaskRead } from '../../../api';
+import { statusRank } from './task-ranking';
 
 /**
  * Sort subtasks for display using the same status ranking as the main list
