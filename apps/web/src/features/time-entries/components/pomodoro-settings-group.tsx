@@ -135,9 +135,7 @@ export const PomodoroSettingsGroup = ({ profile }: { profile: ProfileRead }) => 
             {ROWS.map((row) => (
                 <div key={row.key} className='flex items-center justify-between gap-4 py-3'>
                     <div>
-                        <div className='text-lead font-medium' style={{ color: '#f0e7db' }}>
-                            {row.title}
-                        </div>
+                        <div className='text-lead font-medium text-settings-title'>{row.title}</div>
                         <div className='mt-0.5 text-meta text-text-muted'>{row.description}</div>
                     </div>
                     <Stepper

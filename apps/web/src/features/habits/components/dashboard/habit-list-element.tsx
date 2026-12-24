@@ -179,7 +179,7 @@ export const HabitListElement = ({
                                 </span>
                             </>
                         ) : (
-                            <span className='text-[#5f7688]'>–</span>
+                            <span className='text-habit-text-faint'>–</span>
                         )}
                     </div>
                 </td>

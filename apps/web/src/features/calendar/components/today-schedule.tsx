@@ -57,16 +57,14 @@ const EventRow = ({ event }: { event: CalendarEventRead }) => {
         >
             <div className='w-[54px] flex-none text-right font-mono'>
                 {event.all_day ? (
-                    <div className='text-label' style={{ color: '#8a8177' }}>
-                        all day
-                    </div>
+                    <div className='text-label text-schedule-text'>all day</div>
                 ) : (
                     <>
                         <div className='text-body font-medium' style={{ color: '#d7cec2' }}>
                             {formatEventTime(event.start)}
                         </div>
                         {event.end && (
-                            <div className='text-label' style={{ color: '#6f685e' }}>
+                            <div className='text-label text-whenever-label'>
                                 {formatEventTime(event.end)}
                             </div>
                         )}
@@ -74,13 +72,9 @@ const EventRow = ({ event }: { event: CalendarEventRead }) => {
                 )}
             </div>
             <div className='min-w-0 flex-1'>
-                <div className='text-lead font-medium' style={{ color: '#e7dccb' }}>
-                    {event.title}
-                </div>
+                <div className='text-lead font-medium text-text-secondary'>{event.title}</div>
                 {event.location && (
-                    <div className='mt-[3px] text-meta' style={{ color: '#8a8177' }}>
-                        {event.location}
-                    </div>
+                    <div className='mt-[3px] text-meta text-schedule-text'>{event.location}</div>
                 )}
             </div>
             <span
@@ -274,19 +268,13 @@ export const TodaySchedule = () => {
                     {upcomingEvents.length > 0 && (
                         // Quieter than today's list — today is the focus.
                         <div className='mt-[18px]' style={{ opacity: 0.75 }}>
-                            <div
-                                className='mb-2 font-mono text-label font-semibold uppercase tracking-[0.16em]'
-                                style={{ color: '#6f685e' }}
-                            >
+                            <div className='mb-2 font-mono text-label font-semibold uppercase tracking-[0.16em] text-whenever-label'>
                                 Upcoming
                             </div>
                             <div className='flex flex-col gap-[13px]'>
                                 {visibleUpcomingDays.map((day) => (
                                     <div key={day.date}>
-                                        <div
-                                            className='mb-[6px] font-mono text-label uppercase tracking-[0.16em]'
-                                            style={{ color: '#8a8177' }}
-                                        >
+                                        <div className='mb-[6px] font-mono text-label uppercase tracking-[0.16em] text-schedule-text'>
                                             {formatUpcomingDayLabel(day.date)}
                                         </div>
                                         <div className='flex flex-col gap-[7px]'>
@@ -301,10 +289,7 @@ export const TodaySchedule = () => {
                                 ))}
                             </div>
                             {hiddenUpcomingCount > 0 && (
-                                <p
-                                    className='mt-2 font-mono text-label'
-                                    style={{ color: '#6f685e' }}
-                                >
+                                <p className='mt-2 font-mono text-label text-whenever-label'>
                                     +{hiddenUpcomingCount} more
                                 </p>
                             )}

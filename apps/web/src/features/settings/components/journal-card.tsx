@@ -99,9 +99,7 @@ export const JournalCard = ({ profile }: JournalCardProps) => {
         <SettingsCard label='Journal' labelGapClass='mb-1.5'>
             <div className='flex items-center justify-between gap-4 py-3.5'>
                 <div>
-                    <div className='text-lead font-medium' style={{ color: '#f0e7db' }}>
-                        Daily journal
-                    </div>
+                    <div className='text-lead font-medium text-settings-title'>Daily journal</div>
                     <div className='mt-0.5 text-meta text-text-muted'>
                         Show the Journal tab for a per-day prose entry
                     </div>
@@ -126,8 +124,7 @@ export const JournalCard = ({ profile }: JournalCardProps) => {
                 <div>
                     <label
                         htmlFor='journal-prompt-time'
-                        className='text-lead font-medium'
-                        style={{ color: '#f0e7db' }}
+                        className='text-lead font-medium text-settings-title'
                     >
                         Reminder time
                     </label>
@@ -173,7 +170,7 @@ export const JournalCard = ({ profile }: JournalCardProps) => {
                 style={rowBorderStyle}
             >
                 <div>
-                    <div className='text-lead font-medium' style={{ color: '#f0e7db' }}>
+                    <div className='text-lead font-medium text-settings-title'>
                         Gratitude prompt
                     </div>
                     <div className='mt-0.5 text-meta text-text-muted'>
@@ -193,7 +190,7 @@ export const JournalCard = ({ profile }: JournalCardProps) => {
                 style={rowBorderStyle}
             >
                 <div className='min-w-0'>
-                    <div className='text-lead font-medium' style={{ color: '#f0e7db' }}>
+                    <div className='text-lead font-medium text-settings-title'>
                         Import from Obsidian
                     </div>
                     <div className='mt-0.5 text-meta text-text-muted'>

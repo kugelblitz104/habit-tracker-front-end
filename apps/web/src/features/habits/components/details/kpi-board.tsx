@@ -10,9 +10,9 @@ type KpiBoardProps = {
     compact?: boolean;
 };
 
-const LABEL = 'font-mono text-label uppercase tracking-[0.1em] text-[#7f93a5]';
+const LABEL = 'font-mono text-label uppercase tracking-[0.1em] text-habit-text-dim';
 const VALUE = 'font-display text-[27px] font-bold leading-none text-[#e6eef4]';
-const SUB = 'text-label text-[#7f93a5]';
+const SUB = 'text-label text-habit-text-dim';
 const CARD =
     'bg-[var(--habit-container-bg)] border border-[var(--habit-container-border)] rounded-[12px] px-3 py-[15px] flex flex-col gap-[5px] items-center text-center';
 
@@ -124,7 +124,7 @@ export const KpiBoard = ({ kpis, compact = false }: KpiBoardProps) => {
                 <div className={LABEL}>30-day</div>
                 <Ring
                     fraction={kpis.thirty_day_completion_rate}
-                    accent='var(--habit-detail-accent-ring, #7fa8c9)'
+                    accent='var(--habit-detail-accent-ring)'
                 />
             </div>
 
@@ -132,7 +132,7 @@ export const KpiBoard = ({ kpis, compact = false }: KpiBoardProps) => {
                 <div className={LABEL}>Overall</div>
                 <Ring
                     fraction={kpis.overall_completion_rate}
-                    accent='var(--habit-detail-accent-ring-dim, #5f8aa8)'
+                    accent='var(--habit-detail-accent-ring-dim)'
                 />
             </div>
         </div>
