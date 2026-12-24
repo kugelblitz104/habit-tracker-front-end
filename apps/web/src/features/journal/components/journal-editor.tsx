@@ -7,7 +7,7 @@ type JournalEditorProps = {
     prompt: string;
     value: string;
     onChange: (value: string) => void;
-    /** Commits the field. Fired on blur, and only when something changed. */
+    /** Commits the field. Fired on blur and on Shift+Enter; the caller skips a no-op. */
     onCommit: () => void;
     rows?: number;
     disabled?: boolean;
@@ -42,6 +42,14 @@ export const JournalEditor = ({
             value={value}
             onChange={(event) => onChange(event.target.value)}
             onBlur={onCommit}
+            // Shift+Enter saves here as it does in the task editor; plain Enter
+            // stays a newline.
+            onKeyDown={(event) => {
+                if (event.key !== 'Enter' || !event.shiftKey || event.nativeEvent.isComposing)
+                    return;
+                event.preventDefault();
+                onCommit();
+            }}
             disabled={disabled}
             className='resize-y leading-relaxed'
         />

@@ -13,6 +13,7 @@ import { DayNavigator } from '@/features/journal/components/day-navigator';
 import { DayQualityPicker } from '@/features/journal/components/day-quality-picker';
 import { DayTimeLog } from '@/features/journal/components/day-time-log';
 import { JournalEditor } from '@/features/journal/components/journal-editor';
+import { JOURNAL_IDS, JournalShortcuts } from '@/features/journal/components/journal-shortcuts';
 import { firstUnwrittenDay } from '@kugelblitz104/habit-tracker-data/features/journal/utils/first-unwritten-day';
 import { TaskDetailPane } from '@/features/tasks/components/task-detail-pane';
 import { useTaskDetailPane } from '@/features/tasks/hooks/use-task-detail-pane';
@@ -200,6 +201,7 @@ export const JournalDayPage = () => {
         setQualityDraft(undefined);
     };
 
+    const gratitudeEnabled = activeProfile?.journal_gratitude_enabled !== false;
     const editingDisabled = !activeProfileId || showingPreviousDay;
 
     // Opening one of the day's completed tasks. On a wide screen it fills the
@@ -260,7 +262,8 @@ export const JournalDayPage = () => {
                                 weekday: 'long',
                                 month: 'short',
                                 day: 'numeric'
-                            })}`}
+                            })} (C)`}
+                            aria-keyshortcuts='C'
                         >
                             <SkipForward size={14} />
                             <span>Catch up</span>
@@ -280,6 +283,14 @@ export const JournalDayPage = () => {
                             <span>Reminders</span>
                         </Button>
                     )}
+                    <JournalShortcuts
+                        date={date}
+                        today={today}
+                        catchUpDay={catchUpDay}
+                        gratitudeEnabled={gratitudeEnabled}
+                        onNavigate={goToDay}
+                        onClosePane={showPane ? closeEdit : null}
+                    />
                 </DayNavigator>
 
                 <QueryState
@@ -294,7 +305,7 @@ export const JournalDayPage = () => {
                 <div className='flex flex-col gap-4'>
                     <section className={cardClass} style={CARD_SURFACE_STYLE}>
                         <JournalEditor
-                            id='journal-body'
+                            id={JOURNAL_IDS.body}
                             prompt={activeProfile?.journal_prompt?.trim() || DEFAULT_BODY_PROMPT}
                             value={body}
                             onChange={setBodyDraft}
@@ -304,10 +315,10 @@ export const JournalDayPage = () => {
                             disabled={editingDisabled}
                         />
 
-                        {activeProfile?.journal_gratitude_enabled !== false && (
+                        {gratitudeEnabled && (
                             <div className='mt-5'>
                                 <JournalEditor
-                                    id='journal-gratitude'
+                                    id={JOURNAL_IDS.gratitude}
                                     prompt={GRATITUDE_PROMPT}
                                     value={gratitude}
                                     onChange={setGratitudeDraft}
@@ -355,6 +366,7 @@ export const JournalDayPage = () => {
                                     variant={dirty ? 'primary' : 'ghost'}
                                     onClick={() => save({ body, gratitude })}
                                     disabled={!dirty || upsert.isPending}
+                                    title='Save (Shift+Enter while writing)'
                                 >
                                     Save
                                 </Button>
@@ -377,6 +389,7 @@ export const JournalDayPage = () => {
                         room, because stacking every section turns a glance
                         into a scroll. */}
                     <section
+                        id={JOURNAL_IDS.record}
                         className={`${cardClass} grid gap-6 sm:grid-cols-2`}
                         style={CARD_SURFACE_STYLE}
                     >

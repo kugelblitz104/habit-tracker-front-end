@@ -1,7 +1,6 @@
+import { CheatsheetPopover, type CheatsheetRow } from '@/components/ui/cheatsheet-popover';
 import type { HighlightSegment } from '@/components/ui/forms/highlighted-input';
-import { POPOVER_MOTION_CLASS, POPOVER_PANEL_CLASS, popoverPanelStyle } from '@/components/ui/menu';
-import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
-import { HelpCircle, X } from 'lucide-react';
+import { X } from 'lucide-react';
 
 /**
  * The parts the task and countdown quick-capture bars share: the token pills,
@@ -80,40 +79,11 @@ export const TokenPillRow = <T extends string>({
     ) : null;
 
 /** The `?` popover listing a bar's quick-add tokens. */
-export const TokenCheatsheetPopover = ({ rows }: { rows: { token: string; label: string }[] }) => (
-    <Popover className='relative shrink-0'>
-        <PopoverButton
-            className='inline-flex min-h-[28px] min-w-[28px] items-center justify-center rounded-full p-0.5 text-text-faint outline-none transition-colors pointer-coarse:min-h-[44px] pointer-coarse:min-w-[44px] hover:text-text-secondary'
-            aria-label='Quick-add token help'
-            title='Quick-add tokens'
-        >
-            <HelpCircle size={15} />
-        </PopoverButton>
-        <PopoverPanel
-            anchor='bottom end'
-            transition
-            className={`${POPOVER_PANEL_CLASS} ${POPOVER_MOTION_CLASS} mt-1 w-72`}
-            style={popoverPanelStyle}
-        >
-            <div className='flex flex-col gap-1.5 p-1'>
-                <p className='px-1 pb-1 font-mono text-label uppercase tracking-[0.12em] text-text-faint'>
-                    Quick-add tokens
-                </p>
-                {rows.map((row) => (
-                    <div key={row.token} className='flex items-baseline gap-2 px-1'>
-                        <code
-                            className='shrink-0 rounded-[4px] px-1.5 py-0.5 font-mono text-label text-text-secondary'
-                            style={{ backgroundColor: 'rgba(255,255,255,.06)' }}
-                        >
-                            {row.token}
-                        </code>
-                        <span className='font-display text-meta text-text-muted'>{row.label}</span>
-                    </div>
-                ))}
-                <p className='px-1 pt-1 font-mono text-label leading-relaxed text-text-faint'>
-                    Dates also take today, tom, weekday names (fri), +3d.
-                </p>
-            </div>
-        </PopoverPanel>
-    </Popover>
+export const TokenCheatsheetPopover = ({ rows }: { rows: CheatsheetRow[] }) => (
+    <CheatsheetPopover
+        title='Quick-add tokens'
+        label='Quick-add token help'
+        rows={rows}
+        footer='Dates also take today, tom, weekday names (fri), +3d.'
+    />
 );
