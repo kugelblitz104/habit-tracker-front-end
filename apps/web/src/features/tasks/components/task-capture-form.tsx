@@ -8,7 +8,7 @@ import { useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { toast } from 'react-toastify';
 import { markJustCreated } from '@/lib/just-created';
 import { useCreateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/create-tasks';
-import { parseTaskInput } from '../utils/parse-task-input';
+import { parseTaskInput } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/parse-task-input';
 import type { TaskCaptureDraft } from './task-capture-bar';
 import { HighlightedInput } from '@/components/ui/forms/highlighted-input';
 import { TASK_TOKEN_COLORS } from './task-token-colors';

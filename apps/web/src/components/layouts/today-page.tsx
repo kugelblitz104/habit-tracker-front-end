@@ -21,8 +21,11 @@ import { TaskCaptureForm } from '@/features/tasks/components/task-capture-form';
 import { TaskDetailPane } from '@/features/tasks/components/task-detail-pane';
 import { useTaskDetailPane } from '@/features/tasks/hooks/use-task-detail-pane';
 import { useTaskStatusChange } from '@/features/tasks/hooks/use-task-status-change';
-import { countGroupedTasks, groupTasksByBand } from '@/features/tasks/utils/task-bands';
-import { formatShortDate } from '@/features/tasks/utils/task-format';
+import {
+    countGroupedTasks,
+    groupTasksByBand
+} from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-bands';
+import { formatShortDate } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
 import type { SluggedEntity } from '@/lib/entity-ref';
 import { useStartTaskTimer } from '@/features/time-entries/hooks/use-start-task-timer';
 import {

@@ -9,7 +9,6 @@ import {
     buildHabitRowData,
     type HabitRowData
 } from '@kugelblitz104/habit-tracker-data/features/habits/utils/habit-row-data';
-import { getProfilesQueryOptions } from '@kugelblitz104/habit-tracker-data/features/profiles/api/get-profiles';
 import { invalidateHabitTrackers } from '@kugelblitz104/habit-tracker-data/features/trackers/api/query-keys';
 import { useTrackerMutations } from '@kugelblitz104/habit-tracker-data/features/trackers/hooks/use-tracker-mutations';
 import { cycleTrackerOptimistically } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/cycle-tracker';
@@ -21,8 +20,9 @@ import { getDisplayStatusForDate } from '@kugelblitz104/habit-tracker-data/featu
 import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { toLocalDateString } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { DisplayStatus } from '@kugelblitz104/habit-tracker-data/types/types';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useMemo, useRef, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { Flame } from 'lucide-react-native';
+import { useMemo, useRef } from 'react';
 import {
     ActivityIndicator,
     Alert,
@@ -33,14 +33,18 @@ import {
     Text,
     View
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useApp } from './app-context';
+import { ScreenHeader } from './screen-header';
 import { colors } from './theme';
+import { useToday } from './use-today';
 
 const DAYS = 7;
 const weekday = new Intl.DateTimeFormat('en-US', { weekday: 'narrow' });
 
-export const HabitGrid = ({ onSignOut }: { onSignOut: () => void }) => {
+export const HabitGrid = () => {
     const queryClient = useQueryClient();
-    const today = useMemo(() => new Date(), []);
+    const today = useToday();
     const endDate = toLocalDateString(today);
     const dates = useMemo(
         () =>
@@ -52,11 +56,7 @@ export const HabitGrid = ({ onSignOut }: { onSignOut: () => void }) => {
         [today]
     );
 
-    const profiles = useQuery(getProfilesQueryOptions());
-    const [chosenProfileId, setChosenProfileId] = useState<number | null>(null);
-    const profileList = profiles.data?.profiles ?? [];
-    const profileId = chosenProfileId ?? profileList[0]?.id ?? null;
-
+    const { profileId, profilesLoading, profilesError } = useApp();
     const habitsQuery = useHabits({ profileId });
     const trackersBatch = useHabitTrackersBatch({ profileId, days: DAYS, endDate });
     const kpisBatch = useHabitKpisBatch({ profileId });
@@ -93,34 +93,13 @@ export const HabitGrid = ({ onSignOut }: { onSignOut: () => void }) => {
         });
     };
 
-    const loading = profiles.isLoading || habitsQuery.isLoading || trackersBatch.isLoading;
-    const loadError = profiles.error ?? habitsQuery.error ?? trackersBatch.error;
+    const loading = profilesLoading || habitsQuery.isLoading || trackersBatch.isLoading;
+    const loadError = profilesError ?? habitsQuery.error ?? trackersBatch.error;
     const refresh = () => queryClient.invalidateQueries();
 
     return (
-        <View style={styles.container}>
-            <View style={styles.header}>
-                <Text style={styles.title}>Habits</Text>
-                <Pressable accessibilityRole='button' onPress={onSignOut} hitSlop={8}>
-                    <Text style={styles.muted}>Sign out</Text>
-                </Pressable>
-            </View>
-
-            {profileList.length > 1 && (
-                <View style={styles.chips}>
-                    {profileList.map((p) => (
-                        <Pressable
-                            key={p.id}
-                            accessibilityRole='button'
-                            accessibilityState={{ selected: p.id === profileId }}
-                            onPress={() => setChosenProfileId(p.id)}
-                            style={[styles.chip, p.id === profileId && styles.chipActive]}
-                        >
-                            <Text style={styles.chipText}>{p.name}</Text>
-                        </Pressable>
-                    ))}
-                </View>
-            )}
+        <SafeAreaView edges={['top']} style={styles.container}>
+            <ScreenHeader title='Habits' />
 
             <View style={styles.row}>
                 <View style={styles.nameCell} />
@@ -155,7 +134,7 @@ export const HabitGrid = ({ onSignOut }: { onSignOut: () => void }) => {
                     )}
                 />
             )}
-        </View>
+        </SafeAreaView>
     );
 };
 
@@ -172,7 +151,14 @@ const HabitRow = ({ habit, row, dates, onToggle }: HabitRowProps) => (
             <Text style={styles.name} numberOfLines={1}>
                 {habit.name}
             </Text>
-            <Text style={styles.muted}>🔥 {row?.streak ?? 0}</Text>
+            {row && row.streak > 0 ? (
+                <View style={styles.streak}>
+                    <Flame size={15} color={colors.accent} fill='rgba(127,168,201,.35)' />
+                    <Text style={styles.streakText}>{row.streak}</Text>
+                </View>
+            ) : (
+                <Text style={styles.muted}>–</Text>
+            )}
         </View>
         {dates.map((date) => {
             const status = getDisplayStatusForDate(
@@ -209,27 +195,12 @@ const cellStyle = (status: DisplayStatus, color: string) => {
 
 const styles = StyleSheet.create({
     container: { flex: 1, paddingHorizontal: 16 },
-    header: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        paddingVertical: 16
-    },
-    title: { color: colors.text, fontSize: 24, fontWeight: '700' },
     muted: { color: colors.muted },
     error: { color: colors.danger },
-    chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
-    chip: {
-        borderColor: colors.border,
-        borderWidth: 1,
-        borderRadius: 999,
-        paddingHorizontal: 12,
-        paddingVertical: 6
-    },
-    chipActive: { backgroundColor: colors.surface, borderColor: colors.muted },
-    chipText: { color: colors.text },
     row: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 6 },
     nameCell: { flex: 1, minWidth: 0 },
+    streak: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+    streakText: { color: colors.accent },
     name: { color: colors.text, fontSize: 16 },
     dayLabel: { color: colors.muted, textAlign: 'center', borderWidth: 0 },
     cell: {

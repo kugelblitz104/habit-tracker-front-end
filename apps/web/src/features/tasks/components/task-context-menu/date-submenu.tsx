@@ -4,7 +4,7 @@ import {
     shiftDay,
     toLocalDateString
 } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
-import { formatShortDate } from '../../utils/task-format';
+import { formatShortDate } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
 import { DATE_QUICK_SETS, Divider, SubHeader, itemClass } from './shared';
 
 const quickDate = (offsetDays: number): string =>

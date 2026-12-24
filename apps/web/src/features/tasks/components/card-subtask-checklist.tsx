@@ -5,7 +5,7 @@ import { useMemo } from 'react';
 import { useTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
 import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
 import { useExitingRows } from '../hooks/use-exiting-rows';
-import { sortSubtasks } from '../utils/subtasks';
+import { sortSubtasks } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/subtasks';
 
 type CardSubtaskChecklistProps = {
     profileId: number;

@@ -11,7 +11,7 @@ import { useDeleteTask } from '@kugelblitz104/habit-tracker-data/features/tasks/
 import { useTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
 import { taskKeys } from '@kugelblitz104/habit-tracker-data/features/tasks/api/query-keys';
 import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
-import { sortSubtasks } from '../utils/subtasks';
+import { sortSubtasks } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/subtasks';
 import { SubtaskRow } from './subtask-row';
 
 type TaskDetailSubtasksProps = {

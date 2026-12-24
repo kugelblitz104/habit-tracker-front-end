@@ -27,7 +27,7 @@ import { useTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/g
 import { taskKeys } from '@kugelblitz104/habit-tracker-data/features/tasks/api/query-keys';
 import { useSortTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/sort-tasks';
 import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
-import { sortSubtasks } from '../utils/subtasks';
+import { sortSubtasks } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/subtasks';
 import { ParentTaskAutocomplete } from './parent-task-autocomplete';
 import { SubtaskRow } from './subtask-row';
 

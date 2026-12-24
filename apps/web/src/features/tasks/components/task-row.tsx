@@ -5,7 +5,7 @@ import { TaskStatus, type TaskBand } from '@kugelblitz104/habit-tracker-data/typ
 import { useCallback, useRef, useState, type CSSProperties } from 'react';
 import { useLocation } from 'react-router';
 import { useJustCreated } from '@/lib/just-created';
-import { getScheduledLabel } from '../utils/task-format';
+import { getScheduledLabel } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
 import { formatDueColumn } from '../utils/due-column';
 import { PRIORITY_LEVELS, PRIORITY_SHORT_LABELS } from '../utils/priority-config';
 import { BAND_TIER } from '../utils/task-bands';

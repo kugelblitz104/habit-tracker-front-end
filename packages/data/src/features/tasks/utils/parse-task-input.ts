@@ -20,7 +20,7 @@
  * segments (covering the whole raw string) for inline highlighting.
  */
 
-import { parseDateToken } from '@/lib/date-tokens';
+import { parseDateToken } from '../../../lib/date-tokens';
 
 export type TaskTokenType = 'priority' | 'scheduled' | 'due' | 'project' | 'estimate' | 'notes';
 
