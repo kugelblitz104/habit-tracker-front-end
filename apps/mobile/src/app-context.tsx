@@ -6,6 +6,7 @@ import { createContext, use, useState, type ReactNode } from 'react';
 type AppContextValue = {
     profiles: ProfileRead[];
     profileId: number | null;
+    profile: ProfileRead | undefined;
     setProfileId: (id: number) => void;
     profilesLoading: boolean;
     profilesError: Error | null;
@@ -31,12 +32,14 @@ export const AppProvider = ({
     const query = useQuery(getProfilesQueryOptions());
     const [chosenId, setProfileId] = useState<number | null>(null);
     const profiles = query.data?.profiles ?? [];
+    const profileId = chosenId ?? profiles[0]?.id ?? null;
 
     return (
         <AppContext
             value={{
                 profiles,
-                profileId: chosenId ?? profiles[0]?.id ?? null,
+                profileId,
+                profile: profiles.find((p) => p.id === profileId),
                 setProfileId,
                 profilesLoading: query.isLoading,
                 profilesError: query.error,
