@@ -1,5 +1,6 @@
 import { toast } from 'react-toastify';
 import { useDeleteTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/delete-tasks';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 
 type DeleteWithConfirmOptions = {
     /** Run after a successful delete (e.g. close a pane/editor). */
@@ -25,7 +26,8 @@ export const useDeleteTaskWithConfirm = () => {
                 toast.success('Task deleted');
                 opts?.onSuccess?.();
             },
-            onError: () => toast.error('Failed to delete task. Please try again.')
+            onError: (error) =>
+                toast.error(apiErrorMessage(error, 'Failed to delete task. Please try again.'))
         });
     };
 

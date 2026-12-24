@@ -54,7 +54,7 @@ export const ManageDataCard = () => {
             await exportHabits(false, activeProfile.id);
             toast.success('Habits exported successfully');
         } catch (error) {
-            toast.error(`Failed to export habits: ${error}`);
+            toast.error(apiErrorMessage(error, 'Failed to export habits'));
         } finally {
             setIsExporting(false);
         }
@@ -114,7 +114,7 @@ export const ManageDataCard = () => {
                 });
             }
         } catch (error) {
-            toast.error(`Failed to import habits: ${error}`);
+            toast.error(apiErrorMessage(error, 'Failed to import habits'));
         } finally {
             setIsImporting(false);
             // Reset file input

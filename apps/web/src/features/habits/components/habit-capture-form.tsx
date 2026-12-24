@@ -5,6 +5,7 @@ import { sanitizeFormData, sanitizeMultilineText, sanitizeText } from '@/lib/inp
 import { FormProvider, useForm, type SubmitHandler } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { useCreateHabit } from '@kugelblitz104/habit-tracker-data/features/habits/api/create-habits';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { HabitFormFields, type HabitFormValues } from './details/habit-form-fields';
 
 type HabitCaptureFormProps = {
@@ -68,7 +69,8 @@ export const HabitCaptureForm = ({ profileId, initialName, onClose }: HabitCaptu
                 onClose();
             },
             // Keep the form open with the drafted fields intact on failure.
-            onError: () => toast.error('Failed to add habit. Please try again.')
+            onError: (error) =>
+                toast.error(apiErrorMessage(error, 'Failed to add habit. Please try again.'))
         });
     };
 

@@ -20,6 +20,7 @@ import { TaskReminderField } from './task-reminder-field';
 import { SubtaskSection } from './subtask-section';
 import { useTimeEntrySummary } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/get-time-entries';
 import { formatHumanDuration } from '@kugelblitz104/habit-tracker-data/features/time-entries/utils/format-duration';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import {
     DateTimeField,
     EstimatedEffortField,
@@ -118,7 +119,12 @@ export const TaskEditor = ({ task, onClose, onDeleted }: TaskEditorProps) => {
         if (next === status) return;
         updateTask.mutate(
             { taskId: task.id, data: { status: next } },
-            { onError: () => toast.error('Failed to update status. Please try again.') }
+            {
+                onError: (error) =>
+                    toast.error(
+                        apiErrorMessage(error, 'Failed to update status. Please try again.')
+                    )
+            }
         );
     };
 
@@ -200,7 +206,8 @@ export const TaskEditor = ({ task, onClose, onDeleted }: TaskEditorProps) => {
             {
                 onSuccess: () => onClose(),
                 // Keep the panel open with the user's edits intact on failure.
-                onError: () => toast.error('Failed to save changes. Please try again.')
+                onError: (error) =>
+                    toast.error(apiErrorMessage(error, 'Failed to save changes. Please try again.'))
             }
         );
     };

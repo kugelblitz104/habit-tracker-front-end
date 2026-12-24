@@ -8,6 +8,7 @@ import { useDeleteTimeEntry } from '@kugelblitz104/habit-tracker-data/features/t
 import { useUpdateTimeEntry } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/update-time-entries';
 import type { EntryProject } from '@kugelblitz104/habit-tracker-data/features/time-entries/hooks/use-entry-project';
 import { formatHumanDuration } from '@kugelblitz104/habit-tracker-data/features/time-entries/utils/format-duration';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { ProjectSelect } from './project-select';
 import { TaskSelect } from './task-select';
 
@@ -47,9 +48,6 @@ export const fromLocalInput = (local: string): string | null => {
     const d = new Date(local);
     return Number.isNaN(d.getTime()) ? null : d.toISOString();
 };
-
-const patchErrorMessage = (error: unknown): string =>
-    (error as { body?: { detail?: string } })?.body?.detail ?? 'Failed to update entry.';
 
 const inputClass = compactFieldClass;
 const inputStyle = compactFieldStyle;
@@ -132,7 +130,7 @@ const EntryEditor = ({ entry }: { entry: TimeEntryRead }) => {
     const patch = (data: Record<string, unknown>) =>
         updateEntry.mutate(
             { entryId: entry.id, data },
-            { onError: (error) => toast.error(patchErrorMessage(error)) }
+            { onError: (error) => toast.error(apiErrorMessage(error, 'Failed to update entry.')) }
         );
 
     const commitLabel = () => {
@@ -184,7 +182,7 @@ const EntryEditor = ({ entry }: { entry: TimeEntryRead }) => {
             { entryId: entry.id, profileId: entry.profile_id },
             {
                 onSuccess: () => toast.success('Entry deleted'),
-                onError: () => toast.error('Failed to delete entry.')
+                onError: (error) => toast.error(apiErrorMessage(error, 'Failed to delete entry.'))
             }
         );
     };

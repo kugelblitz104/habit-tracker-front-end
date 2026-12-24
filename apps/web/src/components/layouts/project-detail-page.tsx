@@ -18,6 +18,7 @@ import { ProjectDangerZone } from '@/features/projects/components/project-danger
 import { ProjectEditor } from '@/features/projects/components/project-editor';
 import { ProjectHeader } from '@/features/projects/components/project-header';
 import { useTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import {
     TaskCaptureBar,
     type TaskCaptureDraft
@@ -145,7 +146,10 @@ function ProjectContent({ projectId }: { projectId: number }) {
             {
                 onSuccess: () =>
                     toast.success(nextArchived ? 'Project archived' : 'Project unarchived'),
-                onError: () => toast.error('Failed to update project. Please try again.')
+                onError: (error) =>
+                    toast.error(
+                        apiErrorMessage(error, 'Failed to update project. Please try again.')
+                    )
             }
         );
     };
@@ -157,7 +161,8 @@ function ProjectContent({ projectId }: { projectId: number }) {
                 toast.success('Project deleted');
                 navigate('/projects');
             },
-            onError: () => toast.error('Failed to delete project. Please try again.')
+            onError: (error) =>
+                toast.error(apiErrorMessage(error, 'Failed to delete project. Please try again.'))
         });
     };
 
@@ -234,8 +239,13 @@ function ProjectContent({ projectId }: { projectId: number }) {
                                     setIsEditing(false);
                                     toast.success('Project updated');
                                 },
-                                onError: () =>
-                                    toast.error('Failed to update project. Please try again.')
+                                onError: (error) =>
+                                    toast.error(
+                                        apiErrorMessage(
+                                            error,
+                                            'Failed to update project. Please try again.'
+                                        )
+                                    )
                             }
                         )
                     }
