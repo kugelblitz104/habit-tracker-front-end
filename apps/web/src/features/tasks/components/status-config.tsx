@@ -1,3 +1,4 @@
+import { STATUS_LABELS } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
 import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 
 export type StatusMeta = {
@@ -18,78 +19,65 @@ export type StatusMeta = {
 export const STATUS_META: Record<TaskStatus, StatusMeta> = {
     [TaskStatus.OPEN]: {
         status: TaskStatus.OPEN,
-        label: 'Open',
+        label: STATUS_LABELS[TaskStatus.OPEN],
         color: 'var(--color-text-muted)',
         pillText: null,
         pillBg: null
     },
     [TaskStatus.IN_PROGRESS]: {
         status: TaskStatus.IN_PROGRESS,
-        label: 'In progress',
+        label: STATUS_LABELS[TaskStatus.IN_PROGRESS],
         color: 'var(--color-status-inprogress)',
         pillText: 'var(--status-inprogress-pill-text)',
         pillBg: 'var(--status-inprogress-pill-bg)'
     },
     [TaskStatus.SCHEDULED]: {
         status: TaskStatus.SCHEDULED,
-        label: 'Scheduled',
+        label: STATUS_LABELS[TaskStatus.SCHEDULED],
         color: 'var(--color-status-scheduled)',
         pillText: 'var(--status-scheduled-pill-text)',
         pillBg: 'var(--status-scheduled-pill-bg)'
     },
     [TaskStatus.BLOCKED]: {
         status: TaskStatus.BLOCKED,
-        label: 'Blocked',
+        label: STATUS_LABELS[TaskStatus.BLOCKED],
         color: 'var(--color-status-blocked)',
         pillText: 'var(--status-blocked-pill-text)',
         pillBg: 'var(--status-blocked-pill-bg)'
     },
     [TaskStatus.NEEDS_INFO]: {
         status: TaskStatus.NEEDS_INFO,
-        label: 'Needs info',
+        label: STATUS_LABELS[TaskStatus.NEEDS_INFO],
         color: 'var(--color-status-needsinfo)',
         pillText: 'var(--status-needsinfo-pill-text)',
         pillBg: 'var(--status-needsinfo-pill-bg)'
     },
     [TaskStatus.PENDING]: {
         status: TaskStatus.PENDING,
-        label: 'Pending',
+        label: STATUS_LABELS[TaskStatus.PENDING],
         color: 'var(--color-status-pending)',
         pillText: 'var(--status-pending-pill-text)',
         pillBg: 'var(--status-pending-pill-bg)'
     },
     [TaskStatus.DEFERRED]: {
         status: TaskStatus.DEFERRED,
-        label: 'Deferred',
+        label: STATUS_LABELS[TaskStatus.DEFERRED],
         color: 'var(--color-status-deferred)',
         pillText: 'var(--status-deferred-pill-text)',
         pillBg: 'var(--status-deferred-pill-bg)'
     },
     [TaskStatus.DONE]: {
         status: TaskStatus.DONE,
-        label: 'Done',
+        label: STATUS_LABELS[TaskStatus.DONE],
         color: 'var(--color-status-done-check)',
         pillText: 'var(--color-status-done-check)',
         pillBg: 'rgba(63, 107, 74, 0.35)'
     },
     [TaskStatus.CANCELLED]: {
         status: TaskStatus.CANCELLED,
-        label: 'Cancelled',
+        label: STATUS_LABELS[TaskStatus.CANCELLED],
         color: 'var(--color-status-cancelled)',
         pillText: 'var(--color-status-cancelled)',
         pillBg: 'rgba(87, 82, 74, 0.2)'
     }
 };
-
-/** Picker order. */
-export const STATUS_ORDER: TaskStatus[] = [
-    TaskStatus.OPEN,
-    TaskStatus.IN_PROGRESS,
-    TaskStatus.SCHEDULED,
-    TaskStatus.BLOCKED,
-    TaskStatus.NEEDS_INFO,
-    TaskStatus.PENDING,
-    TaskStatus.DEFERRED,
-    TaskStatus.DONE,
-    TaskStatus.CANCELLED
-];

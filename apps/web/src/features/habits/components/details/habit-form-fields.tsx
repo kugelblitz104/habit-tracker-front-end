@@ -69,19 +69,6 @@ const ReminderDays = ({ mask, onChange, weekStartMonday }: ReminderDaysProps) =>
     </div>
 );
 
-/**
- * Map a habit's (frequency, range) to the FrequencyPicker's PRESET name key
- * ('daily' | 'weekly' | 'monthly' | 'custom'). This must be a preset key, not a
- * human display string, so the picker highlights the right radio and only shows
- * the "N times every M days" row for 'custom'.
- */
-export const frequencyPresetName = (frequency: number, range: number): string => {
-    if (frequency === range) return 'daily';
-    if (frequency === 1 && range === 7) return 'weekly';
-    if (frequency === 1 && range === 30) return 'monthly';
-    return 'custom';
-};
-
 type HabitFormFieldsProps = {
     /** Plain Enter (no shift) in the name field submits, for the quick-add form. */
     onNameEnter?: () => void;

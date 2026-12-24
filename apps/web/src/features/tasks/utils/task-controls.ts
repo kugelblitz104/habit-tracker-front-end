@@ -1,3 +1,4 @@
+import { PRIORITY_LABELS } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
 import type { ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
 import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { STATUS_META } from '../components/status-config';
@@ -10,7 +11,6 @@ import {
     compareSmart,
     isClosedStatus
 } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-ranking';
-import { PRIORITY_LABELS } from './priority-config';
 
 /**
  * Sort / group / filter model for the flat task surfaces (the dedicated

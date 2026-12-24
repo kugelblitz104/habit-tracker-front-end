@@ -1,3 +1,4 @@
+import { STATUS_ORDER } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
 import type { TaskUpdate } from '@kugelblitz104/habit-tracker-data/api';
 import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
@@ -10,7 +11,7 @@ import {
     statusFollowUpKind,
     type FollowUpKind
 } from '../../utils/status-follow-up';
-import { STATUS_META, STATUS_ORDER } from '../status-config';
+import { STATUS_META } from '../status-config';
 import { StatusFollowUpPanel } from '../status-follow-up-panel';
 import { StatusGlyph } from '../status-glyph';
 import { CURRENT_BG, Divider, SubHeader, itemClass } from './shared';

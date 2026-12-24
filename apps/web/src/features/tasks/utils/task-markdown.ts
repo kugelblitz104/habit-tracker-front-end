@@ -1,3 +1,4 @@
+import { PRIORITY_LABELS } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
 import type { ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
 import { parseLocalDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { downloadText } from '@/lib/download';
@@ -8,7 +9,6 @@ import {
     formatCompactTime,
     formatShortDate
 } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
-import { PRIORITY_LABELS } from './priority-config';
 
 /**
  * Render the CURRENT filtered/grouped/sorted task view (All-tasks or a single

@@ -1,3 +1,4 @@
+import { STATUS_ORDER } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
 import type { TaskUpdate } from '@kugelblitz104/habit-tracker-data/api';
 import { POPOVER_MOTION_CLASS, POPOVER_PANEL_CLASS, popoverPanelStyle } from '@/components/ui/menu';
 import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
@@ -13,7 +14,7 @@ import {
     type FollowUpKind,
     type FollowUpValues
 } from '../utils/status-follow-up';
-import { STATUS_META, STATUS_ORDER } from './status-config';
+import { STATUS_META } from './status-config';
 import { StatusFollowUpPanel } from './status-follow-up-panel';
 import { StatusGlyph } from './status-glyph';
 
