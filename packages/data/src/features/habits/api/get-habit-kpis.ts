@@ -4,6 +4,7 @@ import { getBrowserTimeZone } from '../../../lib/date-utils';
 import type { QueryConfig } from '../../../lib/react-query';
 import { pagedList } from '../../../lib/paginate';
 import { queryOptions, useQuery } from '@tanstack/react-query';
+import { trackerKeys } from '../../trackers/api/query-keys';
 
 export const getHabitKpis = async (habitId: number): Promise<HabitKPIs> => {
     if (!habitId) throw new Error('habitId is required');
@@ -15,7 +16,7 @@ export const getHabitKpis = async (habitId: number): Promise<HabitKPIs> => {
 
 const getHabitKpisQueryOptions = (habitId: number | null | undefined) => {
     return queryOptions({
-        queryKey: ['kpis', { habitId }],
+        queryKey: trackerKeys.kpis(habitId),
         queryFn: () => getHabitKpis(habitId!),
         enabled: !!habitId
     });

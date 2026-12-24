@@ -1,6 +1,7 @@
 import type { IntegrationConnectionRead, IntegrationConnectionUpdate } from '../../../api';
 import { IntegrationsService } from '../../../api';
 import { defineMutationHook } from '../../../lib/react-query';
+import { invalidateIntegrations } from './query-keys';
 
 type UpdateIntegrationConnectionInput = {
     connectionId: number;
@@ -20,6 +21,6 @@ export const updateIntegrationConnection = async ({
 export const useUpdateIntegrationConnection = defineMutationHook(
     updateIntegrationConnection,
     (queryClient) => {
-        queryClient.invalidateQueries({ queryKey: ['integration-connections'] });
+        invalidateIntegrations(queryClient);
     }
 );

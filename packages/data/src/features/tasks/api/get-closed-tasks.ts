@@ -2,6 +2,7 @@ import type { TaskRead } from '../../../api';
 import { TasksService } from '../../../api';
 import { PAGE_SIZE } from '../../../lib/paginate';
 import { infiniteQueryOptions, useInfiniteQuery } from '@tanstack/react-query';
+import { taskKeys } from './query-keys';
 
 /**
  * The profile's closed tasks, one page at a time.
@@ -65,7 +66,7 @@ export const getClosedTasksQueryOptions = ({ profileId, projectId = null }: Clos
         // partially, so this query refreshes with the active task lists when a
         // task is closed or reopened. Renaming the prefix would silently strand
         // it until staleTime expired.
-        queryKey: ['tasks', { profileId, projectId, closed: true }],
+        queryKey: taskKeys.list({ profileId, projectId, closed: true }),
         queryFn: ({ pageParam }) => getClosedTasksPage({ profileId, projectId }, pageParam),
         initialPageParam: 0,
         getNextPageParam: (lastPage, allPages) => {

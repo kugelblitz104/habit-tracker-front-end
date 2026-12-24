@@ -25,6 +25,7 @@ import { useQuery } from '@tanstack/react-query';
 import type { CSSProperties } from 'react';
 import { useMemo, useState } from 'react';
 import { DetailPanel } from './detail-panel';
+import { trackerKeys } from '@kugelblitz104/habit-tracker-data/features/trackers/api/query-keys';
 
 type CalendarBoardProps = {
     habit?: HabitRead;
@@ -184,7 +185,7 @@ export const CalendarBoard = ({
 
     // Fetch full tracker details when the note dialog opens.
     const { data: selectedTrackerFull } = useQuery({
-        queryKey: ['tracker', noteDialog.trackerId],
+        queryKey: trackerKeys.detail(noteDialog.trackerId),
         queryFn: () => getTracker(noteDialog.trackerId!),
         enabled: !!noteDialog.trackerId && noteDialog.isOpen,
         staleTime: 0

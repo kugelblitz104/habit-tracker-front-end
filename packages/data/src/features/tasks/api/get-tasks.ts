@@ -3,6 +3,7 @@ import { TasksService } from '../../../api';
 import { pagedList } from '../../../lib/paginate';
 import type { QueryConfig } from '../../../lib/react-query';
 import { queryOptions, useQuery } from '@tanstack/react-query';
+import { taskKeys } from './query-keys';
 
 export type TaskListParams = {
     profileId: number | null | undefined;
@@ -70,10 +71,15 @@ export const getTasksQueryOptions = (params: TaskListParams) => {
         maxRows = null
     } = params;
     return queryOptions({
-        queryKey: [
-            'tasks',
-            { profileId, projectId, parentId, closedOnly, status, includeClosed, maxRows }
-        ],
+        queryKey: taskKeys.list({
+            profileId,
+            projectId,
+            parentId,
+            closedOnly,
+            status,
+            includeClosed,
+            maxRows
+        }),
         queryFn: () => getTasks(params),
         enabled: !!profileId
     });
@@ -81,7 +87,7 @@ export const getTasksQueryOptions = (params: TaskListParams) => {
 
 export const getTaskQueryOptions = (taskId: number | null | undefined) => {
     return queryOptions({
-        queryKey: ['task', { taskId }],
+        queryKey: taskKeys.detail(taskId),
         queryFn: () => getTask(taskId!),
         enabled: !!taskId
     });
@@ -104,7 +110,7 @@ export const getTaskBySlugQueryOptions = (
     profileId: number | null | undefined
 ) => {
     return queryOptions({
-        queryKey: ['task-by-slug', { slug, profileId }],
+        queryKey: taskKeys.bySlug(slug, profileId),
         queryFn: () => getTaskBySlug(slug!, profileId!),
         enabled: !!slug && !!profileId
     });

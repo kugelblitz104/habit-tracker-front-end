@@ -54,7 +54,7 @@ export const getHabitBySlugQueryOptions = (
     profileId: number | null | undefined
 ) => {
     return queryOptions({
-        queryKey: ['habit-by-slug', { slug, profileId }],
+        queryKey: habitKeys.bySlug(slug, profileId),
         queryFn: () => getHabitBySlug(slug!, profileId!),
         enabled: !!slug && !!profileId,
         staleTime: 1000 * 60

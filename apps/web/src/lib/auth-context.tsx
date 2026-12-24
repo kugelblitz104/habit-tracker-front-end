@@ -12,6 +12,7 @@ import { Refresh } from '@kugelblitz104/habit-tracker-data/features/auth/api/ref
 import { updateProfile } from '@kugelblitz104/habit-tracker-data/features/profiles/api/update-profiles';
 import { getBrowserTimeZone } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { shouldRetryTimezoneSync, shouldSyncTimezone } from './timezone-sync';
+import { invalidateProfiles } from '@kugelblitz104/habit-tracker-data/features/profiles/api/query-keys';
 
 const ACTIVE_PROFILE_STORAGE_KEY = 'active_profile';
 const TIMEZONE_RETRY_MS = 30_000;
@@ -130,7 +131,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             timezoneSynced.current.add(profile.id);
             if (!shouldSyncTimezone(profile.timezone, timezone)) continue;
             updateProfile({ profileId: profile.id, data: { timezone } })
-                .then(() => queryClient.invalidateQueries({ queryKey: ['profiles'] }))
+                .then(() => invalidateProfiles(queryClient))
                 .catch((error: unknown) => {
                     const status = error instanceof ApiError ? error.status : undefined;
                     if (!shouldRetryTimezoneSync(status)) return;

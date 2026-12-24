@@ -3,6 +3,7 @@ import { HabitsService } from '../../../api';
 import { getBrowserTimeZone } from '../../../lib/date-utils';
 import type { QueryConfig } from '../../../lib/react-query';
 import { queryOptions, useQuery } from '@tanstack/react-query';
+import { trackerKeys } from '../../trackers/api/query-keys';
 
 export const getHabitStreaks = async (habitId: number): Promise<Array<HabitStreak>> => {
     if (!habitId) throw new Error('habitId is required');
@@ -17,7 +18,7 @@ export const getHabitStreaks = async (habitId: number): Promise<Array<HabitStrea
 
 const getHabitStreaksQueryOptions = (habitId: number | null | undefined) => {
     return queryOptions({
-        queryKey: ['streaks', { habitId }],
+        queryKey: trackerKeys.streaks(habitId),
         queryFn: () => getHabitStreaks(habitId!),
         enabled: !!habitId
     });

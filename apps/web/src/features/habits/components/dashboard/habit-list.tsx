@@ -12,7 +12,10 @@ import { useNoteDialog } from '@kugelblitz104/habit-tracker-data/features/habits
 import { getHabitKpis } from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habit-kpis';
 import type { HabitRowData } from '@kugelblitz104/habit-tracker-data/features/habits/utils/habit-row-data';
 import { streakMap } from '@kugelblitz104/habit-tracker-data/features/habits/utils/habit-row-data';
-import { invalidateHabitTrackers } from '@kugelblitz104/habit-tracker-data/features/trackers/api/query-keys';
+import {
+    invalidateHabitTrackers,
+    trackerKeys
+} from '@kugelblitz104/habit-tracker-data/features/trackers/api/query-keys';
 import { useTrackerMutations } from '@kugelblitz104/habit-tracker-data/features/trackers/hooks/use-tracker-mutations';
 import {
     cycleTrackerOptimistically,
@@ -88,7 +91,7 @@ export const HabitList = ({
     const noteDialog = useNoteDialog<number>();
 
     const selectedTrackerQuery = useQuery({
-        queryKey: ['tracker', noteDialog.trackerId],
+        queryKey: trackerKeys.detail(noteDialog.trackerId),
         queryFn: () => getTracker(noteDialog.trackerId!),
         enabled: !!noteDialog.trackerId && noteDialog.isOpen,
         staleTime: 0
