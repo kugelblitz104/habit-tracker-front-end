@@ -3,7 +3,7 @@ import { parseLocalDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils
 import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { Ban, ClipboardCopy, Pencil, TriangleAlert, X } from 'lucide-react';
 import { Link } from 'react-router';
-import { getCountdown } from '@/features/countdowns/utils/countdown';
+import { getCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
 import { attentionReasons } from '../utils/attention-reasons';
 import { formatShortDate } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
 import { PRIORITY_LABELS } from '../utils/priority-config';

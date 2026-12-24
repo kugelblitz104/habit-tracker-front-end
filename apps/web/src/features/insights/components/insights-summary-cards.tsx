@@ -1,5 +1,5 @@
 import { CARD_SURFACE_CLASS, CARD_SURFACE_STYLE } from '@/components/ui/surface-styles';
-import { formatHumanDuration } from '@/features/time-entries/utils/format-duration';
+import { formatHumanDuration } from '@kugelblitz104/habit-tracker-data/features/time-entries/utils/format-duration';
 import type { InsightsData } from '../hooks/use-insights-data';
 
 const cardLabelClass =

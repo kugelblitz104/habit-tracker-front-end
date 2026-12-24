@@ -20,15 +20,15 @@ import {
     applyPastRule,
     COUNTDOWN_GROUPS,
     getCountdown,
-    groupColor,
     type CountdownRepeat
-} from '@/features/countdowns/utils/countdown';
+} from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
 import {
     buildCategoryColorMap,
     buildCategoryNameMap,
     colorOf,
     nameOf
-} from '@/features/countdowns/utils/category-colors';
+} from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/category-colors';
+import { groupColor } from '@/features/countdowns/utils/countdown-colors';
 import { useAuth } from '@/lib/auth-context';
 import { useNow } from '@/lib/use-now';
 import { useResponsiveLayout } from '@/lib/use-responsive-layout';
@@ -158,7 +158,7 @@ export const CountdownDashboard = () => {
           ? COUNTDOWN_GROUPS.map((g) => ({
                 key: g.key,
                 label: g.label,
-                color: g.color,
+                color: groupColor(g.key),
                 rows: byGroup.get(g.key) ?? []
             }))
           : [

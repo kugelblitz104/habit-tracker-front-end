@@ -33,6 +33,7 @@ import {
     View
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Action } from './action';
 import { useApp } from './app-context';
 import { OptionSheet } from './option-sheet';
 import { ScreenHeader } from './screen-header';
@@ -179,25 +180,6 @@ export const HabitGrid = () => {
     );
 };
 
-type ActionProps = {
-    label: string;
-    accessibilityLabel?: string;
-    selected?: boolean;
-    onPress: () => void;
-};
-
-const Action = ({ label, accessibilityLabel, selected, onPress }: ActionProps) => (
-    <Pressable
-        accessibilityRole='button'
-        accessibilityLabel={accessibilityLabel}
-        accessibilityState={selected === undefined ? undefined : { selected }}
-        onPress={onPress}
-        style={[styles.action, selected && { borderColor: colors.accent }]}
-    >
-        <Text style={{ color: selected ? colors.accent : colors.text }}>{label}</Text>
-    </Pressable>
-);
-
 type HabitRowProps = {
     habit: HabitRead;
     row: HabitRowData | undefined;
@@ -261,15 +243,6 @@ const cellStyle = (status: DisplayStatus, color: string) => {
 const styles = StyleSheet.create({
     container: { flex: 1, paddingHorizontal: 16 },
     actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 8 },
-    action: {
-        minHeight: 40,
-        justifyContent: 'center',
-        paddingHorizontal: 12,
-        borderRadius: 8,
-        borderWidth: 1,
-        borderColor: colors.border,
-        backgroundColor: colors.surface
-    },
     section: { color: colors.muted, fontSize: 13, fontWeight: '600', marginTop: 12 },
     muted: { color: colors.muted },
     error: { color: colors.danger },

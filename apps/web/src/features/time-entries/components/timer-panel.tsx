@@ -12,7 +12,7 @@ import { useEditableEntryLabel } from '../hooks/use-editable-entry-label';
 import { useElapsedSeconds } from '../hooks/use-elapsed-seconds';
 import { usePomodoroSession } from '../hooks/use-pomodoro-session';
 import { useStopActiveTimer } from '../hooks/use-stop-active-timer';
-import { formatClock } from '../utils/format-duration';
+import { formatClock } from '@kugelblitz104/habit-tracker-data/features/time-entries/utils/format-duration';
 import { LabelInput } from './label-input';
 import { ProjectSelect } from './project-select';
 import { TaskSelect } from './task-select';

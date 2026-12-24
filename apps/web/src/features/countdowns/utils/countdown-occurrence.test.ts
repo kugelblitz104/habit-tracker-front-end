@@ -3,7 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { parseLocalDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import parityDoc from '@/test-support/countdown-occurrence-cases.json';
 
-import { type CountdownRepeat, nextOccurrence } from './countdown';
+import {
+    type CountdownRepeat,
+    nextOccurrence
+} from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
 
 /**
  * Cross-repo parity for countdown recurrence.

@@ -1,7 +1,10 @@
 import { compactFieldClass, compactFieldStyle } from '@/components/ui/forms/form-field-styles';
 import { SelectOption } from '@/components/ui/forms/select-option';
 import { CategoryField } from '@/features/countdowns/components/category-field';
-import { REPEAT_OPTIONS, type CountdownRepeat } from '@/features/countdowns/utils/countdown';
+import {
+    REPEAT_OPTIONS,
+    type CountdownRepeat
+} from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
 import { TaskSelect } from '@/features/time-entries/components/task-select';
 
 const inputClass = `${compactFieldClass} placeholder:text-text-faint`;

@@ -6,8 +6,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'react-toastify';
 import { useDeleteTimeEntry } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/delete-time-entries';
 import { useUpdateTimeEntry } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/update-time-entries';
-import type { EntryProject } from '../hooks/use-entry-project';
-import { formatHumanDuration } from '../utils/format-duration';
+import type { EntryProject } from '@kugelblitz104/habit-tracker-data/features/time-entries/hooks/use-entry-project';
+import { formatHumanDuration } from '@kugelblitz104/habit-tracker-data/features/time-entries/utils/format-duration';
 import { ProjectSelect } from './project-select';
 import { TaskSelect } from './task-select';
 

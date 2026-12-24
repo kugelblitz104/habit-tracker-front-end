@@ -1,10 +1,5 @@
-import type {
-    HabitRead,
-    TaskRead,
-    TimeEntryRead,
-    TrackerRead
-} from '@kugelblitz104/habit-tracker-data/api';
-import { TrackerStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import type { HabitRead, TaskRead, TimeEntryRead, TrackerRead } from '../../../api';
+import { TrackerStatus } from '../../../types/types';
 import { describe, expect, it } from 'vitest';
 import {
     closedOnCreationDay,

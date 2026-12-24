@@ -14,23 +14,22 @@ import {
 import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import {
-    ActivityIndicator,
-    Alert,
-    Pressable,
-    StyleSheet,
-    Switch,
-    Text,
-    TextInput,
-    View
-} from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useApp } from './app-context';
 import { DateField } from './date-field';
-import { Field, FormScreen, formStyles, Segments, useUnsavedGuard } from './form-ui';
+import {
+    Field,
+    FormScreen,
+    formStyles,
+    LoadState,
+    Segments,
+    SwitchRow,
+    useUnsavedGuard
+} from './form-ui';
 import { colors } from './theme';
 import { useHabit } from './use-habit';
 
-const SWATCHES = [
+export const SWATCHES = [
     '#7fa8c9',
     '#60a5fa',
     '#a78bfa',
@@ -98,17 +97,7 @@ export const EditHabit = ({ habitId }: { habitId: number }) => {
     const query = useHabit(habitId);
     const updateHabit = useUpdateHabit();
     if (!query.data) {
-        return (
-            <View style={formStyles.placeholder}>
-                {query.error ? (
-                    <Text style={formStyles.error}>
-                        {apiErrorMessage(query.error, 'Could not load this habit')}
-                    </Text>
-                ) : (
-                    <ActivityIndicator color={colors.text} />
-                )}
-            </View>
-        );
+        return <LoadState error={query.error} fallback='Could not load this habit' />;
     }
     return (
         <HabitForm
@@ -287,16 +276,11 @@ const HabitForm = ({ title, habit, saving, onSave }: HabitFormProps) => {
                 )}
             </Field>
 
-            <View style={styles.reminder}>
-                <Text style={formStyles.text}>Reminder</Text>
-                <Switch
-                    accessibilityLabel='Reminder'
-                    value={form.reminder}
-                    onValueChange={(reminder) => set({ reminder })}
-                    trackColor={{ true: colors.accent, false: colors.border }}
-                    thumbColor={colors.text}
-                />
-            </View>
+            <SwitchRow
+                label='Reminder'
+                value={form.reminder}
+                onChange={(reminder) => set({ reminder })}
+            />
             {form.reminder && (
                 <>
                     <DateField
@@ -364,6 +348,5 @@ const styles = StyleSheet.create({
     hex: { flex: 1, color: colors.text, fontSize: 16 },
     custom: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     number: { width: 64, textAlign: 'center' },
-    reminder: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     error: { color: colors.danger }
 });

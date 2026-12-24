@@ -46,6 +46,11 @@ export default function RootLayout() {
                                 name='habit/edit/[id]'
                                 options={{ title: 'Edit habit' }}
                             />
+                            <Stack.Screen
+                                name='countdown/new'
+                                options={{ title: 'New countdown' }}
+                            />
+                            <Stack.Screen name='countdown/[id]' options={{ title: 'Countdown' }} />
                         </Stack>
                     </AppProvider>
                 ) : (

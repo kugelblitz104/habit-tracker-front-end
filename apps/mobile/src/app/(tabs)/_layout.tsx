@@ -1,8 +1,10 @@
 import { Tabs } from 'expo-router';
-import { Flame, ListChecks } from 'lucide-react-native';
+import { BookOpen, CalendarClock, Flame, ListChecks } from 'lucide-react-native';
+import { useApp } from '../../app-context';
 import { colors } from '../../theme';
 
 export default function TabLayout() {
+    const { profile } = useApp();
     return (
         <Tabs
             screenOptions={{
@@ -26,6 +28,23 @@ export default function TabLayout() {
                 options={{
                     title: 'Habits',
                     tabBarIcon: ({ color, size }) => <Flame color={color} size={size} />
+                }}
+            />
+            <Tabs.Screen
+                name='journal'
+                options={{
+                    title: 'Journal',
+                    // A null href hides the tab: each profile turns these on in web settings.
+                    href: profile?.journal_enabled ? undefined : null,
+                    tabBarIcon: ({ color, size }) => <BookOpen color={color} size={size} />
+                }}
+            />
+            <Tabs.Screen
+                name='countdowns'
+                options={{
+                    title: 'Countdowns',
+                    href: profile?.countdowns_enabled === false ? null : undefined,
+                    tabBarIcon: ({ color, size }) => <CalendarClock color={color} size={size} />
                 }}
             />
         </Tabs>

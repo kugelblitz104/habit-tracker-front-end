@@ -13,7 +13,7 @@
  * ordered list of segments covering the whole raw string, for highlighting.
  */
 
-import { parseDateToken } from '@kugelblitz104/habit-tracker-data/lib/date-tokens';
+import { parseDateToken } from '../../../lib/date-tokens';
 
 export type CountdownTokenType = 'date' | 'group';
 

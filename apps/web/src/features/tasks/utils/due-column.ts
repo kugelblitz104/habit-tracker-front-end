@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 
-import { getCountdown } from '@/features/countdowns/utils/countdown';
+import { getCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
 
 /**
  * The task row's fixed-width due column. A thin wrapper over `getCountdown`,

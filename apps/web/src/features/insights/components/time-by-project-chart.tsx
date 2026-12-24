@@ -4,7 +4,7 @@ import {
     CHART_TOOLTIP_ITEM_STYLE,
     CHART_TOOLTIP_LABEL_STYLE
 } from '@/components/ui/chart-theme';
-import { formatHumanDuration } from '@/features/time-entries/utils/format-duration';
+import { formatHumanDuration } from '@kugelblitz104/habit-tracker-data/features/time-entries/utils/format-duration';
 import type { ProjectTime } from '../utils/insights-utils';
 import { ChartCard } from './chart-card';
 

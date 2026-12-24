@@ -1,8 +1,8 @@
 import type { TimeEntryRead } from '@kugelblitz104/habit-tracker-data/api';
 import { CARD_SURFACE_STYLE } from '@/components/ui/surface-styles';
 import type { ReactNode } from 'react';
-import type { EntryProject } from '../hooks/use-entry-project';
-import { formatHumanDuration } from '../utils/format-duration';
+import type { EntryProject } from '@kugelblitz104/habit-tracker-data/features/time-entries/hooks/use-entry-project';
+import { formatHumanDuration } from '@kugelblitz104/habit-tracker-data/features/time-entries/utils/format-duration';
 import { EditableTimeLog } from './editable-time-log';
 
 type EntriesQueryLike = {

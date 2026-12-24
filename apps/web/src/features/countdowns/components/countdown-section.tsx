@@ -2,7 +2,7 @@ import {
     applyPastRule,
     getCountdown,
     type CountdownRepeat
-} from '@/features/countdowns/utils/countdown';
+} from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
 import { Button } from '@/components/ui/buttons/button';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 import { useAuth } from '@/lib/auth-context';
@@ -17,7 +17,7 @@ import {
     buildCategoryNameMap,
     colorOf,
     nameOf
-} from '../utils/category-colors';
+} from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/category-colors';
 import { CountdownCard } from './countdown-card';
 
 const HIDDEN_KEY = 'countdown_hidden_categories';

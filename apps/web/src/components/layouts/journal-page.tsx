@@ -13,7 +13,7 @@ import { DayNavigator } from '@/features/journal/components/day-navigator';
 import { DayQualityPicker } from '@/features/journal/components/day-quality-picker';
 import { DayTimeLog } from '@/features/journal/components/day-time-log';
 import { JournalEditor } from '@/features/journal/components/journal-editor';
-import { firstUnwrittenDay } from '@/features/journal/utils/first-unwritten-day';
+import { firstUnwrittenDay } from '@kugelblitz104/habit-tracker-data/features/journal/utils/first-unwritten-day';
 import { TaskDetailPane } from '@/features/tasks/components/task-detail-pane';
 import { useTaskDetailPane } from '@/features/tasks/hooks/use-task-detail-pane';
 import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';

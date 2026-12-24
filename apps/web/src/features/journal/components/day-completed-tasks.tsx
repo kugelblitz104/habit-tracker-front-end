@@ -1,7 +1,7 @@
 import type { SluggedEntity } from '@/lib/entity-ref';
 import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { useDayTasks } from '@kugelblitz104/habit-tracker-data/features/journal/api/get-day-tasks';
-import { localClockLabel } from '../utils/day-summary';
+import { localClockLabel } from '@kugelblitz104/habit-tracker-data/features/journal/utils/day-summary';
 import { DayRow, DaySection } from './day-section';
 
 type DayCompletedTasksProps = {
