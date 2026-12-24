@@ -7,7 +7,8 @@ import {
     shiftDay
 } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useEffect, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import { JOURNAL_IDS } from './journal-shortcuts';
 
 type DayNavigatorProps = {
     /** The day on screen, `YYYY-MM-DD`. */
@@ -47,25 +48,6 @@ export const DayNavigator = ({ date, today, onNavigate, children }: DayNavigator
     // A hand-edited `?date=` can sit in the future; forward still stops there.
     const atOrPastToday = date >= today;
 
-    // ← / → step a day, except while typing or on a radio chip (arrows move between chips there).
-    useEffect(() => {
-        const onKeyDown = (e: KeyboardEvent) => {
-            if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-            const target = e.target as HTMLElement;
-            if (
-                target.isContentEditable ||
-                ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)
-            )
-                return;
-            if (e.key === 'ArrowLeft') onNavigate(shiftDay(date, -1));
-            else if (e.key === 'ArrowRight' && !atOrPastToday) onNavigate(shiftDay(date, 1));
-            else return;
-            e.preventDefault();
-        };
-        window.addEventListener('keydown', onKeyDown);
-        return () => window.removeEventListener('keydown', onKeyDown);
-    }, [date, atOrPastToday, onNavigate]);
-
     return (
         <header className='mb-[26px] flex flex-wrap items-end justify-between gap-3'>
             <div className='min-w-0'>
@@ -86,6 +68,7 @@ export const DayNavigator = ({ date, today, onNavigate, children }: DayNavigator
                     <ChevronLeft size={16} />
                 </Button>
                 <input
+                    id={JOURNAL_IDS.date}
                     type='date'
                     value={date}
                     max={today}
@@ -96,6 +79,8 @@ export const DayNavigator = ({ date, today, onNavigate, children }: DayNavigator
                         if (isValidDay(next) && next <= today) onNavigate(next);
                     }}
                     aria-label='Jump to a day'
+                    aria-keyshortcuts='D'
+                    title='Jump to a day (D)'
                     className={fieldClass('compact')}
                     style={fieldStyle('compact')}
                 />
@@ -109,7 +94,12 @@ export const DayNavigator = ({ date, today, onNavigate, children }: DayNavigator
                 >
                     <ChevronRight size={16} />
                 </Button>
-                <Button onClick={() => onNavigate(today)} disabled={atToday}>
+                <Button
+                    onClick={() => onNavigate(today)}
+                    disabled={atToday}
+                    aria-keyshortcuts='T'
+                    title='Today (T)'
+                >
                     Today
                 </Button>
                 {children}
