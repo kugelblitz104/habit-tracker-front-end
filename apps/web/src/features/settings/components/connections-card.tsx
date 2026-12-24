@@ -5,7 +5,6 @@ import { useDeleteCalendarConnection } from '@kugelblitz104/habit-tracker-data/f
 import { useCalendarConnections } from '@kugelblitz104/habit-tracker-data/features/calendar/api/get-calendar-connections';
 import { useUpdateCalendarConnection } from '@kugelblitz104/habit-tracker-data/features/calendar/api/update-calendar-connections';
 import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
-import { Pencil, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import {
@@ -16,7 +15,9 @@ import {
     ConnectionLastError,
     ConnectionListState,
     ConnectionRowActions,
-    ConnectionsSubtitle
+    ConnectionsSubtitle,
+    EditConnectionButton,
+    RemoveConnectionButton
 } from './connection-row';
 import { ConnectionForm, type ConnectionFormValues } from './connection-form';
 import { SettingsCard } from './settings-card';
@@ -167,24 +168,16 @@ export const ConnectionsCard = ({ profile }: ConnectionsCardProps) => {
                                 onCancel={() => setConfirmDeleteId(null)}
                                 pending={deleteConnection.isPending}
                             >
-                                <button
-                                    type='button'
-                                    onClick={() => setEditingId(connection.id)}
+                                <EditConnectionButton
                                     title={`Edit "${connection.name}"`}
-                                    aria-label={`Edit calendar "${connection.name}"`}
-                                    className='inline-flex min-h-[28px] min-w-[28px] items-center justify-center rounded-[8px] p-1.5 text-text-faint transition-colors pointer-coarse:min-h-[44px] pointer-coarse:min-w-[44px] hover:text-text-secondary'
-                                >
-                                    <Pencil size={13} />
-                                </button>
-                                <button
-                                    type='button'
-                                    onClick={() => setConfirmDeleteId(connection.id)}
+                                    label={`Edit calendar "${connection.name}"`}
+                                    onClick={() => setEditingId(connection.id)}
+                                />
+                                <RemoveConnectionButton
                                     title={`Remove "${connection.name}"`}
-                                    aria-label={`Remove calendar "${connection.name}"`}
-                                    className='mr-1 inline-flex min-h-[28px] min-w-[28px] items-center justify-center rounded-[8px] p-1.5 text-text-faint transition-colors pointer-coarse:min-h-[44px] pointer-coarse:min-w-[44px] hover:text-danger'
-                                >
-                                    <Trash2 size={13} />
-                                </button>
+                                    label={`Remove calendar "${connection.name}"`}
+                                    onClick={() => setConfirmDeleteId(connection.id)}
+                                />
                                 <EmberToggle
                                     checked={!!connection.enabled}
                                     onChange={(value) => handleToggle(connection, value)}

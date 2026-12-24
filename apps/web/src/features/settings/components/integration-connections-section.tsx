@@ -5,7 +5,7 @@ import { useIntegrationConnections } from '@kugelblitz104/habit-tracker-data/fea
 import { useSyncIntegrationConnection } from '@kugelblitz104/habit-tracker-data/features/integrations/api/sync-integration-connection';
 import { useUpdateIntegrationConnection } from '@kugelblitz104/habit-tracker-data/features/integrations/api/update-integration-connection';
 import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
-import { Pencil, RefreshCw, Trash2 } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import {
@@ -16,7 +16,9 @@ import {
     ConnectionLastError,
     ConnectionListState,
     ConnectionRowActions,
-    ConnectionsSubtitle
+    ConnectionsSubtitle,
+    EditConnectionButton,
+    RemoveConnectionButton
 } from './connection-row';
 import {
     IntegrationForm,
@@ -255,24 +257,14 @@ export const IntegrationConnectionsSection = ({ profile }: Props) => {
                                     />
                                     {syncingId === connection.id ? 'Syncing…' : 'Sync now'}
                                 </button>
-                                <button
-                                    type='button'
-                                    onClick={() => setEditingId(connection.id)}
+                                <EditConnectionButton
                                     title={`Edit "${connection.name}"`}
-                                    aria-label={`Edit "${connection.name}"`}
-                                    className='inline-flex min-h-[28px] min-w-[28px] items-center justify-center rounded-[8px] p-1.5 text-text-faint transition-colors pointer-coarse:min-h-[44px] pointer-coarse:min-w-[44px] hover:text-text-secondary'
-                                >
-                                    <Pencil size={13} />
-                                </button>
-                                <button
-                                    type='button'
-                                    onClick={() => setConfirmDeleteId(connection.id)}
+                                    onClick={() => setEditingId(connection.id)}
+                                />
+                                <RemoveConnectionButton
                                     title={`Remove "${connection.name}"`}
-                                    aria-label={`Remove "${connection.name}"`}
-                                    className='mr-1 inline-flex min-h-[28px] min-w-[28px] items-center justify-center rounded-[8px] p-1.5 text-text-faint transition-colors pointer-coarse:min-h-[44px] pointer-coarse:min-w-[44px] hover:text-danger'
-                                >
-                                    <Trash2 size={13} />
-                                </button>
+                                    onClick={() => setConfirmDeleteId(connection.id)}
+                                />
                             </ConnectionRowActions>
                         </div>
                     )

@@ -13,9 +13,9 @@ import { useElapsedSeconds } from '../hooks/use-elapsed-seconds';
 import { usePomodoroSession } from '../hooks/use-pomodoro-session';
 import { useStopActiveTimer } from '../hooks/use-stop-active-timer';
 import { formatClock } from '@kugelblitz104/habit-tracker-data/features/time-entries/utils/format-duration';
+import { useEntryTarget } from '../hooks/use-entry-target';
+import { EntryTargetSelect, EntryTargetToggle } from './entry-target-field';
 import { LabelInput } from './label-input';
-import { ProjectSelect } from './project-select';
-import { TaskSelect } from './task-select';
 
 type TimerPanelProps = {
     profile: ProfileRead | null;
@@ -52,9 +52,7 @@ export const TimerPanel = ({ profile, profileId }: TimerPanelProps) => {
     const isPomodoro = mode === TimeEntryKind.POMODORO;
 
     // Idle target: attach the next timer to a task, or adhoc to a project.
-    const [targetType, setTargetType] = useState<'task' | 'project'>('task');
-    const [taskId, setTaskId] = useState<number | null>(null);
-    const [projectId, setProjectId] = useState<number | null>(null);
+    const target = useEntryTarget();
     const [label, setLabel] = useState('');
 
     const elapsed = useElapsedSeconds(active?.started_at, running);
@@ -92,8 +90,7 @@ export const TimerPanel = ({ profile, profileId }: TimerPanelProps) => {
                 profile_id: profileId,
                 kind: mode,
                 label: label.trim() || null,
-                task_id: targetType === 'task' ? taskId : null,
-                project_id: targetType === 'project' ? projectId : null
+                ...target.payload
             },
             {
                 onError: (error) => toast.error(apiErrorMessage(error, 'Failed to start timer'))
@@ -184,53 +181,13 @@ export const TimerPanel = ({ profile, profileId }: TimerPanelProps) => {
             {/* Target attach + label (idle only). While running these are fixed. */}
             {!onBreak && !running && (
                 <div className='mx-auto mb-5 flex max-w-[340px] flex-col gap-2'>
-                    <div
-                        className='flex items-center gap-1 self-center rounded-chip border p-0.5'
-                        style={{ borderColor: 'var(--surface-input-border)' }}
-                    >
-                        {[
-                            { type: 'task' as const, label: 'Task' },
-                            { type: 'project' as const, label: 'Project' }
-                        ].map((option) => {
-                            const selected = targetType === option.type;
-                            return (
-                                <button
-                                    key={option.type}
-                                    type='button'
-                                    onClick={() => setTargetType(option.type)}
-                                    aria-pressed={selected}
-                                    className='min-h-[24px] rounded-chip px-3 py-1 font-mono text-label uppercase tracking-[0.08em] transition-colors pointer-coarse:min-h-[44px]'
-                                    style={{
-                                        backgroundColor: selected
-                                            ? 'rgba(255,255,255,.06)'
-                                            : 'transparent',
-                                        color: selected
-                                            ? 'var(--color-now-accent)'
-                                            : 'var(--color-text-muted)'
-                                    }}
-                                >
-                                    {option.label}
-                                </button>
-                            );
-                        })}
-                    </div>
-                    {targetType === 'task' ? (
-                        <TaskSelect
-                            profileId={profileId}
-                            value={taskId}
-                            onChange={setTaskId}
-                            disabled={createTimeEntry.isPending}
-                            id='timer-task'
-                        />
-                    ) : (
-                        <ProjectSelect
-                            profileId={profileId}
-                            value={projectId}
-                            onChange={setProjectId}
-                            disabled={createTimeEntry.isPending}
-                            id='timer-project'
-                        />
-                    )}
+                    <EntryTargetToggle target={target} className='self-center' />
+                    <EntryTargetSelect
+                        target={target}
+                        profileId={profileId}
+                        disabled={createTimeEntry.isPending}
+                        idPrefix='timer'
+                    />
                     <LabelInput
                         profileId={profileId}
                         value={label}
