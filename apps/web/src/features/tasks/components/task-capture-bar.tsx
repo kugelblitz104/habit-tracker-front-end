@@ -8,6 +8,7 @@ import {
     type TokenPill
 } from '@/components/ui/forms/capture-tokens';
 import { formatShortDate } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { parseLocalDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { Plus } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
@@ -19,7 +20,6 @@ import {
     parseTaskInput,
     type TaskTokenType
 } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/parse-task-input';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { PRIORITY_LABELS } from '../utils/priority-config';
 import { HighlightedInput } from '@/components/ui/forms/highlighted-input';
 import { TASK_TOKEN_COLORS } from './task-token-colors';
