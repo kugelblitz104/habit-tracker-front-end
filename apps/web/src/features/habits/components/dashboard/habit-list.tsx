@@ -178,7 +178,7 @@ export const HabitList = ({
 
     if (!habits || habits.length === 0) {
         return (
-            <div className='rounded-card border border-dashed border-[var(--habit-container-border)] px-5 py-10 text-center font-mono text-body text-[#8ba3b5]'>
+            <div className='rounded-card border border-dashed border-[var(--habit-container-border)] px-5 py-10 text-center font-mono text-body text-habit-text'>
                 No habits found.
             </div>
         );
@@ -233,7 +233,7 @@ export const HabitList = ({
                 />
             </div>
             {showAllDone ? (
-                <div className='rounded-card border border-dashed border-[var(--habit-container-border)] px-5 py-10 text-center font-mono text-body text-[#8ba3b5]'>
+                <div className='rounded-card border border-dashed border-[var(--habit-container-border)] px-5 py-10 text-center font-mono text-body text-habit-text'>
                     Everything done for today! 🎉
                 </div>
             ) : (
@@ -265,7 +265,7 @@ export const HabitList = ({
                                             className={`w-9 py-3 text-center font-mono text-label ${
                                                 i === 0
                                                     ? 'text-[var(--color-habit-accent)]'
-                                                    : 'text-[#5f7688]'
+                                                    : 'text-habit-text-faint'
                                             }`}
                                         >
                                             {date_formatter.format(
@@ -328,7 +328,7 @@ export const HabitList = ({
                     </div>
                 </div>
             )}
-            <div className='font-mono text-label text-[#5f7688]'>
+            <div className='font-mono text-label text-habit-text-faint'>
                 <span className='pointer-coarse:hidden'>Right click</span>
                 <span className='hidden pointer-coarse:inline'>Long press</span> to add or edit
                 notes

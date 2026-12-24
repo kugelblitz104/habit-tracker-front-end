@@ -105,25 +105,20 @@ export const HabitDetailBody = ({
     const ghostButton =
         'inline-flex items-center gap-1.5 rounded-button border px-2.5 py-1.5 font-mono text-meta transition-colors';
 
-    // The detail view's accent, threaded to every child (KPI rings, streak bars,
+    // The detail view's accent, read by every child (KPI rings, streak bars,
     // weekday-chart fills, month-grid completed chips, note pips) as CSS custom
-    // properties on the root element. With use_habit_color_accent ON the habit's
-    // own color drives all of them (shades derived via color-mix); OFF keeps the
-    // theme's fixed cool-blue values, matching the pre-flag rendering exactly.
+    // properties. With use_habit_color_accent ON the habit's own color drives
+    // all of them; OFF leaves the cool-blue defaults from app.css.
     const habitAccent = useHabitColorAccent && habit?.color ? habit.color : null;
-    const accentVars = {
-        '--habit-detail-accent': habitAccent ?? '#6f9dc0',
-        '--habit-detail-accent-bright': habitAccent
-            ? `color-mix(in srgb, ${habitAccent} 70%, white)`
-            : '#8fc0e0',
-        '--habit-detail-accent-soft': habitAccent
-            ? `color-mix(in srgb, ${habitAccent} 48%, #191d22)`
-            : '#3f5a6b',
-        '--habit-detail-accent-ring': habitAccent ?? '#7fa8c9',
-        '--habit-detail-accent-ring-dim': habitAccent
-            ? `color-mix(in srgb, ${habitAccent} 76%, #14181d)`
-            : '#5f8aa8'
-    } as CSSProperties;
+    const accentVars = habitAccent
+        ? ({
+              '--habit-detail-accent': habitAccent,
+              '--habit-detail-accent-bright': `color-mix(in srgb, ${habitAccent} 70%, white)`,
+              '--habit-detail-accent-soft': `color-mix(in srgb, ${habitAccent} 48%, var(--color-habit-cell))`,
+              '--habit-detail-accent-ring': habitAccent,
+              '--habit-detail-accent-ring-dim': `color-mix(in srgb, ${habitAccent} 76%, #14181d)`
+          } as CSSProperties)
+        : undefined;
 
     // Inline edit surface replaces the read view (mirrors the task editor pattern).
     if (isEditing && habit) {
@@ -182,7 +177,7 @@ export const HabitDetailBody = ({
                         </p>
                     )}
                     {habit && (
-                        <div className='mt-1.5 flex flex-wrap items-center gap-2 font-mono text-meta text-[#8ba3b5]'>
+                        <div className='mt-1.5 flex flex-wrap items-center gap-2 font-mono text-meta text-habit-text'>
                             <span
                                 className='h-3 w-3 rounded-[4px]'
                                 style={{ background: habit.color }}
@@ -190,7 +185,7 @@ export const HabitDetailBody = ({
                             <span>{frequencyMeta(habit.frequency, habit.range)}</span>
                             {habit.reminder && habit.reminder_time && (
                                 <>
-                                    <span className='text-[#3a4a56]'>·</span>
+                                    <span className='text-habit-separator'>·</span>
                                     <span className='inline-flex items-center gap-1'>
                                         <Bell size={11} aria-hidden />
                                         <span className='sr-only'>Reminder </span>
@@ -203,11 +198,11 @@ export const HabitDetailBody = ({
                             )}
                             {habit.category && (
                                 <>
-                                    <span className='text-[#3a4a56]'>·</span>
+                                    <span className='text-habit-separator'>·</span>
                                     <span>{habit.category}</span>
                                 </>
                             )}
-                            <span className='text-[#3a4a56]'>·</span>
+                            <span className='text-habit-separator'>·</span>
                             <span>since {sinceLabel}</span>
                         </div>
                     )}

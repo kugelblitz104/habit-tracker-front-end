@@ -14,7 +14,7 @@ import type { CSSProperties } from 'react';
  */
 
 /** Mono uppercase section-label color from the Settings design frame. */
-export const SECTION_LABEL_COLOR = '#a5988a';
+export const SECTION_LABEL_COLOR = 'var(--color-settings-section)';
 
 export const themedInputClass =
     'min-h-[28px] pointer-coarse:min-h-[44px] w-full rounded-[9px] border px-3 py-2.5 ' +
@@ -28,4 +28,4 @@ export const themedInputStyle: CSSProperties = {
 
 export const fieldLabelClass = 'mb-1.5 block text-meta';
 
-export const fieldLabelStyle: CSSProperties = { color: '#9a8f81' };
+export const fieldLabelStyle: CSSProperties = { color: 'var(--color-settings-hint)' };

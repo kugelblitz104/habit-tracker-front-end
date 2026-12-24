@@ -51,7 +51,7 @@ const isBaseUrl = (value: string): boolean => {
 };
 
 const labelClass = 'mb-1.5 block text-meta';
-const labelStyle = { color: '#9a8f81' } as const;
+const labelStyle = { color: 'var(--color-settings-hint)' } as const;
 
 /**
  * Inline form for creating/editing an Azure DevOps or GitHub connection. Both
