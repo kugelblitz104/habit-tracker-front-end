@@ -1,5 +1,6 @@
 import { OpenAPI, type Token } from '@kugelblitz104/habit-tracker-data/api';
 import { Login } from '@kugelblitz104/habit-tracker-data/features/auth/api/login';
+import { Logout } from '@kugelblitz104/habit-tracker-data/features/auth/api/logout';
 import { installTokenRefresh } from '@kugelblitz104/habit-tracker-data/lib/token-refresh';
 import { isTokenExpired } from '@kugelblitz104/habit-tracker-data/lib/token-utils';
 import * as SecureStore from 'expo-secure-store';
@@ -51,6 +52,9 @@ export const signIn = async (username: string, password: string): Promise<void> 
 };
 
 export const signOut = async (): Promise<void> => {
+    // The client reads the token as the call starts, so it can be cleared straight after. Not
+    // awaited, so being offline never blocks signing out. An expired session has no token.
+    if (OpenAPI.TOKEN) void Logout();
     OpenAPI.TOKEN = undefined;
     await store.deleteItemAsync(ACCESS_KEY);
     await store.deleteItemAsync(REFRESH_KEY);
