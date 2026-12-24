@@ -1,9 +1,6 @@
+import { DEFAULT_SKELETON_ROWS } from '@/lib/remembered-count';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import {
-    DEFAULT_SKELETON_ROWS,
-    readRememberedHabitCount,
-    rememberHabitCount
-} from './remembered-habit-count';
+import { readRememberedHabitCount, rememberHabitCount } from './remembered-habit-count';
 
 /** vitest runs in `node`, which has no localStorage, so stand one up. */
 const stubStorage = (overrides: Partial<Storage> = {}) => {

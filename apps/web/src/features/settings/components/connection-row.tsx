@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { Plus, TriangleAlert } from 'lucide-react';
+import { Pencil, Plus, Trash2, TriangleAlert } from 'lucide-react';
 import { InlineConfirmAction } from '@/components/ui/inline-confirm-action';
 
 /**
@@ -117,4 +117,39 @@ export const ConnectionsSubtitle = ({
         {children} · for{' '}
         <span className='font-semibold text-text-secondary-soft'>{profileName}</span>
     </div>
+);
+
+type ConnectionIconButtonProps = {
+    /** Tooltip. */
+    title: string;
+    /** Accessible name, when it should say more than the tooltip. */
+    label?: string;
+    onClick: () => void;
+};
+
+const ICON_BUTTON_CLASS =
+    'inline-flex min-h-[28px] min-w-[28px] items-center justify-center rounded-[8px] p-1.5 text-text-faint transition-colors pointer-coarse:min-h-[44px] pointer-coarse:min-w-[44px]';
+
+export const EditConnectionButton = ({ title, label, onClick }: ConnectionIconButtonProps) => (
+    <button
+        type='button'
+        onClick={onClick}
+        title={title}
+        aria-label={label ?? title}
+        className={`${ICON_BUTTON_CLASS} hover:text-text-secondary`}
+    >
+        <Pencil size={13} />
+    </button>
+);
+
+export const RemoveConnectionButton = ({ title, label, onClick }: ConnectionIconButtonProps) => (
+    <button
+        type='button'
+        onClick={onClick}
+        title={title}
+        aria-label={label ?? title}
+        className={`mr-1 ${ICON_BUTTON_CLASS} hover:text-danger`}
+    >
+        <Trash2 size={13} />
+    </button>
 );
