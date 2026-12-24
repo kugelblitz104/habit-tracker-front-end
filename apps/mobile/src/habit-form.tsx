@@ -2,6 +2,10 @@ import type { HabitRead } from '@kugelblitz104/habit-tracker-data/api';
 import { useCreateHabit } from '@kugelblitz104/habit-tracker-data/features/habits/api/create-habits';
 import { useUpdateHabit } from '@kugelblitz104/habit-tracker-data/features/habits/api/update-habits';
 import {
+    FREQUENCY_PRESETS,
+    frequencyPresetName
+} from '@kugelblitz104/habit-tracker-data/features/habits/utils/frequency-presets';
+import {
     EVERY_DAY,
     hasDay,
     toggleDay,
@@ -42,23 +46,21 @@ export const SWATCHES = [
     '#94a3b8'
 ];
 
-const PRESETS = [
-    { value: 'daily', label: 'Daily', frequency: 1, range: 1 },
-    { value: 'weekly', label: 'Weekly', frequency: 1, range: 7 },
-    { value: 'monthly', label: 'Monthly', frequency: 1, range: 30 },
-    { value: 'custom', label: 'Custom', frequency: 3, range: 7 }
-];
+const PRESETS = FREQUENCY_PRESETS.map((preset) => ({
+    ...preset,
+    value: preset.name,
+    label: preset.name[0]!.toUpperCase() + preset.name.slice(1)
+}));
 
 const toForm = (habit?: HabitRead) => {
     const frequency = habit?.frequency ?? 1;
     const range = habit?.range ?? 1;
-    const preset = PRESETS.find((p) => p.frequency === frequency && p.range === range);
     return {
         name: habit?.name ?? '',
         question: habit?.question ?? '',
         category: habit?.category ?? '',
         color: habit?.color ?? SWATCHES[0]!,
-        preset: preset?.value ?? 'custom',
+        preset: frequencyPresetName(frequency, range),
         frequency: String(frequency),
         range: String(range),
         reminder: habit?.reminder ?? true,

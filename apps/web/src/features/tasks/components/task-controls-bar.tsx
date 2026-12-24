@@ -1,3 +1,4 @@
+import { STATUS_ORDER } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
 import type { ProjectRead } from '@kugelblitz104/habit-tracker-data/api';
 import { POPOVER_MOTION_CLASS, POPOVER_PANEL_CLASS, popoverPanelStyle } from '@/components/ui/menu';
 import { Button } from '@/components/ui/buttons/button';
@@ -16,7 +17,7 @@ import {
 } from '@headlessui/react';
 import { ArrowDown, ArrowUp, Check, ChevronDown, Download, ListChecks, X } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { STATUS_ORDER, STATUS_META } from './status-config';
+import { STATUS_META } from './status-config';
 import {
     activeFilterChips,
     activeFilterCount,

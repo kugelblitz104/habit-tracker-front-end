@@ -1,3 +1,9 @@
+import {
+    BAND_LABELS,
+    PRIORITY_LABELS,
+    STATUS_LABELS,
+    STATUS_ORDER
+} from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
 import { TaskStatus, type TaskBand } from '@kugelblitz104/habit-tracker-data/types/types';
 import {
     Circle,
@@ -10,34 +16,40 @@ import {
 import Svg, { Circle as SvgCircle, Path } from 'react-native-svg';
 import { colors } from './theme';
 
-/** In picker order. Labels, colours and glyphs match the web app. */
-export const STATUSES: { value: TaskStatus; label: string; color: string }[] = [
-    { value: TaskStatus.OPEN, label: 'Open', color: colors.muted },
-    { value: TaskStatus.IN_PROGRESS, label: 'In progress', color: '#e6a552' },
-    { value: TaskStatus.SCHEDULED, label: 'Scheduled', color: '#6fa8e5' },
-    { value: TaskStatus.BLOCKED, label: 'Blocked', color: '#e0607a' },
-    { value: TaskStatus.NEEDS_INFO, label: 'Needs info', color: '#b98fe6' },
-    { value: TaskStatus.PENDING, label: 'Pending', color: '#4fb0a3' },
-    { value: TaskStatus.DEFERRED, label: 'Deferred', color: colors.muted },
-    { value: TaskStatus.DONE, label: 'Done', color: '#bfe6c9' },
-    { value: TaskStatus.CANCELLED, label: 'Cancelled', color: colors.muted }
-];
+const STATUS_COLORS: Record<TaskStatus, string> = {
+    [TaskStatus.OPEN]: colors.muted,
+    [TaskStatus.IN_PROGRESS]: '#e6a552',
+    [TaskStatus.SCHEDULED]: '#6fa8e5',
+    [TaskStatus.BLOCKED]: '#e0607a',
+    [TaskStatus.NEEDS_INFO]: '#b98fe6',
+    [TaskStatus.PENDING]: '#4fb0a3',
+    [TaskStatus.DEFERRED]: colors.muted,
+    [TaskStatus.DONE]: '#bfe6c9',
+    [TaskStatus.CANCELLED]: colors.muted
+};
+
+/** In picker order. Colours and glyphs match the web app. */
+export const STATUSES = STATUS_ORDER.map((value) => ({
+    value,
+    label: STATUS_LABELS[value],
+    color: STATUS_COLORS[value]
+}));
 
 export const statusMeta = (status: number | undefined) =>
     STATUSES.find((s) => s.value === status) ?? STATUSES[0]!;
 
 /** Indexed by priority value. */
 export const PRIORITIES = [
-    { label: 'None', color: colors.muted },
-    { label: 'Low', color: colors.muted },
-    { label: 'Medium', color: colors.soon },
-    { label: 'High', color: colors.now }
+    { label: PRIORITY_LABELS[0], color: colors.muted },
+    { label: PRIORITY_LABELS[1], color: colors.muted },
+    { label: PRIORITY_LABELS[2], color: colors.soon },
+    { label: PRIORITY_LABELS[3], color: colors.now }
 ];
 
 export const BANDS: Record<Exclude<TaskBand, 'hidden'>, { label: string; color: string }> = {
-    now: { label: 'Needs attention', color: colors.now },
-    soon: { label: 'Soon', color: colors.soon },
-    whenever: { label: 'Whenever', color: colors.muted }
+    now: { label: BAND_LABELS.now, color: colors.now },
+    soon: { label: BAND_LABELS.soon, color: colors.soon },
+    whenever: { label: BAND_LABELS.whenever, color: colors.muted }
 };
 
 const LUCIDE_GLYPHS = {

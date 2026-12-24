@@ -1,3 +1,4 @@
+import { PRIORITY_LABELS } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
 import type { CSSProperties } from 'react';
 
 /**
@@ -29,36 +30,33 @@ export type PriorityLevel = {
 export const PRIORITY_LEVELS: PriorityLevel[] = [
     {
         value: 0,
-        label: 'None',
+        label: PRIORITY_LABELS[0],
         description: 'No urgency. Only a due or scheduled date brings it up.',
         accent: 'var(--color-text-faint)',
         labelStyle: { color: 'var(--color-text-muted)' }
     },
     {
         value: 1,
-        label: 'Low',
+        label: PRIORITY_LABELS[1],
         description: 'Minor. Fills out Soon when nothing more pressing does.',
         accent: 'var(--color-whenever-text)',
         labelStyle: { color: 'var(--color-text-muted)', fontWeight: 400 }
     },
     {
         value: 2,
-        label: 'Medium',
+        label: PRIORITY_LABELS[2],
         description: 'Notable. Surfaces in Soon.',
         accent: 'var(--color-soon-meter)',
         labelStyle: { color: 'var(--color-soon-label)', fontWeight: 500 }
     },
     {
         value: 3,
-        label: 'High',
+        label: PRIORITY_LABELS[3],
         description: 'Urgent. Always needs you now.',
         accent: 'var(--color-now-meter)',
         labelStyle: { color: 'var(--color-now-accent)', fontWeight: 600 }
     }
 ];
-
-/** Labels only, indexed by priority value — convenience view for chips/sections. */
-export const PRIORITY_LABELS: string[] = PRIORITY_LEVELS.map((level) => level.label);
 
 /** Column-width labels for the task row; the detail panel uses PRIORITY_LABELS. */
 export const PRIORITY_SHORT_LABELS: string[] = ['', 'Low', 'Med', 'High'];

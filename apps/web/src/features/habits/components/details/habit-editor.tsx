@@ -1,3 +1,4 @@
+import { frequencyPresetName } from '@kugelblitz104/habit-tracker-data/features/habits/utils/frequency-presets';
 import type { HabitRead, HabitUpdate } from '@kugelblitz104/habit-tracker-data/api';
 import { CARD_SURFACE_STYLE } from '@/components/ui/surface-styles';
 import { EVERY_DAY } from '@kugelblitz104/habit-tracker-data/features/habits/utils/weekday-mask';
@@ -5,7 +6,7 @@ import { sanitizeFormData, sanitizeMultilineText, sanitizeText } from '@/lib/inp
 import { useRecentColors } from '@/lib/use-recent-colors';
 import { Trash2, X } from 'lucide-react';
 import { FormProvider, useForm, type SubmitHandler } from 'react-hook-form';
-import { HabitFormFields, frequencyPresetName, type HabitFormValues } from './habit-form-fields';
+import { HabitFormFields, type HabitFormValues } from './habit-form-fields';
 
 type HabitEditorProps = {
     habit: HabitRead;

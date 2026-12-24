@@ -1,3 +1,4 @@
+import { PRIORITY_LABELS } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
 import type { ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
 import { parseLocalDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
@@ -6,7 +7,6 @@ import { Link } from 'react-router';
 import { getCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
 import { attentionReasons } from '../utils/attention-reasons';
 import { formatShortDate } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
-import { PRIORITY_LABELS } from '../utils/priority-config';
 import { PriorityMeter } from './priority-meter';
 import { StatusControl } from './status-control';
 import { projectDetailPath } from '@/lib/entity-ref';

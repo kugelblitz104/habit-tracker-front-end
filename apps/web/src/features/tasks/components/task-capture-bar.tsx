@@ -1,3 +1,4 @@
+import { PRIORITY_LABELS } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
 import { matchByName } from '@kugelblitz104/habit-tracker-data/lib/match-by-name';
 import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import type { ProjectRead, TaskCreate } from '@kugelblitz104/habit-tracker-data/api';
@@ -19,7 +20,6 @@ import {
     parseTaskInput,
     type TaskTokenType
 } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/parse-task-input';
-import { PRIORITY_LABELS } from '../utils/priority-config';
 import { HighlightedInput } from '@/components/ui/forms/highlighted-input';
 import { TASK_TOKEN_COLORS } from './task-token-colors';
 import { ProjectAutocomplete } from './project-autocomplete';

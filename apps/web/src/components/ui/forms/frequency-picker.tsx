@@ -1,3 +1,4 @@
+import { FREQUENCY_PRESETS } from '@kugelblitz104/habit-tracker-data/features/habits/utils/frequency-presets';
 import { formLabelClass } from '@/components/ui/forms/form-field-styles';
 import { type Frequency } from '@kugelblitz104/habit-tracker-data/types/types';
 import { Field, Input, Label, Radio, RadioGroup } from '@headlessui/react';
@@ -42,13 +43,7 @@ const InlineNumberField = ({
 export const FrequencyPicker = ({
     selected,
     onSelectedChange,
-    frequencies = [
-        // TODO: enum?
-        { name: 'daily', frequency: 1, range: 1 },
-        { name: 'weekly', frequency: 1, range: 7 },
-        { name: 'monthly', frequency: 1, range: 30 },
-        { name: 'custom', frequency: 3, range: 7 }
-    ]
+    frequencies = FREQUENCY_PRESETS
 }: FrequencyPickerProps) => {
     // Seed the custom inputs from the current selection when it's already custom
     // (editing an existing custom habit), else fall back to the custom preset.
