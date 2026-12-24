@@ -3,6 +3,7 @@ import { ProfilesService } from '../../../api';
 import type { QueryConfig } from '../../../lib/react-query';
 import { pagedList } from '../../../lib/paginate';
 import { queryOptions, useQuery } from '@tanstack/react-query';
+import { profileKeys } from './query-keys';
 
 /** Fetch every profile the caller can see. The profile switcher and
  *  `auth-context` both treat this list as complete. */
@@ -24,14 +25,14 @@ export const getProfile = async (profileId: number): Promise<ProfileRead> => {
 
 export const getProfilesQueryOptions = () => {
     return queryOptions({
-        queryKey: ['profiles'],
+        queryKey: profileKeys.list(),
         queryFn: () => getProfiles()
     });
 };
 
 export const getProfileQueryOptions = (profileId: number | null | undefined) => {
     return queryOptions({
-        queryKey: ['profile', { profileId }],
+        queryKey: profileKeys.detail(profileId),
         queryFn: () => getProfile(profileId!),
         enabled: !!profileId
     });

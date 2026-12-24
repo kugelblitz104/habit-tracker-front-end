@@ -78,7 +78,7 @@ export const useHabitDetailData = (habitId: number) => {
     // renders whichever month is selected from this in-memory history.
     const endDate = toLocalDateString(new Date());
     const trackersQuery = useQuery({
-        queryKey: ['trackers-lite', { habitId: habit?.id, allTrackersDays }, endDate],
+        queryKey: [...trackerKeys.lite(habit?.id), allTrackersDays, endDate],
         queryFn: () => getTrackersLite(habit!.id, endDate, allTrackersDays),
         enabled: !!habit,
         staleTime: 1000 * 60
@@ -96,11 +96,11 @@ export const useHabitDetailData = (habitId: number) => {
         (nextTrackers: TrackerLite[]) => {
             if (!habit) return;
             queryClient.setQueryData<HabitKPIs>(
-                ['kpis', { habitId }],
+                trackerKeys.kpis(habitId),
                 adaptKpisToServerShape(habit, nextTrackers)
             );
             queryClient.setQueryData<HabitStreak[]>(
-                ['streaks', { habitId }],
+                trackerKeys.streaks(habitId),
                 adaptStreaksToServerShape(habit, nextTrackers)
             );
         },

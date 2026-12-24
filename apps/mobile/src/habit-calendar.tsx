@@ -232,7 +232,7 @@ const NoteSheet = ({ date, tracker, onClose, onSave }: NoteSheetProps) => {
     // The history list only says whether a note exists, so its text is read here. Never cached,
     // so saving cannot start from an old copy.
     const query = useQuery({
-        queryKey: ['tracker', tracker?.id],
+        queryKey: trackerKeys.detail(tracker?.id),
         queryFn: () => getTracker(tracker!.id),
         enabled: !!tracker?.has_note,
         staleTime: 0,
