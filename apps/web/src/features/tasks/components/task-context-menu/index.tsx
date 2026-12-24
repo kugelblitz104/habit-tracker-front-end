@@ -16,6 +16,7 @@ import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/
 import { useDeleteTaskWithConfirm } from '../../hooks/use-delete-task-with-confirm';
 import { PRIORITY_LEVELS } from '../../utils/priority-config';
 import { formatShortDate } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { STATUS_META } from '../status-config';
 import { DateSubmenu } from './date-submenu';
 import { PrioritySubmenu } from './priority-submenu';
@@ -143,7 +144,10 @@ export const TaskContextMenu = ({
     const patchTask = (data: TaskUpdate) => {
         updateTask.mutate(
             { taskId: task.id, data },
-            { onError: () => toast.error('Failed to save changes. Please try again.') }
+            {
+                onError: (error) =>
+                    toast.error(apiErrorMessage(error, 'Failed to save changes. Please try again.'))
+            }
         );
         onClose();
     };
@@ -183,7 +187,7 @@ export const TaskContextMenu = ({
             },
             {
                 onSuccess: () => toast.success('Countdown added'),
-                onError: () => toast.error('Failed to add countdown.')
+                onError: (error) => toast.error(apiErrorMessage(error, 'Failed to add countdown.'))
             }
         );
     };

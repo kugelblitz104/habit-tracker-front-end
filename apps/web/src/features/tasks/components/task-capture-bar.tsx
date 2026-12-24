@@ -19,6 +19,7 @@ import {
     parseTaskInput,
     type TaskTokenType
 } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/parse-task-input';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { PRIORITY_LABELS } from '../utils/priority-config';
 import { HighlightedInput } from '@/components/ui/forms/highlighted-input';
 import { TASK_TOKEN_COLORS } from './task-token-colors';
@@ -279,7 +280,8 @@ export const TaskCaptureBar = ({
                 toast.success('Task created');
                 setValue('');
             },
-            onError: () => toast.error('Failed to add task. Please try again.')
+            onError: (error) =>
+                toast.error(apiErrorMessage(error, 'Failed to add task. Please try again.'))
         });
     };
 

@@ -19,6 +19,7 @@ import {
     parseCountdownInput,
     type CountdownTokenType
 } from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/parse-countdown-input';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 
 /** Accent per recognized quick-add token, painted by the highlight overlay. */
 const COUNTDOWN_TOKEN_COLORS: Record<CountdownTokenType, string> = {
@@ -153,7 +154,8 @@ export const CountdownCaptureBar = ({
                 toast.success('Countdown created');
                 setValue('');
             },
-            onError: () => toast.error('Failed to add countdown. Please try again.')
+            onError: (error) =>
+                toast.error(apiErrorMessage(error, 'Failed to add countdown. Please try again.'))
         });
     };
 

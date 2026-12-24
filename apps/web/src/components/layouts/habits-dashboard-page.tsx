@@ -34,6 +34,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Navigate } from 'react-router';
 import { ErrorPage } from './error-page';
 import { useSortHabits } from '@kugelblitz104/habit-tracker-data/features/habits/api/update-habits';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { toast } from 'react-toastify';
 
 const ghostButton =
@@ -147,7 +148,7 @@ export const HabitsDashboard = () => {
             setNewHabitId(created.id);
             setTimeout(() => setNewHabitId(null), 3000);
         } catch (error) {
-            toast.error('Failed to add habit. Please try again.');
+            toast.error(apiErrorMessage(error, 'Failed to add habit. Please try again.'));
             // Re-throw so the capture bar keeps the typed text for a retry.
             throw error;
         }

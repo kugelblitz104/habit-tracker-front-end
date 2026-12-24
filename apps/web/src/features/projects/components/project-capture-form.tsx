@@ -5,6 +5,7 @@ import { FormProvider, useForm, type SubmitHandler } from 'react-hook-form';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import { useCreateProject } from '@kugelblitz104/habit-tracker-data/features/projects/api/create-projects';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { randomProjectColor } from '../utils/project-colors';
 import { ProjectFormFields, type ProjectFormValues } from './project-form-fields';
 
@@ -61,7 +62,8 @@ export const ProjectCaptureForm = ({
                 onClose();
             },
             // Keep the form open with the drafted fields intact on failure.
-            onError: () => toast.error('Failed to create project. Please try again.')
+            onError: (error) =>
+                toast.error(apiErrorMessage(error, 'Failed to create project. Please try again.'))
         });
     };
 

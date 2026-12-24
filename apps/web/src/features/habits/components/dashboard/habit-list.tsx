@@ -28,6 +28,7 @@ import { Fragment, useCallback, useMemo, useRef } from 'react';
 import { HabitListElement } from './habit-list-element';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getTracker } from '@kugelblitz104/habit-tracker-data/features/trackers/api/get-trackers';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { toast } from 'react-toastify';
 
 export type HabitListProps = {
@@ -100,7 +101,8 @@ export const HabitList = ({
     const { trackerCreate: noteTrackerCreate, trackerUpdate: noteTrackerUpdate } =
         useTrackerMutations({
             onSuccess: (data) => invalidateHabitTrackers(queryClient, data.habit_id),
-            onError: () => toast.error('Failed to save note. Please try again.')
+            onError: (error) =>
+                toast.error(apiErrorMessage(error, 'Failed to save note. Please try again.'))
         });
 
     // Cells with a write in flight, keyed by habit and date. One mutation pair
@@ -121,7 +123,8 @@ export const HabitList = ({
             invalidateHabitTrackers(queryClient, data.habit_id);
             void reconcileHabitKpis(queryClient, data.habit_id, getHabitKpis);
         },
-        onError: () => toast.error('Failed to update habit. Please try again.')
+        onError: (error) =>
+            toast.error(apiErrorMessage(error, 'Failed to update habit. Please try again.'))
     });
 
     const handleToggle = useCallback(

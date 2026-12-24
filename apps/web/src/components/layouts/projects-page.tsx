@@ -5,6 +5,7 @@ import { QueryState } from '@/components/ui/query-state';
 import { Switch } from '@headlessui/react';
 import { useCreateProject } from '@kugelblitz104/habit-tracker-data/features/projects/api/create-projects';
 import { useProjects } from '@kugelblitz104/habit-tracker-data/features/projects/api/get-projects';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { ProjectCaptureForm } from '@/features/projects/components/project-capture-form';
 import { randomProjectColor } from '@/features/projects/utils/project-colors';
 import { CaptureBar } from '@/features/tasks/components/capture-bar';
@@ -70,7 +71,7 @@ export const ProjectsPage = () => {
             });
             toast.success('Project created');
         } catch (error) {
-            toast.error('Failed to create project. Please try again.');
+            toast.error(apiErrorMessage(error, 'Failed to create project. Please try again.'));
             // Re-throw so the capture bar keeps the typed text for a retry.
             throw error;
         }

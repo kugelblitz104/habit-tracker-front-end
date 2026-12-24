@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { toast } from 'react-toastify';
 import { markJustCreated } from '@/lib/just-created';
 import { useCreateCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/create-countdowns';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import type { CountdownCaptureDraft } from './countdown-capture-bar';
 import { CountdownFormFields, type CountdownFormValues } from './countdown-form-fields';
 
@@ -55,7 +56,10 @@ export const CountdownCaptureForm = ({
                     toast.success('Countdown created');
                     onClose();
                 },
-                onError: () => toast.error('Failed to add countdown. Please try again.')
+                onError: (error) =>
+                    toast.error(
+                        apiErrorMessage(error, 'Failed to add countdown. Please try again.')
+                    )
             }
         );
     };

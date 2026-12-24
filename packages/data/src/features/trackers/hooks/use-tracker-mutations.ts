@@ -16,7 +16,7 @@ type UseTrackerMutationsOptions = {
      *  success, with the persisted row. */
     onSuccess?: (data: TrackerRead) => void;
     /** Runs after the error is logged to the console. */
-    onError?: () => void;
+    onError?: (error: Error) => void;
 };
 
 /**
@@ -51,7 +51,7 @@ export const useTrackerMutations = (options: UseTrackerMutationsOptions = {}) =>
         },
         onError: (error) => {
             console.error('Error adding tracker:', error);
-            options.onError?.();
+            options.onError?.(error);
         }
     });
 
@@ -73,7 +73,7 @@ export const useTrackerMutations = (options: UseTrackerMutationsOptions = {}) =>
         },
         onError: (error) => {
             console.error('Error updating tracker:', error);
-            options.onError?.();
+            options.onError?.(error);
         }
     });
 
