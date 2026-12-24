@@ -1,7 +1,7 @@
 # Habit Tracker Front-End
 
 Web app for a personal productivity system: habits and streaks, tasks and projects, time
-tracking, countdowns, calendar and insights. Built with React Router v7 (SSR), React 19,
+tracking, countdowns, calendar and insights. Built with React Router v7 (a single-page app, no server rendering), React 19,
 TanStack Query and TailwindCSS v4.
 
 It talks to the FastAPI service in the sibling [habit-tracker](https://github.com/kugelblitz104/habit-tracker)
@@ -33,7 +33,7 @@ are developed together.
 
 | Layer         | Choice                                                      |
 | ------------- | ----------------------------------------------------------- |
-| Framework     | React Router v7 (SSR)                                       |
+| Framework     | React Router v7 (SPA mode)                                  |
 | UI            | React 19, TailwindCSS v4, Headless UI, Lucide icons         |
 | Data          | TanStack Query, Axios                                       |
 | Forms         | React Hook Form                                             |
@@ -58,7 +58,7 @@ bun install
 bun run dev          # Vite dev server on :5173
 bun run typecheck    # react-router typegen && tsc
 bun run build
-bun run start        # serve the production build
+bun run start        # serve the production build on :3000
 ```
 
 ### Environment Variables
@@ -105,8 +105,8 @@ a single `POST /backup/profiles` request. Import `test`/`expect` from there, not
 `@playwright/test`.
 
 **KPI parity.** `packages/data/src/test-support/kpi-parity-cases.json` is consumed by
-its `kpi-parity.test.ts` and by `tests/test_habit_stats.py` in the backend. The habit KPI maths exists twice (client-side only to optimistically patch caches);
-the backend is the source of truth. Editing the fixture means keeping both suites green.
+its `kpi-parity.test.ts` and by `tests/test_habit_stats.py` in the backend. The habit KPI maths
+exists twice (client-side only to optimistically patch caches); the backend is the source of truth. Editing the fixture means keeping both suites green.
 
 ## Formatting
 
@@ -127,7 +127,7 @@ Build from the repo root, where the `Dockerfile` is:
 
 ```bash
 docker build --build-arg API_BASE_URL=https://api.example.com -t habit-tracker-front-end:latest .
-docker run -p 3000:3000 habit-tracker-front-end:latest
+docker run -p 3000:8080 habit-tracker-front-end:latest
 ```
 
 Podman works the same way.
@@ -147,9 +147,7 @@ src/
 ├── components/
 │   ├── layouts/            # page-shell, detail-pane
 │   └── ui/                 # shared primitives, chart theme, query states, forms
-├── features/               # auth, tasks, projects, habits, trackers, countdowns,
-│                           # time-entries, calendar, integrations, insights,
-│                           # settings, profiles, search, release-notes, users
+├── features/               # one folder per feature: components, hooks and utils
 ├── lib/                    # api-client, auth-context, entity-ref, download, hooks
 └── test-support/           # countdown occurrence parity cases
 
@@ -159,16 +157,16 @@ e2e/
 └── structure/              # className / aria-structure locks
 ```
 
-**Feature-based structure** — each `src/features/<feature>/` has its own `api/`, `components/`
-and often `hooks/`/`utils/`. Feature `api/` modules are thin wrappers over the generated
-services. Cross-cutting hooks go in `src/lib`, shared UI in `src/components`.
+**Feature-based structure** — each `src/features/<feature>/` has its own `components/` and
+often `hooks/`/`utils/`. The `api/` modules, thin wrappers over the generated services, are in
+`packages/data`. Cross-cutting hooks go in `src/lib`, shared UI in `src/components`.
 
 **Auth and active profile** — `useAuth()` exposes `user`, `activeProfile` and
 `setActiveProfileId`. The backend is profile-scoped, so nearly every query passes
 `activeProfile.id`, and switching profiles is what most feature hooks key off.
 
 **Mutation hooks come from a factory** — `defineMutationHook(mutationFn, invalidate)` in
-`packages/data/src/lib/react-query.ts`. Six features own a `query-keys.ts` exporting key builders and an
+`packages/data/src/lib/react-query.ts`. Features own a `query-keys.ts` exporting key builders and an
 `invalidate<Feature>` helper; use those rather than raw key arrays.
 
 ## Related Projects
