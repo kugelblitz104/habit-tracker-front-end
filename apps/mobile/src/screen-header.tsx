@@ -3,17 +3,14 @@ import { useApp } from './app-context';
 import { colors } from './theme';
 
 /** Tab title, sign-out, and the profile switcher when there is more than one profile. */
-export const ScreenHeader = ({ title, subtitle }: { title: string; subtitle?: string }) => {
+export const ScreenHeader = ({ title }: { title: string }) => {
     const { profiles, profileId, setProfileId, signOut } = useApp();
     return (
         <>
             <View style={styles.header}>
-                <View>
-                    <Text accessibilityRole='header' style={styles.title}>
-                        {title}
-                    </Text>
-                    {subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
-                </View>
+                <Text accessibilityRole='header' style={styles.title}>
+                    {title}
+                </Text>
                 <Pressable accessibilityRole='button' onPress={signOut} hitSlop={8}>
                     <Text style={styles.muted}>Sign out</Text>
                 </Pressable>
@@ -45,7 +42,6 @@ const styles = StyleSheet.create({
         paddingVertical: 16
     },
     title: { color: colors.text, fontSize: 24, fontWeight: '700' },
-    subtitle: { color: colors.muted, fontSize: 13 },
     muted: { color: colors.muted },
     chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
     chip: {
