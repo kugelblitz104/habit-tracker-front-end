@@ -37,7 +37,7 @@ export default defineRailway((ctx) => {
         healthcheckTimeout: 300,
         replicas: { 'us-east4-eqdc4a': 1 },
         deploy: { restartPolicyMaxRetries: 3 },
-        domains: production ? ['www.ergosphere.app'] : [],
+        domains: production ? ['ergosphere.app', 'www.ergosphere.app'] : [],
         env: { API_BASE_URL: apiUrl, VITE_API_BASE_URL: apiUrl }
     });
 
