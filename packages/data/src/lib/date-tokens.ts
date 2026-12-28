@@ -62,31 +62,46 @@ export const parseRelativeDate = (raw: string, now: Date): string | null => {
     return null;
 };
 
+/** Build YYYY-MM-DD, or null for an impossible day-of-month (e.g. 2-30). */
+const toValidISODate = (year: number, month: number, day: number): string | null => {
+    // Date rolls impossible days into the next month, so check the round trip.
+    const probe = new Date(year, month - 1, day);
+    if (probe.getMonth() !== month - 1 || probe.getDate() !== day) return null;
+    return `${year}-${pad2(month)}-${pad2(day)}`;
+};
+
+// Leap days are at most 8 years apart (e.g. 2096 to 2104).
+const MAX_YEARS_AHEAD = 8;
+
 /**
  * Parse a flexible short date into YYYY-MM-DD, or null if it doesn't look like a
  * date. Accepts `M-D`, `M/D`, `M-D-YY`, `M-D-YYYY` (and `/` variants). A missing
- * year defaults to `fallbackYear`; a two-digit year maps to 2000+YY.
+ * year resolves to the next occurrence on or after today, so `1-3` typed in
+ * December means the coming January. An explicit year is kept as typed, even in
+ * the past; a two-digit year maps to 2000+YY.
  */
-export const parseFlexibleDate = (raw: string, fallbackYear: number): string | null => {
+export const parseFlexibleDate = (raw: string, now: Date): string | null => {
     const parts = raw.split(/[-/]/);
     if (parts.length < 2 || parts.length > 3) return null;
     if (parts.some((p) => p === '' || !/^\d+$/.test(p))) return null;
 
     const month = Number(parts[0]);
     const day = Number(parts[1]);
-    let year = fallbackYear;
+    if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+
     if (parts.length === 3) {
         const y = Number(parts[2]);
-        year = y < 100 ? 2000 + y : y;
+        return toValidISODate(y < 100 ? 2000 + y : y, month, day);
     }
-    if (month < 1 || month > 12 || day < 1 || day > 31) return null;
-    // Reject impossible day-of-month (e.g. 2-30) via a round-trip check.
-    const probe = new Date(year, month - 1, day);
-    if (probe.getMonth() !== month - 1 || probe.getDate() !== day) return null;
 
-    return `${year}-${pad2(month)}-${pad2(day)}`;
+    const today = toISODate(now);
+    for (let ahead = 0; ahead <= MAX_YEARS_AHEAD; ahead++) {
+        const date = toValidISODate(now.getFullYear() + ahead, month, day);
+        if (date && date >= today) return date;
+    }
+    return null;
 };
 
 /** Either date form: relative first, since the two never overlap. */
 export const parseDateToken = (body: string, now: Date): string | null =>
-    parseRelativeDate(body, now) ?? parseFlexibleDate(body, now.getFullYear());
+    parseRelativeDate(body, now) ?? parseFlexibleDate(body, now);
