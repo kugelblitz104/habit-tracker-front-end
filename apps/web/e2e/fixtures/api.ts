@@ -32,7 +32,7 @@ export type Account = {
     personalProfileId: number;
 };
 
-const PASSWORD = 'password123!';
+const PASSWORD = 'Password123!';
 
 /**
  * Register a throwaway user.
