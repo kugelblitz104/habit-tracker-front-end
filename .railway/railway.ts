@@ -22,19 +22,16 @@ export default defineRailway((ctx) => {
             buildEnvironment: 'V3',
             // Railway builds the Dockerfile at the repo root whatever the builder says.
             builder: 'RAILPACK',
-            // Changes to apps/mobile alone do not redeploy the web app. The staging
-            // branch predates the apps/ layout, so it has no watch patterns.
-            ...(production && {
-                watchPatterns: [
-                    '/apps/web/**',
-                    '/packages/data/**',
-                    '/package.json',
-                    '/bun.lock',
-                    '/bunfig.toml',
-                    '/Dockerfile',
-                    '/.dockerignore'
-                ]
-            })
+            // Changes to apps/mobile alone do not redeploy the web app.
+            watchPatterns: [
+                '/apps/web/**',
+                '/packages/data/**',
+                '/package.json',
+                '/bun.lock',
+                '/bunfig.toml',
+                '/Dockerfile',
+                '/.dockerignore'
+            ]
         },
         healthcheck: '/',
         healthcheckTimeout: 300,
