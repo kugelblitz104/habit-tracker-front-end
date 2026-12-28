@@ -27,6 +27,8 @@ export default function TabLayout() {
                 name='habits'
                 options={{
                     title: 'Habits',
+                    // A null href hides the tab: each profile turns these on in web settings.
+                    href: profile?.habits_enabled === false ? null : undefined,
                     tabBarIcon: ({ color, size }) => <Flame color={color} size={size} />
                 }}
             />
@@ -34,7 +36,6 @@ export default function TabLayout() {
                 name='journal'
                 options={{
                     title: 'Journal',
-                    // A null href hides the tab: each profile turns these on in web settings.
                     href: profile?.journal_enabled ? undefined : null,
                     tabBarIcon: ({ color, size }) => <BookOpen color={color} size={size} />
                 }}

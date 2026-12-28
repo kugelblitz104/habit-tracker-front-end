@@ -5,6 +5,7 @@ import { StreakChart } from '@/features/habits/components/details/streak-chart';
 import { WeekdayChart } from '@/features/habits/components/details/weekday-chart';
 import { DeleteHabitModal } from '@/features/habits/components/modals/delete-habit-modal';
 import { useHabitDetailData } from '@/features/habits/hooks/use-habit-detail-data';
+import { frequencyMeta } from '@kugelblitz104/habit-tracker-data/features/habits/utils/frequency-meta';
 import {
     EVERY_DAY,
     formatReminder
@@ -27,14 +28,6 @@ type HabitDetailBodyProps = {
     /** Notifies the host (pane) when the inline edit surface opens/closes so it
      *  can drop its card chrome while editing. */
     onEditingChange?: (editing: boolean) => void;
-};
-
-/** "4× / week" style frequency label for the meta row. */
-const frequencyMeta = (frequency: number, range: number): string => {
-    if (frequency === range) return 'daily';
-    const unit =
-        range === 7 ? 'week' : range === 30 ? 'month' : range === 365 ? 'year' : `${range}d`;
-    return `${frequency}× / ${unit}`;
 };
 
 /**

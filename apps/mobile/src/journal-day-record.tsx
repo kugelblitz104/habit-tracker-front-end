@@ -120,6 +120,7 @@ const Habits = ({ profileId, date }: DayProps) => {
                     id: tracker.id,
                     color: habit?.color,
                     title: habit?.name ?? 'Deleted habit',
+                    struck: tracker.status === TrackerStatus.NOT_COMPLETED,
                     trailing: HABIT_MARKS[tracker.status ?? TrackerStatus.NOT_COMPLETED],
                     onPress: habit && (() => router.push(`/habit/${habit.id}`))
                 };
