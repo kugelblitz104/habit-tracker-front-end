@@ -48,11 +48,12 @@ export const HabitGrid = () => {
     const queryClient = useQueryClient();
     const today = useToday();
     const endDate = toLocalDateString(today);
+    // Newest first, like the web app.
     const dates = useMemo(
         () =>
             Array.from({ length: DAYS }, (_, i) => {
                 const d = new Date(today);
-                d.setDate(d.getDate() - (DAYS - 1 - i));
+                d.setDate(d.getDate() - i);
                 return d;
             }),
         [today]
