@@ -1,6 +1,9 @@
 import type { HabitRead, TrackerLite } from '@kugelblitz104/habit-tracker-data/api';
 import { getTrackersLite } from '@kugelblitz104/habit-tracker-data/features/trackers/api/get-trackers';
-import { invalidateHabitTrackers } from '@kugelblitz104/habit-tracker-data/features/trackers/api/query-keys';
+import {
+    invalidateHabitTrackers,
+    trackerKeys
+} from '@kugelblitz104/habit-tracker-data/features/trackers/api/query-keys';
 import { useTrackerMutations } from '@kugelblitz104/habit-tracker-data/features/trackers/hooks/use-tracker-mutations';
 import { cycleTrackerOptimistically } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/cycle-tracker';
 import { getDisplayStatusForDate } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/tracker-utils';
@@ -41,7 +44,7 @@ export const useTrackerToggle = (habit: HabitRead, date: Date): UseTrackerToggle
     const endDate = toLocalDateString(new Date());
 
     const trackersQuery = useQuery({
-        queryKey: ['trackers-lite', { habitId: habit.id }, days, endDate],
+        queryKey: [...trackerKeys.lite(habit.id), days, endDate],
         queryFn: () => getTrackersLite(habit.id, endDate, days),
         staleTime: 1000 * 60
     });
