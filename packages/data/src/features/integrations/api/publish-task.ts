@@ -1,6 +1,7 @@
 import type { PublishResult } from '../../../api';
 import { IntegrationsService } from '../../../api';
 import { defineMutationHook } from '../../../lib/react-query';
+import { invalidateTasks } from '../../tasks/api/query-keys';
 
 type PublishTaskInput = {
     connectionId: number;
@@ -18,5 +19,5 @@ export const publishTask = async ({
 
 export const usePublishTask = defineMutationHook(publishTask, (queryClient) => {
     // The task now carries an external link — refresh so the chip shows.
-    queryClient.invalidateQueries({ queryKey: ['tasks'] });
+    invalidateTasks(queryClient);
 });

@@ -1,6 +1,7 @@
 import type { CalendarConnectionRead, CalendarConnectionUpdate } from '../../../api';
 import { CalendarConnectionsService } from '../../../api';
 import { defineMutationHook } from '../../../lib/react-query';
+import { invalidateCalendar } from './query-keys';
 
 export type UpdateCalendarConnectionInput = {
     connectionId: number;
@@ -20,7 +21,6 @@ export const updateCalendarConnection = async ({
 export const useUpdateCalendarConnection = defineMutationHook(
     updateCalendarConnection,
     (queryClient) => {
-        queryClient.invalidateQueries({ queryKey: ['calendar-connections'] });
-        queryClient.invalidateQueries({ queryKey: ['calendar-events'] });
+        invalidateCalendar(queryClient);
     }
 );

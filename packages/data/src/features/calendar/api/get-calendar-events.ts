@@ -2,6 +2,7 @@ import type { CalendarEventList } from '../../../api';
 import { CalendarConnectionsService } from '../../../api';
 import type { QueryConfig } from '../../../lib/react-query';
 import { queryOptions, useQuery } from '@tanstack/react-query';
+import { calendarKeys } from './query-keys';
 
 export const getCalendarEvents = async (
     profileId: number,
@@ -26,7 +27,7 @@ export const getCalendarEventsQueryOptions = (
     return queryOptions({
         // targetDate, days and tz are part of the key so a new local day (or a
         // timezone/window change) is a distinct cache entry, never stale "yesterday".
-        queryKey: ['calendar-events', { profileId, targetDate, days, tz }],
+        queryKey: calendarKeys.events({ profileId, targetDate, days, tz }),
         queryFn: () => getCalendarEvents(profileId!, targetDate, days, tz),
         enabled: !!profileId,
         // The server caches ICS feeds for ~15 min; keep Today fresh without
