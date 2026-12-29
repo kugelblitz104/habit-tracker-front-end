@@ -9,6 +9,7 @@ import { toast } from 'react-toastify';
 import { markJustCreated } from '@/lib/just-created';
 import { useCreateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/create-tasks';
 import { parseTaskInput } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/parse-task-input';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import type { TaskCaptureDraft } from './task-capture-bar';
 import { HighlightedInput } from '@/components/ui/forms/highlighted-input';
 import { TASK_TOKEN_COLORS } from './task-token-colors';
@@ -120,7 +121,8 @@ export const TaskCaptureForm = ({ profileId, initial, onClose }: TaskCaptureForm
                 onClose();
             },
             // Keep the form open with the drafted fields intact on failure.
-            onError: () => toast.error('Failed to add task. Please try again.')
+            onError: (error) =>
+                toast.error(apiErrorMessage(error, 'Failed to add task. Please try again.'))
         });
     };
 

@@ -12,6 +12,7 @@ import { useTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/g
 import { taskKeys } from '@kugelblitz104/habit-tracker-data/features/tasks/api/query-keys';
 import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
 import { sortSubtasks } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/subtasks';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { SubtaskRow } from './subtask-row';
 
 type TaskDetailSubtasksProps = {
@@ -58,21 +59,32 @@ export const TaskDetailSubtasks = ({ profileId, parentId }: TaskDetailSubtasksPr
     const changeStatus = (subtaskId: number, status: TaskStatus) => {
         updateTask.mutate(
             { taskId: subtaskId, data: { status } },
-            { onError: () => toast.error('Failed to update subtask. Please try again.') }
+            {
+                onError: (error) =>
+                    toast.error(
+                        apiErrorMessage(error, 'Failed to update subtask. Please try again.')
+                    )
+            }
         );
     };
 
     const renameSubtask = (subtaskId: number, title: string) => {
         updateTask.mutate(
             { taskId: subtaskId, data: { title } },
-            { onError: () => toast.error('Failed to rename subtask. Please try again.') }
+            {
+                onError: (error) =>
+                    toast.error(
+                        apiErrorMessage(error, 'Failed to rename subtask. Please try again.')
+                    )
+            }
         );
     };
 
     const deleteSubtask = (subtaskId: number) => {
         deleteTask.mutate(subtaskId, {
             onSuccess: invalidateParent,
-            onError: () => toast.error('Failed to delete subtask. Please try again.')
+            onError: (error) =>
+                toast.error(apiErrorMessage(error, 'Failed to delete subtask. Please try again.'))
         });
     };
 
@@ -91,8 +103,8 @@ export const TaskDetailSubtasks = ({ profileId, parentId }: TaskDetailSubtasksPr
                     markJustCreated('task', subtask.id);
                     invalidateParent();
                 },
-                onError: () => {
-                    toast.error('Failed to add subtask. Please try again.');
+                onError: (error) => {
+                    toast.error(apiErrorMessage(error, 'Failed to add subtask. Please try again.'));
                     setNewTitle((current) => current || title);
                 }
             }
