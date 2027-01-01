@@ -3,6 +3,7 @@ import { TrackersService } from '../../../api';
 import { pagedList } from '../../../lib/paginate';
 import type { QueryConfig } from '../../../lib/react-query';
 import { keepPreviousData, queryOptions, useQuery } from '@tanstack/react-query';
+import { trackerKeys } from '../../trackers/api/query-keys';
 
 /**
  * Every habit entry across a profile over an inclusive span of local days.
@@ -44,7 +45,7 @@ export const getDayTrackersQueryOptions = (
     enabled = true
 ) =>
     queryOptions({
-        queryKey: ['trackers', { profileId, from, to }],
+        queryKey: trackerKeys.span(profileId, from, to),
         queryFn: () => getDayTrackers(profileId!, from, to),
         enabled: !!profileId && enabled,
         placeholderData: keepPreviousData

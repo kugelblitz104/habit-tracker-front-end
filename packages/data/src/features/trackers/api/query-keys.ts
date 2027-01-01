@@ -1,5 +1,7 @@
 import type { QueryClient } from '@tanstack/react-query';
 
+type Id = number | null | undefined;
+
 /**
  * Query keys for a habit's trackers and the server-computed KPI/streak
  * caches derived from them. `lite` must stay a 2-element tuple — TanStack
@@ -8,10 +10,15 @@ import type { QueryClient } from '@tanstack/react-query';
  * fetch, so widening it here would silently stop matching those.
  */
 export const trackerKeys = {
-    trackers: (habitId: number) => ['trackers', { habitId }] as const,
-    lite: (habitId: number) => ['trackers-lite', { habitId }] as const,
-    kpis: (habitId: number) => ['kpis', { habitId }] as const,
-    streaks: (habitId: number) => ['streaks', { habitId }] as const
+    trackers: (habitId: Id) => ['trackers', { habitId }] as const,
+    lite: (habitId: Id) => ['trackers-lite', { habitId }] as const,
+    kpis: (habitId: Id) => ['kpis', { habitId }] as const,
+    streaks: (habitId: Id) => ['streaks', { habitId }] as const,
+    /** One tracker, by its own id. */
+    detail: (trackerId: Id) => ['tracker', trackerId] as const,
+    /** Every habit's trackers over a span of days. */
+    span: (profileId: Id, from: string, to: string) =>
+        ['trackers', { profileId, from, to }] as const
 };
 
 /**
