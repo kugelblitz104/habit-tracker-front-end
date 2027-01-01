@@ -1,28 +1,16 @@
-import { useCountdownCategories } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdown-categories';
-import { useCountdowns } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdowns';
-import {
-    buildCategoryColorMap,
-    colorOf
-} from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/category-colors';
-import { countdownOccursOn } from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
-import { useHabits } from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habits';
 import {
     useDayCreatedTasks,
     useDayTasks
 } from '@kugelblitz104/habit-tracker-data/features/journal/api/get-day-tasks';
-import { useDayTimeEntries } from '@kugelblitz104/habit-tracker-data/features/journal/api/get-day-time-entries';
-import { useDayTrackers } from '@kugelblitz104/habit-tracker-data/features/journal/api/get-day-trackers';
+import {
+    useDayCountdowns,
+    useDayHabits,
+    useDayTimeLog
+} from '@kugelblitz104/habit-tracker-data/features/journal/hooks/use-day-record';
 import {
     closedOnCreationDay,
-    habitsExpectedOn,
-    localClockLabel,
-    totalTimeSeconds
+    localClockLabel
 } from '@kugelblitz104/habit-tracker-data/features/journal/utils/day-summary';
-import { formatCompactTime } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
-import { useEntryContextName } from '@kugelblitz104/habit-tracker-data/features/time-entries/hooks/use-entry-context-name';
-import { useEntryProject } from '@kugelblitz104/habit-tracker-data/features/time-entries/hooks/use-entry-project';
-import { formatHumanDuration } from '@kugelblitz104/habit-tracker-data/features/time-entries/utils/format-duration';
-import { shiftDay } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { TaskStatus, TrackerStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -92,92 +80,49 @@ const HABIT_MARKS: Record<number, string> = {
     [TrackerStatus.NOT_COMPLETED]: 'missed'
 };
 
-const Habits = ({ profileId, date }: DayProps) => {
-    const habitsQuery = useHabits({ profileId });
-    const habits = habitsQuery.data?.habits ?? [];
-    // Auto-skip looks back `range - 1` days, so the window fits the widest habit.
-    const lookback = Math.max(0, ...habits.filter((h) => !h.archived).map((h) => h.range - 1));
-    const trackersQuery = useDayTrackers({
-        profileId,
-        from: shiftDay(date, -lookback),
-        to: date,
-        enabled: habitsQuery.isSuccess
-    });
-    const trackers = trackersQuery.data ?? [];
-    const marked = trackers.filter((tracker) => tracker.dated === date);
-    const expected = habitsExpectedOn(habits, trackers, date);
-    const done = marked.filter((tracker) => tracker.status === TrackerStatus.COMPLETED).length;
-
+const Habits = (props: DayProps) => {
+    const day = useDayHabits(props);
     return (
         <Section
             title='Habits'
-            figure={expected > 0 ? `${done}/${expected}` : null}
-            queries={[habitsQuery, trackersQuery]}
+            figure={day.figure}
+            queries={[day]}
             empty='No habits were marked on this day.'
-            rows={marked.map((tracker) => {
-                const habit = habits.find((h) => h.id === tracker.habit_id);
-                return {
-                    id: tracker.id,
-                    color: habit?.color,
-                    title: habit?.name ?? 'Deleted habit',
-                    trailing: HABIT_MARKS[tracker.status ?? TrackerStatus.NOT_COMPLETED],
-                    onPress: habit && (() => router.push(`/habit/${habit.id}`))
-                };
-            })}
-        />
-    );
-};
-
-const TimeLog = ({ profileId, date }: DayProps) => {
-    const query = useDayTimeEntries({ profileId, date });
-    const contextName = useEntryContextName({ profileId, includeProjects: true });
-    const projectOf = useEntryProject({ profileId });
-    const entries = [...(query.data ?? [])].sort((a, b) =>
-        a.started_at.localeCompare(b.started_at)
-    );
-    const total = totalTimeSeconds(entries);
-    return (
-        <Section
-            title='Time'
-            figure={total > 0 ? formatHumanDuration(total) : null}
-            queries={[query]}
-            empty='No time was logged on this day.'
-            rows={entries.map((entry) => ({
-                id: entry.id,
-                color: projectOf(entry)?.color,
-                title:
-                    entry.label?.trim() ||
-                    contextName(entry) ||
-                    (localClockLabel(entry.started_at) ?? 'Untitled'),
-                trailing: entry.is_running
-                    ? 'running'
-                    : formatHumanDuration(entry.duration_seconds ?? 0)
+            rows={day.rows.map(({ tracker, habit, title }) => ({
+                id: tracker.id,
+                color: habit?.color,
+                title,
+                trailing: HABIT_MARKS[tracker.status ?? TrackerStatus.NOT_COMPLETED],
+                onPress: habit && (() => router.push(`/habit/${habit.id}`))
             }))}
         />
     );
 };
 
-const Countdowns = ({ profileId, date }: DayProps) => {
-    const live = useCountdowns({ profileId });
-    // Archived ones count too: a countdown is usually archived once its day has passed.
-    const archived = useCountdowns({ profileId, archived: true });
-    const categories = useCountdownCategories({ profileId });
-    const categoryColors = buildCategoryColorMap(categories.data?.categories ?? []);
-    const countdowns = [...(live.data?.countdowns ?? []), ...(archived.data?.countdowns ?? [])]
-        .filter((c) => countdownOccursOn(c.target_date, c.repeat, date))
-        .sort((a, b) => (a.target_time ?? '').localeCompare(b.target_time ?? ''));
+const TimeLog = (props: DayProps) => {
+    const day = useDayTimeLog(props);
+    return (
+        <Section
+            title='Time'
+            figure={day.figure}
+            queries={[day]}
+            empty='No time was logged on this day.'
+            rows={day.rows}
+        />
+    );
+};
+
+const Countdowns = (props: DayProps) => {
+    const day = useDayCountdowns(props);
     return (
         <Section
             title='Countdowns'
-            figure={countdowns.length || null}
-            queries={[live, archived, categories]}
+            figure={day.figure}
+            queries={[day]}
             empty='No countdowns landed on this day.'
-            rows={countdowns.map((countdown) => ({
-                id: countdown.id,
-                color: colorOf(categoryColors, countdown.category_id),
-                title: countdown.title,
-                trailing: formatCompactTime(countdown.target_time),
-                onPress: () => router.push(`/countdown/${countdown.id}`)
+            rows={day.rows.map((row) => ({
+                ...row,
+                onPress: () => router.push(`/countdown/${row.id}`)
             }))}
         />
     );

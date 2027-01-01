@@ -1,11 +1,14 @@
-import type { HabitRead, TaskRead, TimeEntryRead, TrackerRead } from '../../../api';
+import type { CountdownRead, HabitRead, TaskRead, TimeEntryRead, TrackerRead } from '../../../api';
 import { TrackerStatus } from '../../../types/types';
 import { describe, expect, it } from 'vitest';
 import {
+    byStartTime,
     closedOnCreationDay,
+    countdownsOn,
     groupTimeByProject,
     habitsExpectedOn,
-    totalTimeSeconds
+    totalTimeSeconds,
+    trackerLookback
 } from './day-summary';
 
 const entry = (seconds: number | null, projectId: number | null = null): TimeEntryRead =>
@@ -146,5 +149,46 @@ describe('closedOnCreationDay', () => {
         expect(closedOnCreationDay(task('2026-09-15T02:00:00'), '2026-09-14')).toBe(
             new Date(Date.UTC(2026, 8, 15, 2)).getDate() === 14
         );
+    });
+});
+
+describe('trackerLookback', () => {
+    const habit = (range: number, archived = false) => ({ range, archived }) as HabitRead;
+
+    it('reaches back far enough for the widest live habit', () => {
+        expect(trackerLookback([habit(1), habit(7), habit(30, true)])).toBe(6);
+    });
+
+    it('is zero with no habits', () => {
+        expect(trackerLookback([])).toBe(0);
+    });
+});
+
+describe('byStartTime', () => {
+    it('puts the earliest first without changing the list it was given', () => {
+        const late = { started_at: '2026-09-14T18:00:00' } as TimeEntryRead;
+        const early = { started_at: '2026-09-14T08:00:00' } as TimeEntryRead;
+        const entries = [late, early];
+
+        expect(byStartTime(entries)).toEqual([early, late]);
+        expect(entries).toEqual([late, early]);
+    });
+});
+
+describe('countdownsOn', () => {
+    it('keeps the ones landing on the day, all-day ones first', () => {
+        const countdown = (title: string, target_date: string, target_time: string | null) =>
+            ({ title, target_date, target_time, repeat: null }) as unknown as CountdownRead;
+
+        const rows = countdownsOn(
+            [
+                countdown('Dinner', '2026-09-14', '19:00:00'),
+                countdown('Trip', '2026-09-15', null),
+                countdown('Birthday', '2026-09-14', null)
+            ],
+            '2026-09-14'
+        );
+
+        expect(rows.map((row) => row.title)).toEqual(['Birthday', 'Dinner']);
     });
 });
