@@ -42,7 +42,7 @@ import { useToday } from './use-today';
 import { useTrackerWrites } from './use-tracker-writes';
 
 const DAYS = 7;
-const weekday = new Intl.DateTimeFormat('en-US', { weekday: 'narrow' });
+const dayLabel = new Intl.DateTimeFormat('en-US', { month: '2-digit', day: '2-digit' });
 
 export const HabitGrid = () => {
     const queryClient = useQueryClient();
@@ -127,8 +127,13 @@ export const HabitGrid = () => {
             <View style={styles.row}>
                 <View style={styles.nameCell} />
                 {dates.map((d) => (
-                    <Text key={d.toISOString()} style={[styles.cell, styles.dayLabel]}>
-                        {weekday.format(d)}
+                    <Text
+                        key={d.toISOString()}
+                        adjustsFontSizeToFit
+                        numberOfLines={1}
+                        style={styles.dayLabel}
+                    >
+                        {dayLabel.format(d)}
                     </Text>
                 ))}
             </View>
@@ -252,7 +257,14 @@ const styles = StyleSheet.create({
     streak: { flexDirection: 'row', alignItems: 'center', gap: 4 },
     streakText: { color: colors.accent },
     name: { color: colors.text, fontSize: 16 },
-    dayLabel: { color: colors.muted, textAlign: 'center', borderWidth: 0 },
+    // A date is wider than its 32px column, so it borrows from the gaps on both sides.
+    dayLabel: {
+        color: colors.muted,
+        fontSize: 12,
+        textAlign: 'center',
+        width: 38,
+        marginHorizontal: -3
+    },
     cell: {
         width: 32,
         height: 32,
