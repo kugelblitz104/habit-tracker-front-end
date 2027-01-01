@@ -1,6 +1,8 @@
 import type { TaskCreate, TaskRead } from '../../../api';
 import { TasksService } from '../../../api';
 import { defineMutationHook } from '../../../lib/react-query';
+import { taskKeys } from './query-keys';
+import { projectKeys } from '../../projects/api/query-keys';
 
 export const createTask = async (task: TaskCreate): Promise<TaskRead> => {
     return await TasksService.createTaskTasksPost(task);
@@ -13,21 +15,21 @@ export const createTask = async (task: TaskCreate): Promise<TaskRead> => {
  */
 export const useCreateTask = defineMutationHook(createTask, (queryClient, data) => {
     queryClient.invalidateQueries({
-        queryKey: ['tasks', { profileId: data.profile_id }]
+        queryKey: taskKeys.forProfile(data.profile_id)
     });
     // Refresh project open/done counts + progress bar (broad, plus the
     // specific project when the new task is scoped to one).
-    queryClient.invalidateQueries({ queryKey: ['projects'] });
+    queryClient.invalidateQueries({ queryKey: projectKeys.lists() });
     if (data.project_id != null) {
         queryClient.invalidateQueries({
-            queryKey: ['project', { projectId: data.project_id }]
+            queryKey: projectKeys.detail(data.project_id)
         });
     }
     // Creating a subtask changes the parent's subtask counts, so refresh
     // the parent's single-task query too (the list is covered above).
     if (data.parent_id != null) {
         queryClient.invalidateQueries({
-            queryKey: ['task', { taskId: data.parent_id }]
+            queryKey: taskKeys.detail(data.parent_id)
         });
     }
 });

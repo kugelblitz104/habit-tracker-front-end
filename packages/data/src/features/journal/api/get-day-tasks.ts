@@ -4,6 +4,7 @@ import { localDayUtcBounds } from '../../../lib/date-utils';
 import { pagedList } from '../../../lib/paginate';
 import type { QueryConfig } from '../../../lib/react-query';
 import { keepPreviousData, queryOptions, useQuery } from '@tanstack/react-query';
+import { taskKeys } from '../../tasks/api/query-keys';
 
 /**
  * The tasks closed during one local calendar day, for the journal's live
@@ -42,7 +43,7 @@ export const getDayTasks = async (profileId: number, date: string): Promise<Task
 export const getDayTasksQueryOptions = (profileId: number | null | undefined, date: string) => {
     const { from, to } = localDayUtcBounds(date);
     return queryOptions({
-        queryKey: ['tasks', { profileId, closedFrom: from, closedTo: to }],
+        queryKey: taskKeys.list({ profileId, closedFrom: from, closedTo: to }),
         queryFn: () => getDayTasks(profileId!, date),
         enabled: !!profileId,
         // The list is read-only, so holding the previous day's rows while the
@@ -105,7 +106,7 @@ export const getDayCreatedTasksQueryOptions = (
 ) => {
     const { from, to } = localDayUtcBounds(date);
     return queryOptions({
-        queryKey: ['tasks', { profileId, createdFrom: from, createdTo: to }],
+        queryKey: taskKeys.list({ profileId, createdFrom: from, createdTo: to }),
         queryFn: () => getDayCreatedTasks(profileId!, date),
         enabled: !!profileId,
         placeholderData: keepPreviousData
