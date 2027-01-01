@@ -3,6 +3,7 @@ import { AuthSubmitButton } from '@/components/ui/buttons/auth-submit-button';
 import { Register } from 'habit-tracker-data/features/auth/api/register';
 import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import { useAuth } from '@/lib/auth-context';
+import { returnPath } from '@/lib/login-return';
 import {
     sanitizeEmail,
     sanitizeFormData,
@@ -12,7 +13,7 @@ import {
 import { Fieldset } from '@headlessui/react';
 import { useEffect, useState } from 'react';
 import { FormProvider, useForm, type SubmitHandler } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { TextField } from '../ui/forms/text-field';
 import { AuthCardLayout } from './auth-card-layout';
 
@@ -29,6 +30,7 @@ export const RegistrationPage = () => {
     const [registrationError, setRegistrationError] = useState<string | null>(null);
     const { authorize, isAuthenticated } = useAuth();
     const navigate = useNavigate();
+    const location = useLocation();
     const methods = useForm<IRegistrationFormInput>();
     const errors = methods.formState.errors;
     const onSubmit: SubmitHandler<IRegistrationFormInput> = async (data) => {
@@ -59,9 +61,9 @@ export const RegistrationPage = () => {
 
     useEffect(() => {
         if (isAuthenticated) {
-            navigate('/', { replace: true });
+            navigate(returnPath(location.state), { replace: true });
         }
-    }, [isAuthenticated, navigate]);
+    }, [isAuthenticated, location.state, navigate]);
 
     return (
         <AuthCardLayout subtitle='Create your account'>
@@ -118,6 +120,7 @@ export const RegistrationPage = () => {
                             Already have an account?{' '}
                             <Link
                                 to='/login'
+                                state={location.state}
                                 className='text-text-secondary-soft transition-colors hover:text-now-accent'
                             >
                                 Sign in

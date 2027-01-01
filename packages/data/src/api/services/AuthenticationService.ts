@@ -76,10 +76,9 @@ export class AuthenticationService {
     }
     /**
      * Logout
-     * Revoke every access and refresh token issued to the current user.
+     * Revoke the access and refresh tokens of the session that called this.
      *
-     * The token version is per user, so this ends the session on every device,
-     * not only the one that called it.
+     * Other devices stay signed in. Changing the password signs out all of them.
      * @returns MessageResponse Successful Response
      * @throws ApiError
      */

@@ -2,11 +2,12 @@ import { AuthSubmitButton } from '@/components/ui/buttons/auth-submit-button';
 import { Login } from 'habit-tracker-data/features/auth/api/login';
 import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import { useAuth } from '@/lib/auth-context';
+import { returnPath } from '@/lib/login-return';
 import { sanitizeFormData, sanitizeUsername } from '@/lib/input-sanitization';
 import { Fieldset } from '@headlessui/react';
 import { useEffect, useState } from 'react';
 import { FormProvider, useForm, type SubmitHandler } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { TextField } from '../ui/forms/text-field';
 import { AuthCardLayout } from './auth-card-layout';
 
@@ -20,6 +21,7 @@ export const LoginPage = () => {
     const [loginError, setLoginError] = useState<string | null>(null);
     const { authorize, isAuthenticated } = useAuth();
     const navigate = useNavigate();
+    const location = useLocation();
     const methods = useForm<ILoginFormInput>();
     const errors = methods.formState.errors;
     const onSubmit: SubmitHandler<ILoginFormInput> = async (data) => {
@@ -35,11 +37,8 @@ export const LoginPage = () => {
         try {
             const response = await Login(sanitizedData.username, sanitizedData.password);
 
-            // Store tokens using auth context
-            authorize(response.access_token, response.refresh_token);
-
-            // Redirect to home page
-            navigate('/', { replace: true });
+            // The effect below leaves this page once the user has loaded.
+            await authorize(response.access_token, response.refresh_token);
         } catch (error) {
             console.error('Login error:', error);
             setLoginError(apiErrorMessage(error, 'Login failed. Please try again.'));
@@ -50,9 +49,9 @@ export const LoginPage = () => {
 
     useEffect(() => {
         if (isAuthenticated) {
-            navigate('/', { replace: true });
+            navigate(returnPath(location.state), { replace: true });
         }
-    }, [isAuthenticated, navigate]);
+    }, [isAuthenticated, location.state, navigate]);
 
     return (
         <AuthCardLayout subtitle='Sign in to continue'>
@@ -94,6 +93,7 @@ export const LoginPage = () => {
                             Don't have an account?{' '}
                             <Link
                                 to='/register'
+                                state={location.state}
                                 className='text-text-secondary-soft transition-colors hover:text-now-accent'
                             >
                                 Register

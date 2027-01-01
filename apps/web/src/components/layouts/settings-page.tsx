@@ -2,6 +2,7 @@ import { AppHeader } from '@/components/layouts/app-header';
 import { AboutCard } from '@/features/settings/components/about-card';
 import { AccountCard } from '@/features/settings/components/account-card';
 import { ChangePasswordCard } from '@/features/settings/components/change-password-card';
+import { ConnectedAppsCard } from '@/features/settings/components/connected-apps-card';
 import { ConnectionsCard } from '@/features/settings/components/connections-card';
 import { IntegrationConnectionsSection } from '@/features/settings/components/integration-connections-section';
 import { DangerZoneCard } from '@/features/settings/components/danger-zone-card';
@@ -17,7 +18,7 @@ import { useState } from 'react';
 
 /**
  * Settings, ember-style: one card per section (Profiles, Profile preferences,
- * Account, Connections, Manage data, About, Danger zone) in a narrow centered
+ * Account, Connections, Connected apps, Manage data, About, Danger zone) in a narrow centered
  * column under the shared AppHeader.
  *
  * Profile scoping: the "Editing …" pill on Profile preferences selects a
@@ -69,6 +70,7 @@ export const SettingsPage = () => {
                         {editingProfile && (
                             <IntegrationConnectionsSection profile={editingProfile} />
                         )}
+                        <ConnectedAppsCard />
                         <ManageDataCard />
                         <FullBackupCard />
                         <AboutCard />
