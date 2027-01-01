@@ -5,7 +5,7 @@
   "scripts": {
     "build": "react-router build",
     "dev": "react-router dev",
-    "start": "node scripts/preview-static.mjs",
+    "start": "vite preview --outDir build/client --port 3000",
     "typecheck": "react-router typegen && tsc",
     "test": "bun run test:unit && bun run test:e2e",
     "test:unit": "vitest run",
