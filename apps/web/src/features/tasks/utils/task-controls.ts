@@ -1,16 +1,13 @@
-import { PRIORITY_LABELS } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
-import type { ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import { PRIORITY_LABELS } from 'habit-tracker-data/features/tasks/utils/task-labels';
+import type { ProjectRead, TaskRead } from 'habit-tracker-data/api';
+import { TaskStatus } from 'habit-tracker-data/types/types';
 import { STATUS_META } from '../components/status-config';
 import {
     bandRank,
     computeBand,
     startOfToday
-} from '@kugelblitz104/habit-tracker-data/features/tasks/utils/compute-band';
-import {
-    compareSmart,
-    isClosedStatus
-} from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-ranking';
+} from 'habit-tracker-data/features/tasks/utils/compute-band';
+import { compareSmart, isClosedStatus } from 'habit-tracker-data/features/tasks/utils/task-ranking';
 
 /**
  * Sort / group / filter model for the flat task surfaces (the dedicated

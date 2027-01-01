@@ -1,21 +1,21 @@
-import type { HabitKPIs, HabitRead, HabitStreak } from '@kugelblitz104/habit-tracker-data/api';
-import { deleteHabit } from '@kugelblitz104/habit-tracker-data/features/habits/api/delete-habits';
-import { useHabitKpis } from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habit-kpis';
-import { useHabitStreaks } from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habit-streaks';
-import { invalidateHabits } from '@kugelblitz104/habit-tracker-data/features/habits/api/query-keys';
-import { useUpdateHabit } from '@kugelblitz104/habit-tracker-data/features/habits/api/update-habits';
-import { getFrequencyString } from '@kugelblitz104/habit-tracker-data/features/habits/utils/frequency-label';
+import type { HabitKPIs, HabitRead, HabitStreak } from 'habit-tracker-data/api';
+import { deleteHabit } from 'habit-tracker-data/features/habits/api/delete-habits';
+import { useHabitKpis } from 'habit-tracker-data/features/habits/api/get-habit-kpis';
+import { useHabitStreaks } from 'habit-tracker-data/features/habits/api/get-habit-streaks';
+import { invalidateHabits } from 'habit-tracker-data/features/habits/api/query-keys';
+import { useUpdateHabit } from 'habit-tracker-data/features/habits/api/update-habits';
+import { getFrequencyString } from 'habit-tracker-data/features/habits/utils/frequency-label';
 import {
     EVERY_DAY,
     formatReminder,
     weekdayColumns
-} from '@kugelblitz104/habit-tracker-data/features/habits/utils/weekday-mask';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+} from 'habit-tracker-data/features/habits/utils/weekday-mask';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import {
     parseLocalDate,
     parseServerDate,
     toLocalDateString
-} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+} from 'habit-tracker-data/lib/date-utils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { router, Stack } from 'expo-router';
 import type { ReactNode } from 'react';

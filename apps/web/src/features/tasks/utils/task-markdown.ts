@@ -1,14 +1,14 @@
-import { PRIORITY_LABELS } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
-import type { ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
-import { parseLocalDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { PRIORITY_LABELS } from 'habit-tracker-data/features/tasks/utils/task-labels';
+import type { ProjectRead, TaskRead } from 'habit-tracker-data/api';
+import { parseLocalDate } from 'habit-tracker-data/lib/date-utils';
 import { downloadText } from '@/lib/download';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import { TaskStatus } from 'habit-tracker-data/types/types';
 import { STATUS_META } from '../components/status-config';
 import type { TaskSection } from './task-controls';
 import {
     formatCompactTime,
     formatShortDate
-} from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
+} from 'habit-tracker-data/features/tasks/utils/task-format';
 
 /**
  * Render the CURRENT filtered/grouped/sorted task view (All-tasks or a single

@@ -1,16 +1,16 @@
-import { useJournalEntries } from '@kugelblitz104/habit-tracker-data/features/journal/api/get-journal-entries';
+import { useJournalEntries } from 'habit-tracker-data/features/journal/api/get-journal-entries';
 import {
     DAY_QUALITY_WORDS,
     type DayQualityKey
-} from '@kugelblitz104/habit-tracker-data/features/journal/utils/day-quality';
-import { firstUnwrittenDay } from '@kugelblitz104/habit-tracker-data/features/journal/utils/first-unwritten-day';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+} from 'habit-tracker-data/features/journal/utils/day-quality';
+import { firstUnwrittenDay } from 'habit-tracker-data/features/journal/utils/first-unwritten-day';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import {
     parseLocalDate,
     relativeDayLabel,
     shiftDay,
     toLocalDateString
-} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+} from 'habit-tracker-data/lib/date-utils';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import {

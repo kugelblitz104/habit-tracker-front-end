@@ -1,14 +1,14 @@
-import type { TimeEntryRead } from '@kugelblitz104/habit-tracker-data/api';
+import type { TimeEntryRead } from 'habit-tracker-data/api';
 import { compactFieldClass, compactFieldStyle } from '@/components/ui/forms/form-field-styles';
-import { parseServerDate, toDateTimeLocal } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { parseServerDate, toDateTimeLocal } from 'habit-tracker-data/lib/date-utils';
 import { ChevronRight, Trash2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'react-toastify';
-import { useDeleteTimeEntry } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/delete-time-entries';
-import { useUpdateTimeEntry } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/update-time-entries';
-import type { EntryProject } from '@kugelblitz104/habit-tracker-data/features/time-entries/hooks/use-entry-project';
-import { formatHumanDuration } from '@kugelblitz104/habit-tracker-data/features/time-entries/utils/format-duration';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import { useDeleteTimeEntry } from 'habit-tracker-data/features/time-entries/api/delete-time-entries';
+import { useUpdateTimeEntry } from 'habit-tracker-data/features/time-entries/api/update-time-entries';
+import type { EntryProject } from 'habit-tracker-data/features/time-entries/hooks/use-entry-project';
+import { formatHumanDuration } from 'habit-tracker-data/features/time-entries/utils/format-duration';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import { ProjectSelect } from './project-select';
 import { TaskSelect } from './task-select';
 

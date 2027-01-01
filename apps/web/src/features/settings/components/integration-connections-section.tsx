@@ -1,10 +1,10 @@
-import type { IntegrationConnectionRead, ProfileRead } from '@kugelblitz104/habit-tracker-data/api';
-import { useCreateIntegrationConnection } from '@kugelblitz104/habit-tracker-data/features/integrations/api/create-integration-connection';
-import { useDeleteIntegrationConnection } from '@kugelblitz104/habit-tracker-data/features/integrations/api/delete-integration-connection';
-import { useIntegrationConnections } from '@kugelblitz104/habit-tracker-data/features/integrations/api/get-integration-connections';
-import { useSyncIntegrationConnection } from '@kugelblitz104/habit-tracker-data/features/integrations/api/sync-integration-connection';
-import { useUpdateIntegrationConnection } from '@kugelblitz104/habit-tracker-data/features/integrations/api/update-integration-connection';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import type { IntegrationConnectionRead, ProfileRead } from 'habit-tracker-data/api';
+import { useCreateIntegrationConnection } from 'habit-tracker-data/features/integrations/api/create-integration-connection';
+import { useDeleteIntegrationConnection } from 'habit-tracker-data/features/integrations/api/delete-integration-connection';
+import { useIntegrationConnections } from 'habit-tracker-data/features/integrations/api/get-integration-connections';
+import { useSyncIntegrationConnection } from 'habit-tracker-data/features/integrations/api/sync-integration-connection';
+import { useUpdateIntegrationConnection } from 'habit-tracker-data/features/integrations/api/update-integration-connection';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import { RefreshCw } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'react-toastify';

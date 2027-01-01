@@ -6,7 +6,7 @@ RUN apk add --no-cache nodejs
 COPY . /app/
 WORKDIR /app
 # Only the web app and packages/data, not the mobile app's React Native tree.
-RUN bun install --frozen-lockfile --filter habit-tracker-front-end --filter @kugelblitz104/habit-tracker-data
+RUN bun install --frozen-lockfile --filter habit-tracker-front-end --filter habit-tracker-data
 ARG API_BASE_URL
 ENV API_BASE_URL=${API_BASE_URL}
 RUN bun run build

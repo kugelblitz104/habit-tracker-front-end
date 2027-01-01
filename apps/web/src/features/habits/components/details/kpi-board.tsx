@@ -1,5 +1,5 @@
-import type { HabitKPIs } from '@kugelblitz104/habit-tracker-data/api';
-import { parseLocalDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import type { HabitKPIs } from 'habit-tracker-data/api';
+import { parseLocalDate } from 'habit-tracker-data/lib/date-utils';
 
 type KpiBoardProps = {
     kpis?: HabitKPIs;

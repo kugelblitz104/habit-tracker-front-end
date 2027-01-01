@@ -5,7 +5,7 @@ import {
     parseLocalDate,
     relativeDayLabel,
     shiftDay
-} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+} from 'habit-tracker-data/lib/date-utils';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { JOURNAL_IDS } from './journal-shortcuts';

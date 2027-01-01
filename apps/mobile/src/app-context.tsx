@@ -1,5 +1,5 @@
-import type { ProfileRead } from '@kugelblitz104/habit-tracker-data/api';
-import { getProfilesQueryOptions } from '@kugelblitz104/habit-tracker-data/features/profiles/api/get-profiles';
+import type { ProfileRead } from 'habit-tracker-data/api';
+import { getProfilesQueryOptions } from 'habit-tracker-data/features/profiles/api/get-profiles';
 import { useQuery } from '@tanstack/react-query';
 import { createContext, use, useState, type ReactNode } from 'react';
 

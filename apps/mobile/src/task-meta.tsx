@@ -3,8 +3,8 @@ import {
     PRIORITY_LABELS,
     STATUS_LABELS,
     STATUS_ORDER
-} from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
-import { TaskStatus, type TaskBand } from '@kugelblitz104/habit-tracker-data/types/types';
+} from 'habit-tracker-data/features/tasks/utils/task-labels';
+import { TaskStatus, type TaskBand } from 'habit-tracker-data/types/types';
 import {
     Circle,
     CircleDashed,

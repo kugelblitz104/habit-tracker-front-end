@@ -1,7 +1,4 @@
-import {
-    parseLocalDate,
-    toLocalDateString
-} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { parseLocalDate, toLocalDateString } from 'habit-tracker-data/lib/date-utils';
 import { useMemo } from 'react';
 import { useNow } from './use-now';
 

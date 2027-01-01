@@ -1,4 +1,4 @@
-import { PRIORITY_LABELS } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
+import { PRIORITY_LABELS } from 'habit-tracker-data/features/tasks/utils/task-labels';
 import type { CSSProperties } from 'react';
 
 /**

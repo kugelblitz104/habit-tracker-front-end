@@ -1,8 +1,8 @@
-import type { ProfileRead } from '@kugelblitz104/habit-tracker-data/api';
+import type { ProfileRead } from 'habit-tracker-data/api';
 import { EmberToggle } from '@/components/ui/forms/ember-toggle';
 import { ThemedMenuItems } from '@/components/ui/menu';
-import { useUpdateProfile } from '@kugelblitz104/habit-tracker-data/features/profiles/api/update-profiles';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import { useUpdateProfile } from 'habit-tracker-data/features/profiles/api/update-profiles';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import { ProfileSelector } from '@/features/settings/components/profile-selector';
 import { PomodoroSettingsGroup } from '@/features/time-entries/components/pomodoro-settings-group';
 import { Menu, MenuButton, MenuItem } from '@headlessui/react';

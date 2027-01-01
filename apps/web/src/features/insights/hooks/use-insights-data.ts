@@ -1,23 +1,23 @@
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '@/lib/auth-context';
-import { getTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
-import { getTimeEntries } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/get-time-entries';
-import { useProjects } from '@kugelblitz104/habit-tracker-data/features/projects/api/get-projects';
-import { getHabits } from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habits';
-import { habitKeys } from '@kugelblitz104/habit-tracker-data/features/habits/api/query-keys';
+import { getTasks } from 'habit-tracker-data/features/tasks/api/get-tasks';
+import { getTimeEntries } from 'habit-tracker-data/features/time-entries/api/get-time-entries';
+import { useProjects } from 'habit-tracker-data/features/projects/api/get-projects';
+import { getHabits } from 'habit-tracker-data/features/habits/api/get-habits';
+import { habitKeys } from 'habit-tracker-data/features/habits/api/query-keys';
 import {
     useHabitTrackersBatch,
     useHabitKpisBatch
-} from '@kugelblitz104/habit-tracker-data/features/habits/hooks/use-habit-batch-data';
-import { calculateCompletionRate } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/kpi-utils';
+} from 'habit-tracker-data/features/habits/hooks/use-habit-batch-data';
+import { calculateCompletionRate } from 'habit-tracker-data/features/trackers/utils/kpi-utils';
 import {
     parseLocalDate,
     parseServerDate,
     toLocalDateString
-} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
-import type { TrackerLite } from '@kugelblitz104/habit-tracker-data/api';
+} from 'habit-tracker-data/lib/date-utils';
+import { TaskStatus } from 'habit-tracker-data/types/types';
+import type { TrackerLite } from 'habit-tracker-data/api';
 import {
     buildBuckets,
     bucketBy,

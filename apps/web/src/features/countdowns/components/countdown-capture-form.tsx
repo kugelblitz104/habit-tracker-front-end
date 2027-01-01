@@ -2,8 +2,8 @@ import { CaptureFormCard } from '@/components/ui/forms/capture-form-card';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 import { markJustCreated } from '@/lib/just-created';
-import { useCreateCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/create-countdowns';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import { useCreateCountdown } from 'habit-tracker-data/features/countdowns/api/create-countdowns';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import type { CountdownCaptureDraft } from './countdown-capture-bar';
 import { CountdownFormFields, type CountdownFormValues } from './countdown-form-fields';
 

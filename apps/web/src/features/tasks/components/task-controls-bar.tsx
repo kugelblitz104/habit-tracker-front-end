@@ -1,12 +1,12 @@
-import { STATUS_ORDER } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
-import type { ProjectRead } from '@kugelblitz104/habit-tracker-data/api';
+import { STATUS_ORDER } from 'habit-tracker-data/features/tasks/utils/task-labels';
+import type { ProjectRead } from 'habit-tracker-data/api';
 import { POPOVER_MOTION_CLASS, POPOVER_PANEL_CLASS, popoverPanelStyle } from '@/components/ui/menu';
 import { Button } from '@/components/ui/buttons/button';
 import { fieldClass } from '@/components/ui/forms/field-tiers';
 import { Input } from '@/components/ui/forms/input';
 import { Select } from '@/components/ui/forms/select';
 import { SelectOption } from '@/components/ui/forms/select-option';
-import { shiftDay, toLocalDateString } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { shiftDay, toLocalDateString } from 'habit-tracker-data/lib/date-utils';
 import {
     Checkbox,
     Field,

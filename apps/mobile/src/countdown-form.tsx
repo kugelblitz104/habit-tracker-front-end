@@ -1,16 +1,16 @@
-import type { CountdownRead } from '@kugelblitz104/habit-tracker-data/api';
-import { useCreateCountdownCategory } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/create-countdown-category';
-import { useCreateCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/create-countdowns';
-import { useDeleteCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/delete-countdowns';
-import { useCountdownCategories } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdown-categories';
-import { useCountdowns } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdowns';
-import { useUpdateCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/update-countdowns';
+import type { CountdownRead } from 'habit-tracker-data/api';
+import { useCreateCountdownCategory } from 'habit-tracker-data/features/countdowns/api/create-countdown-category';
+import { useCreateCountdown } from 'habit-tracker-data/features/countdowns/api/create-countdowns';
+import { useDeleteCountdown } from 'habit-tracker-data/features/countdowns/api/delete-countdowns';
+import { useCountdownCategories } from 'habit-tracker-data/features/countdowns/api/get-countdown-categories';
+import { useCountdowns } from 'habit-tracker-data/features/countdowns/api/get-countdowns';
+import { useUpdateCountdown } from 'habit-tracker-data/features/countdowns/api/update-countdowns';
 import {
     REPEAT_OPTIONS,
     type CountdownRepeat
-} from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
-import { useTask, useTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+} from 'habit-tracker-data/features/countdowns/utils/countdown';
+import { useTask, useTasks } from 'habit-tracker-data/features/tasks/api/get-tasks';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import { router } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { Alert, Pressable, Text, TextInput, View } from 'react-native';

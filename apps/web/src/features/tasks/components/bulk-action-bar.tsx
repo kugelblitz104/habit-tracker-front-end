@@ -1,6 +1,6 @@
-import type { ProjectRead } from '@kugelblitz104/habit-tracker-data/api';
+import type { ProjectRead } from 'habit-tracker-data/api';
 import { POPOVER_MOTION_CLASS, POPOVER_PANEL_CLASS, popoverPanelStyle } from '@/components/ui/menu';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import { TaskStatus } from 'habit-tracker-data/types/types';
 import { Popover, PopoverButton, PopoverPanel } from '@headlessui/react';
 import { ChevronDown, Trash2, X } from 'lucide-react';
 import { PrioritySubmenu } from './task-context-menu/priority-submenu';

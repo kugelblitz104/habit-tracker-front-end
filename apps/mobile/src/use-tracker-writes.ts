@@ -1,7 +1,7 @@
-import { getHabitKpis } from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habit-kpis';
-import { invalidateHabitTrackers } from '@kugelblitz104/habit-tracker-data/features/trackers/api/query-keys';
-import { useTrackerMutations } from '@kugelblitz104/habit-tracker-data/features/trackers/hooks/use-tracker-mutations';
-import { reconcileHabitKpis } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/habit-kpi-cache';
+import { getHabitKpis } from 'habit-tracker-data/features/habits/api/get-habit-kpis';
+import { invalidateHabitTrackers } from 'habit-tracker-data/features/trackers/api/query-keys';
+import { useTrackerMutations } from 'habit-tracker-data/features/trackers/hooks/use-tracker-mutations';
+import { reconcileHabitKpis } from 'habit-tracker-data/features/trackers/utils/habit-kpi-cache';
 import { useQueryClient } from '@tanstack/react-query';
 import { Alert } from 'react-native';
 

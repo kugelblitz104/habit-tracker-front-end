@@ -1,14 +1,14 @@
-import type { TaskRead } from '@kugelblitz104/habit-tracker-data/api';
-import { getCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
-import { parseLocalDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import type { TaskRead } from 'habit-tracker-data/api';
+import { getCountdown } from 'habit-tracker-data/features/countdowns/utils/countdown';
+import { parseLocalDate } from 'habit-tracker-data/lib/date-utils';
+import { TaskStatus } from 'habit-tracker-data/types/types';
 
 import {
     computeBand,
     isStale,
     STALE_AFTER_DAYS,
     startOfToday
-} from '@kugelblitz104/habit-tracker-data/features/tasks/utils/compute-band';
+} from 'habit-tracker-data/features/tasks/utils/compute-band';
 
 /**
  * Why a task needs attention, as chip text for the detail header.

@@ -1,11 +1,11 @@
-import type { TaskUpdate } from '@kugelblitz104/habit-tracker-data/api';
-import { invalidateProjects } from '@kugelblitz104/habit-tracker-data/features/projects/api/query-keys';
+import type { TaskUpdate } from 'habit-tracker-data/api';
+import { invalidateProjects } from 'habit-tracker-data/features/projects/api/query-keys';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
-import { deleteTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/delete-tasks';
-import { invalidateTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/query-keys';
-import { updateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
+import { deleteTask } from 'habit-tracker-data/features/tasks/api/delete-tasks';
+import { invalidateTasks } from 'habit-tracker-data/features/tasks/api/query-keys';
+import { updateTask } from 'habit-tracker-data/features/tasks/api/update-tasks';
 
 const plural = (n: number) => (n === 1 ? 'task' : 'tasks');
 

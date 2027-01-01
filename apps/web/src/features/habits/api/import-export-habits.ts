@@ -1,4 +1,4 @@
-import { ImportService, type ImportResult } from '@kugelblitz104/habit-tracker-data/api';
+import { ImportService, type ImportResult } from 'habit-tracker-data/api';
 import { downloadBlob } from '@/lib/download';
 
 /**

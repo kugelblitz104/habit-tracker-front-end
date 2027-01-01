@@ -1,7 +1,7 @@
-import type { ProfileRead } from '@kugelblitz104/habit-tracker-data/api';
+import type { ProfileRead } from 'habit-tracker-data/api';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'react-toastify';
-import type { useStopTimeEntry } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/stop-time-entries';
+import type { useStopTimeEntry } from 'habit-tracker-data/features/time-entries/api/stop-time-entries';
 
 const POMODORO_DEFAULTS = {
     work: 25,

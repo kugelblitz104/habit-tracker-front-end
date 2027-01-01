@@ -3,12 +3,12 @@ import { Input } from '@/components/ui/forms/input';
 import { useAuth } from '@/lib/auth-context';
 import { Square, Timer } from 'lucide-react';
 import { Link } from 'react-router';
-import { useActiveTimeEntry } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/get-time-entries';
+import { useActiveTimeEntry } from 'habit-tracker-data/features/time-entries/api/get-time-entries';
 import { useEditableEntryLabel } from '../hooks/use-editable-entry-label';
 import { useElapsedSeconds } from '../hooks/use-elapsed-seconds';
-import { useEntryContextName } from '@kugelblitz104/habit-tracker-data/features/time-entries/hooks/use-entry-context-name';
+import { useEntryContextName } from 'habit-tracker-data/features/time-entries/hooks/use-entry-context-name';
 import { useStopActiveTimer } from '../hooks/use-stop-active-timer';
-import { formatClock } from '@kugelblitz104/habit-tracker-data/features/time-entries/utils/format-duration';
+import { formatClock } from 'habit-tracker-data/features/time-entries/utils/format-duration';
 
 /**
  * Compact active-timer indicator for the Today surface: shows the running

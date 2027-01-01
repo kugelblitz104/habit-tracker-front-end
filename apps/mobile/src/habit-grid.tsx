@@ -1,24 +1,24 @@
-import type { HabitRead } from '@kugelblitz104/habit-tracker-data/api';
-import { useHabits } from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habits';
+import type { HabitRead } from 'habit-tracker-data/api';
+import { useHabits } from 'habit-tracker-data/features/habits/api/get-habits';
 import {
     useHabitKpisBatch,
     useHabitTrackersBatch
-} from '@kugelblitz104/habit-tracker-data/features/habits/hooks/use-habit-batch-data';
+} from 'habit-tracker-data/features/habits/hooks/use-habit-batch-data';
 import {
     sortOptions,
     useHabitListSort
-} from '@kugelblitz104/habit-tracker-data/features/habits/hooks/use-habit-list-sort';
+} from 'habit-tracker-data/features/habits/hooks/use-habit-list-sort';
 import {
     buildHabitRowData,
     streakMap,
     type HabitRowData
-} from '@kugelblitz104/habit-tracker-data/features/habits/utils/habit-row-data';
-import { cycleTrackerOptimistically } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/cycle-tracker';
-import { patchHabitTrackersBatch } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/habit-kpi-cache';
-import { getDisplayStatusForDate } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/tracker-utils';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
-import { toLocalDateString } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
-import { DisplayStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+} from 'habit-tracker-data/features/habits/utils/habit-row-data';
+import { cycleTrackerOptimistically } from 'habit-tracker-data/features/trackers/utils/cycle-tracker';
+import { patchHabitTrackersBatch } from 'habit-tracker-data/features/trackers/utils/habit-kpi-cache';
+import { getDisplayStatusForDate } from 'habit-tracker-data/features/trackers/utils/tracker-utils';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
+import { toLocalDateString } from 'habit-tracker-data/lib/date-utils';
+import { DisplayStatus } from 'habit-tracker-data/types/types';
 import { useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { Flame } from 'lucide-react-native';

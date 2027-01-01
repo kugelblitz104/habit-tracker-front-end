@@ -1,8 +1,8 @@
-import type { TaskRead } from '@kugelblitz104/habit-tracker-data/api';
-import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
+import type { TaskRead } from 'habit-tracker-data/api';
+import { useUpdateTask } from 'habit-tracker-data/features/tasks/api/update-tasks';
 import { toastTaskClosed } from '@/features/tasks/utils/task-status-toast';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
+import { TaskStatus } from 'habit-tracker-data/types/types';
 import { toast } from 'react-toastify';
 
 /**

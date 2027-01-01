@@ -1,4 +1,4 @@
-import type { ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
+import type { ProjectRead, TaskRead } from 'habit-tracker-data/api';
 import {
     CHART_CURSOR_FILL,
     CHART_TOOLTIP_CONTENT_STYLE,
@@ -8,8 +8,8 @@ import {
 import { CARD_SURFACE_STYLE } from '@/components/ui/surface-styles';
 import { STATUS_META } from '@/features/tasks/components/status-config';
 import { PRIORITY_LEVELS } from '@/features/tasks/utils/priority-config';
-import { useTimeEntrySummary } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/get-time-entries';
-import { formatHumanDuration } from '@kugelblitz104/habit-tracker-data/features/time-entries/utils/format-duration';
+import { useTimeEntrySummary } from 'habit-tracker-data/features/time-entries/api/get-time-entries';
+import { formatHumanDuration } from 'habit-tracker-data/features/time-entries/utils/format-duration';
 import { ChevronDown } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';

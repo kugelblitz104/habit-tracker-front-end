@@ -1,7 +1,7 @@
-import { frequencyPresetName } from '@kugelblitz104/habit-tracker-data/features/habits/utils/frequency-presets';
-import type { HabitRead, HabitUpdate } from '@kugelblitz104/habit-tracker-data/api';
+import { frequencyPresetName } from 'habit-tracker-data/features/habits/utils/frequency-presets';
+import type { HabitRead, HabitUpdate } from 'habit-tracker-data/api';
 import { InlineEditor } from '@/components/ui/forms/inline-editor';
-import { EVERY_DAY } from '@kugelblitz104/habit-tracker-data/features/habits/utils/weekday-mask';
+import { EVERY_DAY } from 'habit-tracker-data/features/habits/utils/weekday-mask';
 import { sanitizeFormData, sanitizeMultilineText, sanitizeText } from '@/lib/input-sanitization';
 import { useRecentColors } from '@/lib/use-recent-colors';
 import { FormProvider, useForm, type SubmitHandler } from 'react-hook-form';

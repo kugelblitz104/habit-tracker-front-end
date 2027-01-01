@@ -1,10 +1,10 @@
-import type { ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
-import { useProjects } from '@kugelblitz104/habit-tracker-data/features/projects/api/get-projects';
-import { useClosedTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-closed-tasks';
-import { invalidateTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/query-keys';
-import { useTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
-import { groupTasksByBand } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-bands';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import type { ProjectRead, TaskRead } from 'habit-tracker-data/api';
+import { useProjects } from 'habit-tracker-data/features/projects/api/get-projects';
+import { useClosedTasks } from 'habit-tracker-data/features/tasks/api/get-closed-tasks';
+import { invalidateTasks } from 'habit-tracker-data/features/tasks/api/query-keys';
+import { useTasks } from 'habit-tracker-data/features/tasks/api/get-tasks';
+import { groupTasksByBand } from 'habit-tracker-data/features/tasks/utils/task-bands';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import { useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';

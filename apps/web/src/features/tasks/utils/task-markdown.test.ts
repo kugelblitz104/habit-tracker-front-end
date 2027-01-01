@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import type { TaskRead } from '@kugelblitz104/habit-tracker-data/api';
+import type { TaskRead } from 'habit-tracker-data/api';
 import {
     makeProject,
     makeTask,
     projectMap,
     resetSeq
-} from '@kugelblitz104/habit-tracker-data/test-support/factories';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+} from 'habit-tracker-data/test-support/factories';
+import { TaskStatus } from 'habit-tracker-data/types/types';
 
 import type { TaskSection } from './task-controls';
 import { renderTaskMarkdown, renderTasksMarkdown } from './task-markdown';

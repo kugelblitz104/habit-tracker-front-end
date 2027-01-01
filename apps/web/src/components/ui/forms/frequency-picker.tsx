@@ -1,6 +1,6 @@
-import { FREQUENCY_PRESETS } from '@kugelblitz104/habit-tracker-data/features/habits/utils/frequency-presets';
+import { FREQUENCY_PRESETS } from 'habit-tracker-data/features/habits/utils/frequency-presets';
 import { formLabelClass } from '@/components/ui/forms/form-field-styles';
-import { type Frequency } from '@kugelblitz104/habit-tracker-data/types/types';
+import { type Frequency } from 'habit-tracker-data/types/types';
 import { Field, Input, Label, Radio, RadioGroup } from '@headlessui/react';
 import { useState } from 'react';
 

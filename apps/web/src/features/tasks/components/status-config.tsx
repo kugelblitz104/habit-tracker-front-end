@@ -1,5 +1,5 @@
-import { STATUS_LABELS } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import { STATUS_LABELS } from 'habit-tracker-data/features/tasks/utils/task-labels';
+import { TaskStatus } from 'habit-tracker-data/types/types';
 
 export type StatusMeta = {
     status: TaskStatus;

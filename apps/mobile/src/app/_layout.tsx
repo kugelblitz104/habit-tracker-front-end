@@ -1,4 +1,4 @@
-import { createQueryClient } from '@kugelblitz104/habit-tracker-data/lib/react-query';
+import { createQueryClient } from 'habit-tracker-data/lib/react-query';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';

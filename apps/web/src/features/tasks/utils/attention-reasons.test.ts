@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { makeTask } from '@kugelblitz104/habit-tracker-data/test-support/factories';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import { makeTask } from 'habit-tracker-data/test-support/factories';
+import { TaskStatus } from 'habit-tracker-data/types/types';
 
-import { startOfToday } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/compute-band';
+import { startOfToday } from 'habit-tracker-data/features/tasks/utils/compute-band';
 import { attentionReasons } from './attention-reasons';
 
 const TODAY = startOfToday(new Date(2026, 7, 13));

@@ -1,4 +1,4 @@
-import { dayDifference } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { dayDifference } from 'habit-tracker-data/lib/date-utils';
 
 /**
  * When this profile last reconciled.

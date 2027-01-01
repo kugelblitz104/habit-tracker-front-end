@@ -1,9 +1,9 @@
-import type { HabitRead, ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
-import { getHabits } from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habits';
-import { habitKeys } from '@kugelblitz104/habit-tracker-data/features/habits/api/query-keys';
-import { useProjects } from '@kugelblitz104/habit-tracker-data/features/projects/api/get-projects';
-import { useTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
-import { getDueInfo } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
+import type { HabitRead, ProjectRead, TaskRead } from 'habit-tracker-data/api';
+import { getHabits } from 'habit-tracker-data/features/habits/api/get-habits';
+import { habitKeys } from 'habit-tracker-data/features/habits/api/query-keys';
+import { useProjects } from 'habit-tracker-data/features/projects/api/get-projects';
+import { useTasks } from 'habit-tracker-data/features/tasks/api/get-tasks';
+import { getDueInfo } from 'habit-tracker-data/features/tasks/utils/task-format';
 import { useAuth } from '@/lib/auth-context';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';

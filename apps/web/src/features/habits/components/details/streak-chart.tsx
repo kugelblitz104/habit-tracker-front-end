@@ -1,8 +1,5 @@
-import type { HabitStreak } from '@kugelblitz104/habit-tracker-data/api';
-import {
-    parseLocalDate,
-    toLocalDateString
-} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import type { HabitStreak } from 'habit-tracker-data/api';
+import { parseLocalDate, toLocalDateString } from 'habit-tracker-data/lib/date-utils';
 import { DetailPanel } from './detail-panel';
 
 type StreakChartProps = {

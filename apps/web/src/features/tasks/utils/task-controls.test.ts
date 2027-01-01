@@ -5,16 +5,16 @@ import {
     makeTask,
     projectMap,
     resetSeq
-} from '@kugelblitz104/habit-tracker-data/test-support/factories';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+} from 'habit-tracker-data/test-support/factories';
+import { TaskStatus } from 'habit-tracker-data/types/types';
 
-import { startOfToday } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/compute-band';
-import { groupTasksByBand } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-bands';
+import { startOfToday } from 'habit-tracker-data/features/tasks/utils/compute-band';
+import { groupTasksByBand } from 'habit-tracker-data/features/tasks/utils/task-bands';
 import {
     compareSmart,
     isClosedStatus,
     statusRank
-} from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-ranking';
+} from 'habit-tracker-data/features/tasks/utils/task-ranking';
 import {
     ACTIVE_STATUS_VALUES,
     activeFilterChips,

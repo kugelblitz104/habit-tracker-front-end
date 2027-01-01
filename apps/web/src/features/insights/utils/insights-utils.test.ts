@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { rankHabits, timeByProject } from './insights-utils';
-import {
-    makeProject,
-    makeTimeEntry
-} from '@kugelblitz104/habit-tracker-data/test-support/factories';
+import { makeProject, makeTimeEntry } from 'habit-tracker-data/test-support/factories';
 
 const WINDOW_START = new Date(2026, 7, 1).getTime();
 const WINDOW_END = new Date(2026, 7, 8).getTime();

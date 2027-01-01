@@ -4,9 +4,9 @@ import { useState } from 'react';
 import {
     useTimeEntries,
     useTimeEntrySummary
-} from '@kugelblitz104/habit-tracker-data/features/time-entries/api/get-time-entries';
-import { useEntryContextName } from '@kugelblitz104/habit-tracker-data/features/time-entries/hooks/use-entry-context-name';
-import { useEntryProject } from '@kugelblitz104/habit-tracker-data/features/time-entries/hooks/use-entry-project';
+} from 'habit-tracker-data/features/time-entries/api/get-time-entries';
+import { useEntryContextName } from 'habit-tracker-data/features/time-entries/hooks/use-entry-context-name';
+import { useEntryProject } from 'habit-tracker-data/features/time-entries/hooks/use-entry-project';
 import { ManualEntryForm } from './manual-entry-form';
 import { TimeLogSection } from './time-log-section';
 

@@ -1,4 +1,4 @@
-import { DisplayStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import { DisplayStatus } from 'habit-tracker-data/types/types';
 import { Check, ChevronsRight, Square } from 'lucide-react';
 
 /**

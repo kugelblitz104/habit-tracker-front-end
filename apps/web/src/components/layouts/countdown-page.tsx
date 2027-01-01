@@ -1,12 +1,12 @@
-import type { CountdownRead } from '@kugelblitz104/habit-tracker-data/api';
+import type { CountdownRead } from 'habit-tracker-data/api';
 import { BaseModal } from '@/components/ui/modals/base-modal';
 import { Button } from '@/components/ui/buttons/button';
 import { DetailPane } from '@/components/layouts/detail-pane';
 import { PageShell } from '@/components/layouts/page-shell';
 import { QueryState } from '@/components/ui/query-state';
 import { CARD_SURFACE_STYLE } from '@/components/ui/surface-styles';
-import { useCountdownCategories } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdown-categories';
-import { useCountdowns } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdowns';
+import { useCountdownCategories } from 'habit-tracker-data/features/countdowns/api/get-countdown-categories';
+import { useCountdowns } from 'habit-tracker-data/features/countdowns/api/get-countdowns';
 import {
     CountdownCaptureBar,
     type CountdownCaptureDraft
@@ -21,13 +21,13 @@ import {
     COUNTDOWN_GROUPS,
     getCountdown,
     type CountdownRepeat
-} from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
+} from 'habit-tracker-data/features/countdowns/utils/countdown';
 import {
     buildCategoryColorMap,
     buildCategoryNameMap,
     colorOf,
     nameOf
-} from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/category-colors';
+} from 'habit-tracker-data/features/countdowns/utils/category-colors';
 import { groupColor } from '@/features/countdowns/utils/countdown-colors';
 import { useAuth } from '@/lib/auth-context';
 import { useNow } from '@/lib/use-now';

@@ -1,5 +1,5 @@
-import { useJournalDay as useSharedJournalDay } from '@kugelblitz104/habit-tracker-data/features/journal/hooks/use-journal-day';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import { useJournalDay as useSharedJournalDay } from 'habit-tracker-data/features/journal/hooks/use-journal-day';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef } from 'react';
 import { Alert, AppState } from 'react-native';

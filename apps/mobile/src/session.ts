@@ -1,8 +1,8 @@
-import { OpenAPI, type Token } from '@kugelblitz104/habit-tracker-data/api';
-import { Login } from '@kugelblitz104/habit-tracker-data/features/auth/api/login';
-import { Logout } from '@kugelblitz104/habit-tracker-data/features/auth/api/logout';
-import { installTokenRefresh } from '@kugelblitz104/habit-tracker-data/lib/token-refresh';
-import { isTokenExpired } from '@kugelblitz104/habit-tracker-data/lib/token-utils';
+import { OpenAPI, type Token } from 'habit-tracker-data/api';
+import { Login } from 'habit-tracker-data/features/auth/api/login';
+import { Logout } from 'habit-tracker-data/features/auth/api/logout';
+import { installTokenRefresh } from 'habit-tracker-data/lib/token-refresh';
+import { isTokenExpired } from 'habit-tracker-data/lib/token-utils';
 import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
 

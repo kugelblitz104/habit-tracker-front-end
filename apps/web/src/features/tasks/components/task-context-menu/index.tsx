@@ -1,22 +1,19 @@
-import type { TaskRead, TaskUpdate } from '@kugelblitz104/habit-tracker-data/api';
+import type { TaskRead, TaskUpdate } from 'habit-tracker-data/api';
 import { POPOVER_PANEL_CLASS, popoverPanelStyle } from '@/components/ui/menu';
-import { useProjects } from '@kugelblitz104/habit-tracker-data/features/projects/api/get-projects';
-import {
-    parseLocalDate,
-    toLocalDateString
-} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
-import { useCreateCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/create-countdowns';
+import { useProjects } from 'habit-tracker-data/features/projects/api/get-projects';
+import { parseLocalDate, toLocalDateString } from 'habit-tracker-data/lib/date-utils';
+import { TaskStatus } from 'habit-tracker-data/types/types';
+import { useCreateCountdown } from 'habit-tracker-data/features/countdowns/api/create-countdowns';
 import { AlarmClock, ListPlus, Pencil, Timer, Trash2 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation } from 'react-router';
 import { toast } from 'react-toastify';
-import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
+import { useUpdateTask } from 'habit-tracker-data/features/tasks/api/update-tasks';
 import { useDeleteTaskWithConfirm } from '../../hooks/use-delete-task-with-confirm';
 import { PRIORITY_LEVELS } from '../../utils/priority-config';
-import { formatShortDate } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import { formatShortDate } from 'habit-tracker-data/features/tasks/utils/task-format';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import { STATUS_META } from '../status-config';
 import { DateSubmenu } from './date-submenu';
 import { PrioritySubmenu } from './priority-submenu';

@@ -1,11 +1,11 @@
-import type { ProjectRead } from '@kugelblitz104/habit-tracker-data/api';
+import type { ProjectRead } from 'habit-tracker-data/api';
 import { AppHeader } from '@/components/layouts/app-header';
 import { CARD_SURFACE_STYLE } from '@/components/ui/surface-styles';
 import { QueryState } from '@/components/ui/query-state';
 import { Switch } from '@headlessui/react';
-import { useCreateProject } from '@kugelblitz104/habit-tracker-data/features/projects/api/create-projects';
-import { useProjects } from '@kugelblitz104/habit-tracker-data/features/projects/api/get-projects';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import { useCreateProject } from 'habit-tracker-data/features/projects/api/create-projects';
+import { useProjects } from 'habit-tracker-data/features/projects/api/get-projects';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import { ProjectCaptureForm } from '@/features/projects/components/project-capture-form';
 import { randomProjectColor } from '@/features/projects/utils/project-colors';
 import { CaptureBar } from '@/features/tasks/components/capture-bar';

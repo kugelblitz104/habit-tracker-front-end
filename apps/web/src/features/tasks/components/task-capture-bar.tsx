@@ -1,26 +1,26 @@
-import { PRIORITY_LABELS } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
-import { matchByName } from '@kugelblitz104/habit-tracker-data/lib/match-by-name';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
-import type { ProjectRead, TaskCreate } from '@kugelblitz104/habit-tracker-data/api';
+import { PRIORITY_LABELS } from 'habit-tracker-data/features/tasks/utils/task-labels';
+import { matchByName } from 'habit-tracker-data/lib/match-by-name';
+import { TaskStatus } from 'habit-tracker-data/types/types';
+import type { ProjectRead, TaskCreate } from 'habit-tracker-data/api';
 import {
     removeSegmentToken,
     TokenCheatsheetPopover,
     TokenPillRow,
     type TokenPill
 } from '@/components/ui/forms/capture-tokens';
-import { formatShortDate } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
-import { parseLocalDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { formatShortDate } from 'habit-tracker-data/features/tasks/utils/task-format';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
+import { parseLocalDate } from 'habit-tracker-data/lib/date-utils';
 import { Plus } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { toast } from 'react-toastify';
 import { markJustCreated } from '@/lib/just-created';
-import { useProjects } from '@kugelblitz104/habit-tracker-data/features/projects/api/get-projects';
-import { useCreateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/create-tasks';
+import { useProjects } from 'habit-tracker-data/features/projects/api/get-projects';
+import { useCreateTask } from 'habit-tracker-data/features/tasks/api/create-tasks';
 import {
     parseTaskInput,
     type TaskTokenType
-} from '@kugelblitz104/habit-tracker-data/features/tasks/utils/parse-task-input';
+} from 'habit-tracker-data/features/tasks/utils/parse-task-input';
 import { HighlightedInput } from '@/components/ui/forms/highlighted-input';
 import { TASK_TOKEN_COLORS } from './task-token-colors';
 import { ProjectAutocomplete } from './project-autocomplete';

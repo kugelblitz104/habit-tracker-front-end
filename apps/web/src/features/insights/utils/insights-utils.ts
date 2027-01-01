@@ -5,8 +5,8 @@
  * math is local-time (not fixed ms) so bucket boundaries stay put across DST.
  */
 
-import type { ProjectRead, TimeEntryRead } from '@kugelblitz104/habit-tracker-data/api';
-import { parseServerDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import type { ProjectRead, TimeEntryRead } from 'habit-tracker-data/api';
+import { parseServerDate } from 'habit-tracker-data/lib/date-utils';
 
 export type RangeDays = 7 | 30 | 90;
 

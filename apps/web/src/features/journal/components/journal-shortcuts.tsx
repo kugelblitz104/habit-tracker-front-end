@@ -1,5 +1,5 @@
 import { CheatsheetPopover, type CheatsheetRow } from '@/components/ui/cheatsheet-popover';
-import { shiftDay } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { shiftDay } from 'habit-tracker-data/lib/date-utils';
 import { useEffect, useRef } from 'react';
 
 /** Ids the shortcuts use to find the parts of the page they move focus to. */

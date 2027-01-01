@@ -1,4 +1,4 @@
-import type { CountdownGroup } from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
+import type { CountdownGroup } from 'habit-tracker-data/features/countdowns/utils/countdown';
 
 const GROUP_COLORS: Record<CountdownGroup, string> = {
     overdue: 'var(--color-danger)',

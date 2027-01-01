@@ -1,8 +1,8 @@
-import type { TaskRead } from '@kugelblitz104/habit-tracker-data/api';
-import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
-import { isClosedStatus } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-ranking';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import type { TaskRead } from 'habit-tracker-data/api';
+import { useUpdateTask } from 'habit-tracker-data/features/tasks/api/update-tasks';
+import { isClosedStatus } from 'habit-tracker-data/features/tasks/utils/task-ranking';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
+import { TaskStatus } from 'habit-tracker-data/types/types';
 import { useEffect, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { OptionSheet } from './option-sheet';

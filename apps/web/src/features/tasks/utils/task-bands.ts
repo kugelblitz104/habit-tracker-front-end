@@ -1,4 +1,4 @@
-import type { TaskBand } from '@kugelblitz104/habit-tracker-data/types/types';
+import type { TaskBand } from 'habit-tracker-data/types/types';
 
 /**
  * The last `n` rows of a list should open their status/context menus upward so

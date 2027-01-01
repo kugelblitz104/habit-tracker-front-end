@@ -1,18 +1,15 @@
-import { ApiError, OpenAPI, type ProfileRead } from '@kugelblitz104/habit-tracker-data/api';
-import { useProfiles } from '@kugelblitz104/habit-tracker-data/features/profiles/api/get-profiles';
-import { getUser } from '@kugelblitz104/habit-tracker-data/features/users/api/get-users';
+import { ApiError, OpenAPI, type ProfileRead } from 'habit-tracker-data/api';
+import { useProfiles } from 'habit-tracker-data/features/profiles/api/get-profiles';
+import { getUser } from 'habit-tracker-data/features/users/api/get-users';
 import { useQueryClient } from '@tanstack/react-query';
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import {
-    getUserIdFromToken,
-    isTokenExpired
-} from '@kugelblitz104/habit-tracker-data/lib/token-utils';
-import { Logout } from '@kugelblitz104/habit-tracker-data/features/auth/api/logout';
-import { Refresh } from '@kugelblitz104/habit-tracker-data/features/auth/api/refresh';
-import { updateProfile } from '@kugelblitz104/habit-tracker-data/features/profiles/api/update-profiles';
-import { getBrowserTimeZone } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { getUserIdFromToken, isTokenExpired } from 'habit-tracker-data/lib/token-utils';
+import { Logout } from 'habit-tracker-data/features/auth/api/logout';
+import { Refresh } from 'habit-tracker-data/features/auth/api/refresh';
+import { updateProfile } from 'habit-tracker-data/features/profiles/api/update-profiles';
+import { getBrowserTimeZone } from 'habit-tracker-data/lib/date-utils';
 import { shouldRetryTimezoneSync, shouldSyncTimezone } from './timezone-sync';
-import { invalidateProfiles } from '@kugelblitz104/habit-tracker-data/features/profiles/api/query-keys';
+import { invalidateProfiles } from 'habit-tracker-data/features/profiles/api/query-keys';
 
 const ACTIVE_PROFILE_STORAGE_KEY = 'active_profile';
 const TIMEZONE_RETRY_MS = 30_000;

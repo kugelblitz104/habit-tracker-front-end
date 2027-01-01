@@ -1,17 +1,17 @@
 import {
     useDayCreatedTasks,
     useDayTasks
-} from '@kugelblitz104/habit-tracker-data/features/journal/api/get-day-tasks';
+} from 'habit-tracker-data/features/journal/api/get-day-tasks';
 import {
     useDayCountdowns,
     useDayHabits,
     useDayTimeLog
-} from '@kugelblitz104/habit-tracker-data/features/journal/hooks/use-day-record';
+} from 'habit-tracker-data/features/journal/hooks/use-day-record';
 import {
     closedOnCreationDay,
     localClockLabel
-} from '@kugelblitz104/habit-tracker-data/features/journal/utils/day-summary';
-import { TaskStatus, TrackerStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+} from 'habit-tracker-data/features/journal/utils/day-summary';
+import { TaskStatus, TrackerStatus } from 'habit-tracker-data/types/types';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Dot } from './form-ui';

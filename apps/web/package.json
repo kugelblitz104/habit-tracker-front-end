@@ -19,7 +19,7 @@
     "@fontsource/jetbrains-mono": "^5.2.8",
     "@fontsource/space-grotesk": "^5.2.10",
     "@headlessui/react": "^2.2.6",
-    "@kugelblitz104/habit-tracker-data": "workspace:*",
+    "habit-tracker-data": "workspace:*",
     "@react-router/node": "^7.5.3",
     "@tanstack/react-query": "catalog:",
     "axios": "catalog:",

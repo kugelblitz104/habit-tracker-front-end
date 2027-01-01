@@ -1,12 +1,9 @@
-import type { ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
+import type { ProjectRead, TaskRead } from 'habit-tracker-data/api';
 import { Button } from '@/components/ui/buttons/button';
-import type { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import type { TaskStatus } from 'habit-tracker-data/types/types';
 import { ChevronRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import {
-    computeBand,
-    toActiveBand
-} from '@kugelblitz104/habit-tracker-data/features/tasks/utils/compute-band';
+import { computeBand, toActiveBand } from 'habit-tracker-data/features/tasks/utils/compute-band';
 import { useExitingRows } from '../hooks/use-exiting-rows';
 import { upwardFrom } from '../utils/task-bands';
 import { buildTaskSections, type TaskControlsState } from '../utils/task-controls';

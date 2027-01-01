@@ -1,24 +1,24 @@
-import type { ProjectRead } from '@kugelblitz104/habit-tracker-data/api';
+import type { ProjectRead } from 'habit-tracker-data/api';
 import { useDetailOrigin } from '@/components/layouts/detail-origin';
 import { ErrorPage } from '@/components/layouts/error-page';
 import { LoadingContent } from '@/components/layouts/loading-page';
 import { CARD_SURFACE_STYLE } from '@/components/ui/surface-styles';
 import { QueryState } from '@/components/ui/query-state';
-import { useDeleteProject } from '@kugelblitz104/habit-tracker-data/features/projects/api/delete-projects';
+import { useDeleteProject } from 'habit-tracker-data/features/projects/api/delete-projects';
 import {
     getProjectQueryOptions,
     useProject,
     useProjectBySlug,
     useProjects
-} from '@kugelblitz104/habit-tracker-data/features/projects/api/get-projects';
-import { useUpdateProject } from '@kugelblitz104/habit-tracker-data/features/projects/api/update-projects';
+} from 'habit-tracker-data/features/projects/api/get-projects';
+import { useUpdateProject } from 'habit-tracker-data/features/projects/api/update-projects';
 import { DeleteProjectModal } from '@/features/projects/components/delete-project-modal';
 import { ProjectAnalytics } from '@/features/projects/components/project-analytics';
 import { ProjectDangerZone } from '@/features/projects/components/project-danger-zone';
 import { ProjectEditor } from '@/features/projects/components/project-editor';
 import { ProjectHeader } from '@/features/projects/components/project-header';
-import { useTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import { useTasks } from 'habit-tracker-data/features/tasks/api/get-tasks';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import {
     TaskCaptureBar,
     type TaskCaptureDraft

@@ -12,7 +12,7 @@ import {
     View
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import { colors } from './theme';
 
 /** Asks before leaving a screen with unsaved changes. Returns a way to leave without asking. */

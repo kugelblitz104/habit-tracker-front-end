@@ -1,4 +1,4 @@
-import type { HabitRead, TrackerLite, TrackerUpdate } from '@kugelblitz104/habit-tracker-data/api';
+import type { HabitRead, TrackerLite, TrackerUpdate } from 'habit-tracker-data/api';
 import { FilterList } from '@/components/ui/filter-list';
 import { SortList } from '@/components/ui/sort-list';
 import { ToggleButton } from '@/components/ui/buttons/toggle-button';
@@ -7,31 +7,31 @@ import {
     filterOptions,
     sortOptions,
     useHabitListSort
-} from '@kugelblitz104/habit-tracker-data/features/habits/hooks/use-habit-list-sort';
-import { useNoteDialog } from '@kugelblitz104/habit-tracker-data/features/habits/hooks/use-note-dialog';
-import { getHabitKpis } from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habit-kpis';
-import type { HabitRowData } from '@kugelblitz104/habit-tracker-data/features/habits/utils/habit-row-data';
-import { streakMap } from '@kugelblitz104/habit-tracker-data/features/habits/utils/habit-row-data';
+} from 'habit-tracker-data/features/habits/hooks/use-habit-list-sort';
+import { useNoteDialog } from 'habit-tracker-data/features/habits/hooks/use-note-dialog';
+import { getHabitKpis } from 'habit-tracker-data/features/habits/api/get-habit-kpis';
+import type { HabitRowData } from 'habit-tracker-data/features/habits/utils/habit-row-data';
+import { streakMap } from 'habit-tracker-data/features/habits/utils/habit-row-data';
 import {
     invalidateHabitTrackers,
     trackerKeys
-} from '@kugelblitz104/habit-tracker-data/features/trackers/api/query-keys';
-import { useTrackerMutations } from '@kugelblitz104/habit-tracker-data/features/trackers/hooks/use-tracker-mutations';
+} from 'habit-tracker-data/features/trackers/api/query-keys';
+import { useTrackerMutations } from 'habit-tracker-data/features/trackers/hooks/use-tracker-mutations';
 import {
     cycleTrackerOptimistically,
     trackerCellKey
-} from '@kugelblitz104/habit-tracker-data/features/trackers/utils/cycle-tracker';
+} from 'habit-tracker-data/features/trackers/utils/cycle-tracker';
 import {
     patchHabitTrackersBatch,
     reconcileHabitKpis
-} from '@kugelblitz104/habit-tracker-data/features/trackers/utils/habit-kpi-cache';
-import { createNewTracker } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/tracker-utils';
-import { DisplayStatus, TrackerStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+} from 'habit-tracker-data/features/trackers/utils/habit-kpi-cache';
+import { createNewTracker } from 'habit-tracker-data/features/trackers/utils/tracker-utils';
+import { DisplayStatus, TrackerStatus } from 'habit-tracker-data/types/types';
 import { Fragment, useCallback, useMemo, useRef } from 'react';
 import { HabitListElement } from './habit-list-element';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { getTracker } from '@kugelblitz104/habit-tracker-data/features/trackers/api/get-trackers';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import { getTracker } from 'habit-tracker-data/features/trackers/api/get-trackers';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import { toast } from 'react-toastify';
 
 export type HabitListProps = {

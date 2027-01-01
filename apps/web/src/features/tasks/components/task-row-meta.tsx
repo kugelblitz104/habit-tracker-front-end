@@ -1,5 +1,5 @@
-import type { ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import type { ProjectRead, TaskRead } from 'habit-tracker-data/api';
+import { TaskStatus } from 'habit-tracker-data/types/types';
 import { ChevronRight, Link2, ListChecks } from 'lucide-react';
 import { Fragment, type ReactNode } from 'react';
 import { Link } from 'react-router';

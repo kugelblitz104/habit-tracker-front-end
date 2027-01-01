@@ -1,4 +1,4 @@
-# @kugelblitz104/habit-tracker-data
+# habit-tracker-data
 
 Platform-neutral data layer shared by the web app (`apps/web`) and the Expo app
 (`apps/mobile`): the generated API client, shared types,
@@ -14,8 +14,8 @@ the catalog in the root `package.json`, so both apps load the same single copy.
 The apps depend on it as `workspace:*`. Import by source path:
 
 ```ts
-import { HabitsService, type HabitRead } from '@kugelblitz104/habit-tracker-data/api';
-import { habitKeys } from '@kugelblitz104/habit-tracker-data/features/habits/api/query-keys';
+import { HabitsService, type HabitRead } from 'habit-tracker-data/api';
+import { habitKeys } from 'habit-tracker-data/features/habits/api/query-keys';
 ```
 
 There is no build step: `exports` points at `src/`, and Vite and Metro compile it with the app.

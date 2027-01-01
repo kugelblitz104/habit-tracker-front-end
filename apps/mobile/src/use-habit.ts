@@ -1,5 +1,5 @@
-import { getHabit } from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habits';
-import { habitKeys } from '@kugelblitz104/habit-tracker-data/features/habits/api/query-keys';
+import { getHabit } from 'habit-tracker-data/features/habits/api/get-habits';
+import { habitKeys } from 'habit-tracker-data/features/habits/api/query-keys';
 import { useQuery } from '@tanstack/react-query';
 
 export const useHabit = (habitId: number) =>

@@ -1,6 +1,6 @@
 import { toast } from 'react-toastify';
-import { useDeleteTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/delete-tasks';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import { useDeleteTask } from 'habit-tracker-data/features/tasks/api/delete-tasks';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 
 type DeleteWithConfirmOptions = {
     /** Run after a successful delete (e.g. close a pane/editor). */

@@ -1,10 +1,6 @@
 import { Input } from '@/components/ui/forms/input';
-import {
-    parseLocalDate,
-    shiftDay,
-    toLocalDateString
-} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
-import { formatShortDate } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
+import { parseLocalDate, shiftDay, toLocalDateString } from 'habit-tracker-data/lib/date-utils';
+import { formatShortDate } from 'habit-tracker-data/features/tasks/utils/task-format';
 import { DATE_QUICK_SETS, Divider, SubHeader, itemClass } from './shared';
 
 const quickDate = (offsetDays: number): string =>
