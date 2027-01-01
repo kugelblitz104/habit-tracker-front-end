@@ -8,6 +8,7 @@ import type { DisplayStatus } from '@kugelblitz104/habit-tracker-data/types/type
 import { getHabitKpis } from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habit-kpis';
 import { reconcileHabitKpis } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/habit-kpi-cache';
 import { toLocalDateString } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'react-toastify';
@@ -73,7 +74,8 @@ export const useTrackerToggle = (habit: HabitRead, date: Date): UseTrackerToggle
             invalidateHabitTrackers(queryClient, data.habit_id);
             void reconcileHabitKpis(queryClient, data.habit_id, getHabitKpis);
         },
-        onError: () => toast.error('Failed to update habit. Please try again.')
+        onError: (error) =>
+            toast.error(apiErrorMessage(error, 'Failed to update habit. Please try again.'))
     });
 
     // One cell (this habit, this date), so this set never holds more than one

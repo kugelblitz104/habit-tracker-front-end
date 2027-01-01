@@ -33,6 +33,7 @@ import {
 import { reconcileHabitKpis } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/habit-kpi-cache';
 import { toLocalDateString } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { TrackerStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { toast } from 'react-toastify';
@@ -141,11 +142,7 @@ export const useHabitDetailData = (habitId: number) => {
             toast.success('Habit updated successfully!');
         },
         onError: (error) => {
-            toast.error(
-                `Failed to update habit: ${
-                    error instanceof Error ? error.message : 'Unknown error'
-                }`
-            );
+            toast.error(apiErrorMessage(error, 'Failed to update habit'));
         },
         onSettled: () => {
             // Background refresh to ensure consistency
@@ -228,11 +225,7 @@ export const useHabitDetailData = (habitId: number) => {
                 patchKpiCaches(rolledBack);
                 return rolledBack;
             });
-            toast.error(
-                `Failed to create tracker: ${
-                    error instanceof Error ? error.message : 'Unknown error'
-                }`
-            );
+            toast.error(apiErrorMessage(error, 'Failed to create tracker'));
             throw error;
         }
     };
@@ -274,11 +267,7 @@ export const useHabitDetailData = (habitId: number) => {
             // Rollback local trackers + KPI/streak caches
             setTrackers(previousTrackers);
             patchKpiCaches(previousTrackers);
-            toast.error(
-                `Failed to update tracker: ${
-                    error instanceof Error ? error.message : 'Unknown error'
-                }`
-            );
+            toast.error(apiErrorMessage(error, 'Failed to update tracker'));
             throw error;
         }
     };

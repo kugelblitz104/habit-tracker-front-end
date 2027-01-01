@@ -4,6 +4,7 @@ import { useDeleteCountdown } from '@kugelblitz104/habit-tracker-data/features/c
 import { useUpdateCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/update-countdowns';
 import { CountdownCard } from '@/features/countdowns/components/countdown-card';
 import type { Countdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { Archive, ArchiveRestore, Pencil, Trash2 } from 'lucide-react';
 import { toast } from 'react-toastify';
 import { useJustCreated } from '@/lib/just-created';
@@ -34,7 +35,7 @@ export const CountdownGridItem = ({
         if (!window.confirm(`Delete countdown "${countdown.title}"?`)) return;
         del.mutate(countdown.id, {
             onSuccess: () => toast.success('Countdown deleted'),
-            onError: () => toast.error('Failed to delete countdown.')
+            onError: (error) => toast.error(apiErrorMessage(error, 'Failed to delete countdown.'))
         });
     };
 
@@ -45,9 +46,14 @@ export const CountdownGridItem = ({
             {
                 onSuccess: () =>
                     toast.success(isArchived ? 'Countdown restored' : 'Countdown archived'),
-                onError: () =>
+                onError: (error) =>
                     toast.error(
-                        isArchived ? 'Failed to restore countdown.' : 'Failed to archive countdown.'
+                        apiErrorMessage(
+                            error,
+                            isArchived
+                                ? 'Failed to restore countdown.'
+                                : 'Failed to archive countdown.'
+                        )
                     )
             }
         );

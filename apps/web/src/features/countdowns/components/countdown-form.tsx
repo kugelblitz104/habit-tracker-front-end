@@ -6,6 +6,7 @@ import {
     type CountdownFormValues
 } from '@/features/countdowns/components/countdown-form-fields';
 import type { CountdownRepeat } from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 
@@ -59,7 +60,8 @@ export const CountdownForm = ({
                     toast.success('Countdown updated');
                     onDone();
                 },
-                onError: () => toast.error('Failed to update countdown.')
+                onError: (error) =>
+                    toast.error(apiErrorMessage(error, 'Failed to update countdown.'))
             }
         );
     };
