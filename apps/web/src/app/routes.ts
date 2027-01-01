@@ -40,6 +40,8 @@ export default [
     // Habit detail used to live at /details/:habitId, kept as a redirect.
     route('details/:habitId', 'routes/auth/habit-detail-legacy-redirect.tsx'),
     route('settings', 'routes/auth/settings.tsx'),
+    // Opened by the API's /authorize when an app, such as Claude, is connecting.
+    route('connect', 'routes/auth/connect.tsx'),
 
     // Dev-only debug playground (LoadingPage/ErrorPage/Login/Register on
     // demand). Registered only in dev so the route and its module are absent
