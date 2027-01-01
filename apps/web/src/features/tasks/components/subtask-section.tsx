@@ -28,6 +28,7 @@ import { taskKeys } from '@kugelblitz104/habit-tracker-data/features/tasks/api/q
 import { useSortTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/sort-tasks';
 import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
 import { sortSubtasks } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/subtasks';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { ParentTaskAutocomplete } from './parent-task-autocomplete';
 import { SubtaskRow } from './subtask-row';
 
@@ -152,7 +153,12 @@ export const SubtaskSection = ({ parent }: SubtaskSectionProps) => {
         setOrdered(next); // optimistic; the invalidation below reconciles
         sortTasks.mutate(
             next.map((t) => t.id),
-            { onError: () => toast.error('Failed to reorder subtasks. Please try again.') }
+            {
+                onError: (error) =>
+                    toast.error(
+                        apiErrorMessage(error, 'Failed to reorder subtasks. Please try again.')
+                    )
+            }
         );
     };
 
@@ -160,14 +166,24 @@ export const SubtaskSection = ({ parent }: SubtaskSectionProps) => {
         if (status === subtask.status) return;
         updateTask.mutate(
             { taskId: subtask.id, data: { status } },
-            { onError: () => toast.error('Failed to update subtask. Please try again.') }
+            {
+                onError: (error) =>
+                    toast.error(
+                        apiErrorMessage(error, 'Failed to update subtask. Please try again.')
+                    )
+            }
         );
     };
 
     const handleRename = (subtaskId: number, title: string) => {
         updateTask.mutate(
             { taskId: subtaskId, data: { title } },
-            { onError: () => toast.error('Failed to rename subtask. Please try again.') }
+            {
+                onError: (error) =>
+                    toast.error(
+                        apiErrorMessage(error, 'Failed to rename subtask. Please try again.')
+                    )
+            }
         );
     };
 
@@ -178,7 +194,8 @@ export const SubtaskSection = ({ parent }: SubtaskSectionProps) => {
         deleteTask.mutate(subtaskId, {
             onSuccess: () =>
                 queryClient.invalidateQueries({ queryKey: taskKeys.detail(parent.id) }),
-            onError: () => toast.error('Failed to delete subtask. Please try again.')
+            onError: (error) =>
+                toast.error(apiErrorMessage(error, 'Failed to delete subtask. Please try again.'))
         });
     };
 
@@ -195,7 +212,8 @@ export const SubtaskSection = ({ parent }: SubtaskSectionProps) => {
                     queryClient.invalidateQueries({ queryKey: taskKeys.detail(parent.id) });
                     toast.success(newParentId == null ? 'Promoted to a task' : 'Subtask moved');
                 },
-                onError: () => toast.error('Failed to move subtask. Please try again.')
+                onError: (error) =>
+                    toast.error(apiErrorMessage(error, 'Failed to move subtask. Please try again.'))
             }
         );
     };
@@ -213,7 +231,10 @@ export const SubtaskSection = ({ parent }: SubtaskSectionProps) => {
                     });
                     toast.success('Promoted to a task');
                 },
-                onError: () => toast.error('Failed to promote subtask. Please try again.')
+                onError: (error) =>
+                    toast.error(
+                        apiErrorMessage(error, 'Failed to promote subtask. Please try again.')
+                    )
             }
         );
     };
@@ -230,8 +251,8 @@ export const SubtaskSection = ({ parent }: SubtaskSectionProps) => {
             { profile_id: parent.profile_id, parent_id: parent.id, title, sort_order: nextOrder },
             {
                 onSuccess: (subtask) => markJustCreated('task', subtask.id),
-                onError: () => {
-                    toast.error('Failed to add subtask. Please try again.');
+                onError: (error) => {
+                    toast.error(apiErrorMessage(error, 'Failed to add subtask. Please try again.'));
                     setNewTitle((current) => current || title);
                 }
             }
