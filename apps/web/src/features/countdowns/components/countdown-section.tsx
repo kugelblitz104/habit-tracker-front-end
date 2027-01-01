@@ -2,22 +2,22 @@ import {
     applyPastRule,
     getCountdown,
     type CountdownRepeat
-} from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
+} from 'habit-tracker-data/features/countdowns/utils/countdown';
 import { Button } from '@/components/ui/buttons/button';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 import { useAuth } from '@/lib/auth-context';
 import { useNow } from '@/lib/use-now';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { useCountdownCategories } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdown-categories';
-import { useCountdowns } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdowns';
+import { useCountdownCategories } from 'habit-tracker-data/features/countdowns/api/get-countdown-categories';
+import { useCountdowns } from 'habit-tracker-data/features/countdowns/api/get-countdowns';
 import { COUNTDOWN_RANGE_PRESETS, useCountdownWindow } from '../hooks/use-countdown-window';
 import {
     buildCategoryColorMap,
     buildCategoryNameMap,
     colorOf,
     nameOf
-} from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/category-colors';
+} from 'habit-tracker-data/features/countdowns/utils/category-colors';
 import { CountdownCard } from './countdown-card';
 
 const HIDDEN_KEY = 'countdown_hidden_categories';

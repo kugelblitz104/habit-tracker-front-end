@@ -1,4 +1,4 @@
-import type { JournalEntryRead } from '@kugelblitz104/habit-tracker-data/api';
+import type { JournalEntryRead } from 'habit-tracker-data/api';
 import { describe, expect, it } from 'vitest';
 import {
     isPastPromptTime,

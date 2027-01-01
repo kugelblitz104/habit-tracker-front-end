@@ -1,4 +1,4 @@
-import { parseServerDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { parseServerDate } from 'habit-tracker-data/lib/date-utils';
 import { formatAbsolute, formatRelative } from '@/lib/relative-time';
 import { useNow } from '@/lib/use-now';
 

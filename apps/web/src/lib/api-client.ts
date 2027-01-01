@@ -1,5 +1,5 @@
-import { OpenAPI } from '@kugelblitz104/habit-tracker-data/api';
-import { installTokenRefresh } from '@kugelblitz104/habit-tracker-data/lib/token-refresh';
+import { OpenAPI } from 'habit-tracker-data/api';
+import { installTokenRefresh } from 'habit-tracker-data/lib/token-refresh';
 
 // Configure the OpenAPI generated client
 declare const __API_BASE_URL__: string;

@@ -1,12 +1,12 @@
 import { BaseModal } from '@/components/ui/modals/base-modal';
 import { formFieldClass, formFieldStyle } from '@/components/ui/forms/form-field-styles';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
-import { toDateTimeLocal } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
-import { TimeEntryKind } from '@kugelblitz104/habit-tracker-data/types/types';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
+import { toDateTimeLocal } from 'habit-tracker-data/lib/date-utils';
+import { TimeEntryKind } from 'habit-tracker-data/types/types';
 import type { CSSProperties } from 'react';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
-import { useCreateTimeEntry } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/create-time-entries';
+import { useCreateTimeEntry } from 'habit-tracker-data/features/time-entries/api/create-time-entries';
 import { fromLocalInput } from './editable-time-log';
 import { useEntryTarget } from '../hooks/use-entry-target';
 import { EntryTargetSelect, EntryTargetToggle } from './entry-target-field';

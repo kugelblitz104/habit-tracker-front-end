@@ -1,4 +1,4 @@
-import { parseServerDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { parseServerDate } from 'habit-tracker-data/lib/date-utils';
 import { useEffect, useState } from 'react';
 
 /**

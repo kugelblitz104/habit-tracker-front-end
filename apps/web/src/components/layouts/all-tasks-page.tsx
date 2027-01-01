@@ -1,8 +1,8 @@
 import { PageShell } from '@/components/layouts/page-shell';
 import { QueryState } from '@/components/ui/query-state';
-import { useProjects } from '@kugelblitz104/habit-tracker-data/features/projects/api/get-projects';
+import { useProjects } from 'habit-tracker-data/features/projects/api/get-projects';
 import { useProjectsById } from '@/features/projects/hooks/use-projects-by-id';
-import { useTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
+import { useTasks } from 'habit-tracker-data/features/tasks/api/get-tasks';
 import {
     TaskCaptureBar,
     type TaskCaptureDraft
@@ -21,7 +21,7 @@ import { useTaskMarkdownExport } from '@/features/tasks/hooks/use-task-markdown-
 import { useTaskSelection } from '@/features/tasks/hooks/use-task-selection';
 import { useTaskStatusChange } from '@/features/tasks/hooks/use-task-status-change';
 import { showClosedSection } from '@/features/tasks/utils/task-controls';
-import { isClosedStatus } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-ranking';
+import { isClosedStatus } from 'habit-tracker-data/features/tasks/utils/task-ranking';
 import {
     readRememberedTaskCount,
     rememberTaskCount

@@ -6,7 +6,7 @@ import { LoadingContent } from '@/components/layouts/loading-page';
 import {
     getTaskQueryOptions,
     useTaskBySlug
-} from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
+} from 'habit-tracker-data/features/tasks/api/get-tasks';
 import { TaskDetailBody } from '@/features/tasks/components/task-detail-body';
 import { parseEntityRef } from '@/lib/entity-ref';
 import { useAuth } from '@/lib/auth-context';

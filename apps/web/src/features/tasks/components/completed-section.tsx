@@ -1,14 +1,14 @@
 import { buttonClass, buttonStyle } from '@/components/ui/buttons/button-styles';
-import { useClosedTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-closed-tasks';
-import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
-import { parseServerDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import { useClosedTasks } from 'habit-tracker-data/features/tasks/api/get-closed-tasks';
+import { useUpdateTask } from 'habit-tracker-data/features/tasks/api/update-tasks';
+import { parseServerDate } from 'habit-tracker-data/lib/date-utils';
+import { TaskStatus } from 'habit-tracker-data/types/types';
 import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/react';
 import { ChevronRight } from 'lucide-react';
 import { toast } from 'react-toastify';
 import { passesDateFilter, type TaskControlsState } from '../utils/task-controls';
-import { formatShortDate } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import { formatShortDate } from 'habit-tracker-data/features/tasks/utils/task-format';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import type { SluggedEntity } from '@/lib/entity-ref';
 import { StatusControl } from './status-control';
 

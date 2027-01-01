@@ -1,13 +1,13 @@
 import { useMemo } from 'react';
 
-import type { HabitRead, ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
-import { useHabits } from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habits';
-import { useHabitTrackersBatch } from '@kugelblitz104/habit-tracker-data/features/habits/hooks/use-habit-batch-data';
-import { useProjects } from '@kugelblitz104/habit-tracker-data/features/projects/api/get-projects';
-import { useTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
-import { calculateCompletionRate } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/kpi-utils';
+import type { HabitRead, ProjectRead, TaskRead } from 'habit-tracker-data/api';
+import { useHabits } from 'habit-tracker-data/features/habits/api/get-habits';
+import { useHabitTrackersBatch } from 'habit-tracker-data/features/habits/hooks/use-habit-batch-data';
+import { useProjects } from 'habit-tracker-data/features/projects/api/get-projects';
+import { useTasks } from 'habit-tracker-data/features/tasks/api/get-tasks';
+import { calculateCompletionRate } from 'habit-tracker-data/features/trackers/utils/kpi-utils';
 import { useAuth } from '@/lib/auth-context';
-import { toLocalDateString } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { toLocalDateString } from 'habit-tracker-data/lib/date-utils';
 
 import type { HabitCandidate, ReconciliationWindows } from '../utils/queues';
 import {

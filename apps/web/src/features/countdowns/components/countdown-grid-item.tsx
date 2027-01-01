@@ -1,10 +1,10 @@
-import type { CountdownRead } from '@kugelblitz104/habit-tracker-data/api';
+import type { CountdownRead } from 'habit-tracker-data/api';
 import { Button } from '@/components/ui/buttons/button';
-import { useDeleteCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/delete-countdowns';
-import { useUpdateCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/update-countdowns';
+import { useDeleteCountdown } from 'habit-tracker-data/features/countdowns/api/delete-countdowns';
+import { useUpdateCountdown } from 'habit-tracker-data/features/countdowns/api/update-countdowns';
 import { CountdownCard } from '@/features/countdowns/components/countdown-card';
-import type { Countdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import type { Countdown } from 'habit-tracker-data/features/countdowns/utils/countdown';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import { Archive, ArchiveRestore, Pencil, Trash2 } from 'lucide-react';
 import { toast } from 'react-toastify';
 import { useJustCreated } from '@/lib/just-created';

@@ -1,13 +1,13 @@
-import type { CountdownRead } from '@kugelblitz104/habit-tracker-data/api';
-import { useCreateCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/create-countdowns';
-import { useCountdownCategories } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdown-categories';
-import { useCountdowns } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdowns';
+import type { CountdownRead } from 'habit-tracker-data/api';
+import { useCreateCountdown } from 'habit-tracker-data/features/countdowns/api/create-countdowns';
+import { useCountdownCategories } from 'habit-tracker-data/features/countdowns/api/get-countdown-categories';
+import { useCountdowns } from 'habit-tracker-data/features/countdowns/api/get-countdowns';
 import {
     buildCategoryColorMap,
     buildCategoryNameMap,
     colorOf,
     nameOf
-} from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/category-colors';
+} from 'habit-tracker-data/features/countdowns/utils/category-colors';
 import {
     applyPastRule,
     COUNTDOWN_GROUPS,
@@ -18,15 +18,15 @@ import {
     type Countdown,
     type CountdownGroup,
     type CountdownRepeat
-} from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
-import { parseCountdownInput } from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/parse-countdown-input';
+} from 'habit-tracker-data/features/countdowns/utils/countdown';
+import { parseCountdownInput } from 'habit-tracker-data/features/countdowns/utils/parse-countdown-input';
 import {
     formatCompactTime,
     formatShortDate
-} from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
-import { parseLocalDate, parseServerDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
-import { matchByName } from '@kugelblitz104/habit-tracker-data/lib/match-by-name';
+} from 'habit-tracker-data/features/tasks/utils/task-format';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
+import { parseLocalDate, parseServerDate } from 'habit-tracker-data/lib/date-utils';
+import { matchByName } from 'habit-tracker-data/lib/match-by-name';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import {

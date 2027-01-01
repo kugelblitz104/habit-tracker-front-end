@@ -1,5 +1,5 @@
-import { matchByName } from '@kugelblitz104/habit-tracker-data/lib/match-by-name';
-import type { CountdownCreate } from '@kugelblitz104/habit-tracker-data/api';
+import { matchByName } from 'habit-tracker-data/lib/match-by-name';
+import type { CountdownCreate } from 'habit-tracker-data/api';
 import {
     removeSegmentToken,
     TokenCheatsheetPopover,
@@ -7,19 +7,19 @@ import {
     type TokenPill
 } from '@/components/ui/forms/capture-tokens';
 import { HighlightedInput } from '@/components/ui/forms/highlighted-input';
-import { formatShortDate } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
-import { parseLocalDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { formatShortDate } from 'habit-tracker-data/features/tasks/utils/task-format';
+import { parseLocalDate } from 'habit-tracker-data/lib/date-utils';
 import { Plus } from 'lucide-react';
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { toast } from 'react-toastify';
 import { markJustCreated } from '@/lib/just-created';
-import { useCreateCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/create-countdowns';
-import { useCountdownCategories } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/get-countdown-categories';
+import { useCreateCountdown } from 'habit-tracker-data/features/countdowns/api/create-countdowns';
+import { useCountdownCategories } from 'habit-tracker-data/features/countdowns/api/get-countdown-categories';
 import {
     parseCountdownInput,
     type CountdownTokenType
-} from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/parse-countdown-input';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+} from 'habit-tracker-data/features/countdowns/utils/parse-countdown-input';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 
 /** Accent per recognized quick-add token, painted by the highlight overlay. */
 const COUNTDOWN_TOKEN_COLORS: Record<CountdownTokenType, string> = {

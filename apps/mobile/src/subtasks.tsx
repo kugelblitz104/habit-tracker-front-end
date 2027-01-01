@@ -1,10 +1,10 @@
-import type { TaskRead } from '@kugelblitz104/habit-tracker-data/api';
-import { useCreateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/create-tasks';
-import { useTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
-import { sortSubtasks } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/subtasks';
-import { isClosedStatus } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-ranking';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import type { TaskRead } from 'habit-tracker-data/api';
+import { useCreateTask } from 'habit-tracker-data/features/tasks/api/create-tasks';
+import { useTasks } from 'habit-tracker-data/features/tasks/api/get-tasks';
+import { sortSubtasks } from 'habit-tracker-data/features/tasks/utils/subtasks';
+import { isClosedStatus } from 'habit-tracker-data/features/tasks/utils/task-ranking';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
+import { TaskStatus } from 'habit-tracker-data/types/types';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import {

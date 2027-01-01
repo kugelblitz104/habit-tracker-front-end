@@ -2,8 +2,8 @@ import { PageShell } from '@/components/layouts/page-shell';
 import { Button } from '@/components/ui/buttons/button';
 import { QueryState } from '@/components/ui/query-state';
 import { CARD_SURFACE_CLASS, CARD_SURFACE_STYLE } from '@/components/ui/surface-styles';
-import { useJournalEntries } from '@kugelblitz104/habit-tracker-data/features/journal/api/get-journal-entries';
-import { useJournalDay } from '@kugelblitz104/habit-tracker-data/features/journal/hooks/use-journal-day';
+import { useJournalEntries } from 'habit-tracker-data/features/journal/api/get-journal-entries';
+import { useJournalDay } from 'habit-tracker-data/features/journal/hooks/use-journal-day';
 import { DayCompletedTasks } from '@/features/journal/components/day-completed-tasks';
 import { DayCountdowns } from '@/features/journal/components/day-countdowns';
 import { DayCreatedTasks } from '@/features/journal/components/day-created-tasks';
@@ -13,18 +13,18 @@ import { DayQualityPicker } from '@/features/journal/components/day-quality-pick
 import { DayTimeLog } from '@/features/journal/components/day-time-log';
 import { JournalEditor } from '@/features/journal/components/journal-editor';
 import { JOURNAL_IDS, JournalShortcuts } from '@/features/journal/components/journal-shortcuts';
-import type { JournalDayField } from '@kugelblitz104/habit-tracker-data/features/journal/utils/day-edits';
-import { firstUnwrittenDay } from '@kugelblitz104/habit-tracker-data/features/journal/utils/first-unwritten-day';
+import type { JournalDayField } from 'habit-tracker-data/features/journal/utils/day-edits';
+import { firstUnwrittenDay } from 'habit-tracker-data/features/journal/utils/first-unwritten-day';
 import { TaskDetailPane } from '@/features/tasks/components/task-detail-pane';
 import { useTaskDetailPane } from '@/features/tasks/hooks/use-task-detail-pane';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import { useAuth } from '@/lib/auth-context';
 import {
     isValidDay,
     parseLocalDate,
     shiftDay,
     toLocalDateString
-} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+} from 'habit-tracker-data/lib/date-utils';
 import { useNow } from '@/lib/use-now';
 import { Bell, SkipForward } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';

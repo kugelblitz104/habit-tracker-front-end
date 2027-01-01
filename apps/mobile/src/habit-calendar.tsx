@@ -1,24 +1,21 @@
-import type { HabitRead, TrackerLite } from '@kugelblitz104/habit-tracker-data/api';
-import { weekdayColumns } from '@kugelblitz104/habit-tracker-data/features/habits/utils/weekday-mask';
-import {
-    getTracker,
-    getTrackersLite
-} from '@kugelblitz104/habit-tracker-data/features/trackers/api/get-trackers';
-import { trackerKeys } from '@kugelblitz104/habit-tracker-data/features/trackers/api/query-keys';
-import { cycleTrackerOptimistically } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/cycle-tracker';
+import type { HabitRead, TrackerLite } from 'habit-tracker-data/api';
+import { weekdayColumns } from 'habit-tracker-data/features/habits/utils/weekday-mask';
+import { getTracker, getTrackersLite } from 'habit-tracker-data/features/trackers/api/get-trackers';
+import { trackerKeys } from 'habit-tracker-data/features/trackers/api/query-keys';
+import { cycleTrackerOptimistically } from 'habit-tracker-data/features/trackers/utils/cycle-tracker';
 import {
     createNewTracker,
     findTrackerByDate,
     getDisplayStatusForDate,
     trackerStatusLabel
-} from '@kugelblitz104/habit-tracker-data/features/trackers/utils/tracker-utils';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+} from 'habit-tracker-data/features/trackers/utils/tracker-utils';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import {
     parseLocalDate,
     parseServerDate,
     toLocalDateString
-} from '@kugelblitz104/habit-tracker-data/lib/date-utils';
-import { DisplayStatus, TrackerStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+} from 'habit-tracker-data/lib/date-utils';
+import { DisplayStatus, TrackerStatus } from 'habit-tracker-data/types/types';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import {

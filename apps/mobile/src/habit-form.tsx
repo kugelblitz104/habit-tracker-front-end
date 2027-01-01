@@ -1,21 +1,21 @@
-import type { HabitRead } from '@kugelblitz104/habit-tracker-data/api';
-import { useCreateHabit } from '@kugelblitz104/habit-tracker-data/features/habits/api/create-habits';
-import { useUpdateHabit } from '@kugelblitz104/habit-tracker-data/features/habits/api/update-habits';
+import type { HabitRead } from 'habit-tracker-data/api';
+import { useCreateHabit } from 'habit-tracker-data/features/habits/api/create-habits';
+import { useUpdateHabit } from 'habit-tracker-data/features/habits/api/update-habits';
 import {
     FREQUENCY_PRESETS,
     frequencyPresetName
-} from '@kugelblitz104/habit-tracker-data/features/habits/utils/frequency-presets';
+} from 'habit-tracker-data/features/habits/utils/frequency-presets';
 import {
     EVERY_DAY,
     hasDay,
     toggleDay,
     weekdayColumns
-} from '@kugelblitz104/habit-tracker-data/features/habits/utils/weekday-mask';
+} from 'habit-tracker-data/features/habits/utils/weekday-mask';
 import {
     habitsKpisBatchKey,
     invalidateHabitTrackers
-} from '@kugelblitz104/habit-tracker-data/features/trackers/api/query-keys';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+} from 'habit-tracker-data/features/trackers/api/query-keys';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';

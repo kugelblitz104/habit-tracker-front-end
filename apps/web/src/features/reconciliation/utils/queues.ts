@@ -1,11 +1,6 @@
-import type {
-    HabitRead,
-    ProfileRead,
-    ProjectRead,
-    TaskRead
-} from '@kugelblitz104/habit-tracker-data/api';
-import { isClosedStatus } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-ranking';
-import { parseServerDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import type { HabitRead, ProfileRead, ProjectRead, TaskRead } from 'habit-tracker-data/api';
+import { isClosedStatus } from 'habit-tracker-data/features/tasks/utils/task-ranking';
+import { parseServerDate } from 'habit-tracker-data/lib/date-utils';
 
 /**
  * The four reconciliation queues, as pure functions.

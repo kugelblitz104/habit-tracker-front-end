@@ -1,6 +1,6 @@
-import type { TaskRead } from '@kugelblitz104/habit-tracker-data/api';
+import type { TaskRead } from 'habit-tracker-data/api';
 import { useMemo } from 'react';
-import { useTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
+import { useTasks } from 'habit-tracker-data/features/tasks/api/get-tasks';
 import { EntitySelect } from './entity-select';
 
 type TaskSelectProps = {

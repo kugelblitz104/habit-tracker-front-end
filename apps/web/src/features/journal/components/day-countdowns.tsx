@@ -1,4 +1,4 @@
-import { useDayCountdowns } from '@kugelblitz104/habit-tracker-data/features/journal/hooks/use-day-record';
+import { useDayCountdowns } from 'habit-tracker-data/features/journal/hooks/use-day-record';
 import { DayRow, DaySection } from './day-section';
 
 type DayCountdownsProps = {

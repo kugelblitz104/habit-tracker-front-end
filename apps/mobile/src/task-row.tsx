@@ -1,10 +1,7 @@
-import type { ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
-import {
-    getDueInfo,
-    getScheduledLabel
-} from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
-import { isClosedStatus } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-ranking';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import type { ProjectRead, TaskRead } from 'habit-tracker-data/api';
+import { getDueInfo, getScheduledLabel } from 'habit-tracker-data/features/tasks/utils/task-format';
+import { isClosedStatus } from 'habit-tracker-data/features/tasks/utils/task-ranking';
+import { TaskStatus } from 'habit-tracker-data/types/types';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { PRIORITIES, StatusGlyph, statusMeta } from './task-meta';

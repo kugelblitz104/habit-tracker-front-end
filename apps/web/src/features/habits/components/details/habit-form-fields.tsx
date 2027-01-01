@@ -8,10 +8,10 @@ import {
     hasDay,
     toggleDay,
     weekdayColumns
-} from '@kugelblitz104/habit-tracker-data/features/habits/utils/weekday-mask';
+} from 'habit-tracker-data/features/habits/utils/weekday-mask';
 import { useAuth } from '@/lib/auth-context';
 import { validationPatterns } from '@/lib/input-sanitization';
-import type { Frequency } from '@kugelblitz104/habit-tracker-data/types/types';
+import type { Frequency } from 'habit-tracker-data/types/types';
 import { Field, Fieldset, Label, Textarea } from '@headlessui/react';
 import { Controller, useFormContext } from 'react-hook-form';
 

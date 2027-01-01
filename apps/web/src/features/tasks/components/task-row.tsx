@@ -1,11 +1,11 @@
-import type { ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
+import type { ProjectRead, TaskRead } from 'habit-tracker-data/api';
 import { sanitizeText } from '@/lib/input-sanitization';
 import { useLongPress } from '@/lib/use-long-press';
-import { TaskStatus, type TaskBand } from '@kugelblitz104/habit-tracker-data/types/types';
+import { TaskStatus, type TaskBand } from 'habit-tracker-data/types/types';
 import { useCallback, useRef, useState, type CSSProperties } from 'react';
 import { useLocation } from 'react-router';
 import { useJustCreated } from '@/lib/just-created';
-import { getScheduledLabel } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
+import { getScheduledLabel } from 'habit-tracker-data/features/tasks/utils/task-format';
 import { formatDueColumn } from '../utils/due-column';
 import { PRIORITY_LEVELS, PRIORITY_SHORT_LABELS } from '../utils/priority-config';
 import { BAND_TIER } from '../utils/task-bands';

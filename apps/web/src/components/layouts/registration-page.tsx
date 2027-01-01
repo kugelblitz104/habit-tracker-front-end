@@ -1,7 +1,7 @@
-import type { UserCreate } from '@kugelblitz104/habit-tracker-data/api';
+import type { UserCreate } from 'habit-tracker-data/api';
 import { AuthSubmitButton } from '@/components/ui/buttons/auth-submit-button';
-import { Register } from '@kugelblitz104/habit-tracker-data/features/auth/api/register';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import { Register } from 'habit-tracker-data/features/auth/api/register';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import { useAuth } from '@/lib/auth-context';
 import {
     sanitizeEmail,

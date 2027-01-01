@@ -1,12 +1,12 @@
-import type { CountdownRead } from '@kugelblitz104/habit-tracker-data/api';
+import type { CountdownRead } from 'habit-tracker-data/api';
 import { Button } from '@/components/ui/buttons/button';
-import { useUpdateCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/api/update-countdowns';
+import { useUpdateCountdown } from 'habit-tracker-data/features/countdowns/api/update-countdowns';
 import {
     CountdownFormFields,
     type CountdownFormValues
 } from '@/features/countdowns/components/countdown-form-fields';
-import type { CountdownRepeat } from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import type { CountdownRepeat } from 'habit-tracker-data/features/countdowns/utils/countdown';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
 

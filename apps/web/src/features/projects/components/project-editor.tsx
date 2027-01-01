@@ -1,4 +1,4 @@
-import type { ProjectRead, ProjectUpdate } from '@kugelblitz104/habit-tracker-data/api';
+import type { ProjectRead, ProjectUpdate } from 'habit-tracker-data/api';
 import { InlineEditor } from '@/components/ui/forms/inline-editor';
 import { sanitizeFormData, sanitizeMultilineText, sanitizeText } from '@/lib/input-sanitization';
 import { useRecentColors } from '@/lib/use-recent-colors';

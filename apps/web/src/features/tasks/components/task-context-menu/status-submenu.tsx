@@ -1,11 +1,11 @@
-import { STATUS_ORDER } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
-import type { TaskUpdate } from '@kugelblitz104/habit-tracker-data/api';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import { STATUS_ORDER } from 'habit-tracker-data/features/tasks/utils/task-labels';
+import type { TaskUpdate } from 'habit-tracker-data/api';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
+import { TaskStatus } from 'habit-tracker-data/types/types';
 import { Check } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
-import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
+import { useUpdateTask } from 'habit-tracker-data/features/tasks/api/update-tasks';
 import {
     buildFollowUpPatch,
     statusFollowUpKind,

@@ -1,10 +1,10 @@
-import type { TaskRead, TaskUpdate } from '@kugelblitz104/habit-tracker-data/api';
-import { useProjects } from '@kugelblitz104/habit-tracker-data/features/projects/api/get-projects';
-import { useDeleteTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/delete-tasks';
-import { useTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
-import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import type { TaskRead, TaskUpdate } from 'habit-tracker-data/api';
+import { useProjects } from 'habit-tracker-data/features/projects/api/get-projects';
+import { useDeleteTask } from 'habit-tracker-data/features/tasks/api/delete-tasks';
+import { useTask } from 'habit-tracker-data/features/tasks/api/get-tasks';
+import { useUpdateTask } from 'habit-tracker-data/features/tasks/api/update-tasks';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
+import { TaskStatus } from 'habit-tracker-data/types/types';
 import { useState } from 'react';
 import { ActivityIndicator, Alert, Pressable, Text, TextInput, View } from 'react-native';
 import { DateField } from './date-field';

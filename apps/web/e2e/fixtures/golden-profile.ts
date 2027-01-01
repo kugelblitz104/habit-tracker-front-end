@@ -1,9 +1,5 @@
 import { dayFrom, stampFrom } from './clock';
-import {
-    TaskStatus,
-    TimeEntryKind,
-    TrackerStatus
-} from '@kugelblitz104/habit-tracker-data/types/types';
+import { TaskStatus, TimeEntryKind, TrackerStatus } from 'habit-tracker-data/types/types';
 
 /**
  * The golden dataset every spec renders against — one `ProfileBackup` document,

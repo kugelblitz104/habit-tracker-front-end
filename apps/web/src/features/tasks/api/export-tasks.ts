@@ -1,5 +1,5 @@
-import { TasksService } from '@kugelblitz104/habit-tracker-data/api';
-import { toLocalDateString } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { TasksService } from 'habit-tracker-data/api';
+import { toLocalDateString } from 'habit-tracker-data/lib/date-utils';
 import { downloadText, slugify } from '@/lib/download';
 
 /**

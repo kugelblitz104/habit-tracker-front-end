@@ -1,6 +1,6 @@
-import { TrackerStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import { TrackerStatus } from 'habit-tracker-data/types/types';
 import { Check, Minus, SkipForward } from 'lucide-react';
-import { useDayHabits } from '@kugelblitz104/habit-tracker-data/features/journal/hooks/use-day-record';
+import { useDayHabits } from 'habit-tracker-data/features/journal/hooks/use-day-record';
 import { DayRow, DaySection } from './day-section';
 
 type DayHabitsProps = {

@@ -1,11 +1,7 @@
-import { STATUS_ORDER } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
-import type {
-    ProjectRead,
-    TaskRead,
-    TimeEntrySummary
-} from '@kugelblitz104/habit-tracker-data/api';
-import { parseServerDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import { STATUS_ORDER } from 'habit-tracker-data/features/tasks/utils/task-labels';
+import type { ProjectRead, TaskRead, TimeEntrySummary } from 'habit-tracker-data/api';
+import { parseServerDate } from 'habit-tracker-data/lib/date-utils';
+import { TaskStatus } from 'habit-tracker-data/types/types';
 
 /**
  * Client-side project analytics — everything derives from data the project page

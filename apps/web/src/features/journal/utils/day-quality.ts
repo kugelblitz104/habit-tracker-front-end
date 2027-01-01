@@ -1,7 +1,7 @@
 import {
     DAY_QUALITY_WORDS,
     type DayQualityKey
-} from '@kugelblitz104/habit-tracker-data/features/journal/utils/day-quality';
+} from 'habit-tracker-data/features/journal/utils/day-quality';
 
 export type DayQualityGroup = {
     key: string;

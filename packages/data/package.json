@@ -1,5 +1,5 @@
 {
-  "name": "@kugelblitz104/habit-tracker-data",
+  "name": "habit-tracker-data",
   "private": true,
   "version": "0.1.0",
   "description": "Platform-neutral data layer (generated API client, query hooks, KPI maths) shared by the Habit Tracker web and mobile apps.",

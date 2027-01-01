@@ -1,18 +1,18 @@
 import { Button } from '@/components/ui/buttons/button';
 import { formFieldClass, formFieldStyle } from '@/components/ui/forms/form-field-styles';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import { TaskStatus } from 'habit-tracker-data/types/types';
 import { useQueryClient } from '@tanstack/react-query';
 import { Trash2 } from 'lucide-react';
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { toast } from 'react-toastify';
 import { markJustCreated } from '@/lib/just-created';
-import { useCreateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/create-tasks';
-import { useDeleteTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/delete-tasks';
-import { useTasks } from '@kugelblitz104/habit-tracker-data/features/tasks/api/get-tasks';
-import { taskKeys } from '@kugelblitz104/habit-tracker-data/features/tasks/api/query-keys';
-import { useUpdateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/update-tasks';
-import { sortSubtasks } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/subtasks';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+import { useCreateTask } from 'habit-tracker-data/features/tasks/api/create-tasks';
+import { useDeleteTask } from 'habit-tracker-data/features/tasks/api/delete-tasks';
+import { useTasks } from 'habit-tracker-data/features/tasks/api/get-tasks';
+import { taskKeys } from 'habit-tracker-data/features/tasks/api/query-keys';
+import { useUpdateTask } from 'habit-tracker-data/features/tasks/api/update-tasks';
+import { sortSubtasks } from 'habit-tracker-data/features/tasks/utils/subtasks';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import { SubtaskRow } from './subtask-row';
 
 type TaskDetailSubtasksProps = {

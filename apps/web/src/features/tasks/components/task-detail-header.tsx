@@ -1,12 +1,12 @@
-import { PRIORITY_LABELS } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
-import type { ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
-import { parseLocalDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
-import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
+import { PRIORITY_LABELS } from 'habit-tracker-data/features/tasks/utils/task-labels';
+import type { ProjectRead, TaskRead } from 'habit-tracker-data/api';
+import { parseLocalDate } from 'habit-tracker-data/lib/date-utils';
+import { TaskStatus } from 'habit-tracker-data/types/types';
 import { Ban, ClipboardCopy, Pencil, TriangleAlert, X } from 'lucide-react';
 import { Link } from 'react-router';
-import { getCountdown } from '@kugelblitz104/habit-tracker-data/features/countdowns/utils/countdown';
+import { getCountdown } from 'habit-tracker-data/features/countdowns/utils/countdown';
 import { attentionReasons } from '../utils/attention-reasons';
-import { formatShortDate } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
+import { formatShortDate } from 'habit-tracker-data/features/tasks/utils/task-format';
 import { PriorityMeter } from './priority-meter';
 import { StatusControl } from './status-control';
 import { projectDetailPath } from '@/lib/entity-ref';

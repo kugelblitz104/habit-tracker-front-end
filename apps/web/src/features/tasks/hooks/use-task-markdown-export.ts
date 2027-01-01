@@ -1,13 +1,13 @@
-import type { ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
+import type { ProjectRead, TaskRead } from 'habit-tracker-data/api';
 import {
     buildTaskSections,
     passesDateFilter,
     showClosedSection,
     type TaskControlsState
 } from '@/features/tasks/utils/task-controls';
-import { isClosedStatus } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-ranking';
+import { isClosedStatus } from 'habit-tracker-data/features/tasks/utils/task-ranking';
 import { downloadMarkdownFile, renderTasksMarkdown } from '@/features/tasks/utils/task-markdown';
-import { toLocalDateString } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
+import { toLocalDateString } from 'habit-tracker-data/lib/date-utils';
 import { slugify } from '@/lib/download';
 import { useCallback, useMemo } from 'react';
 

@@ -1,17 +1,17 @@
-import type { HabitRead, TrackerLite } from '@kugelblitz104/habit-tracker-data/api';
-import { getTrackersLite } from '@kugelblitz104/habit-tracker-data/features/trackers/api/get-trackers';
+import type { HabitRead, TrackerLite } from 'habit-tracker-data/api';
+import { getTrackersLite } from 'habit-tracker-data/features/trackers/api/get-trackers';
 import {
     invalidateHabitTrackers,
     trackerKeys
-} from '@kugelblitz104/habit-tracker-data/features/trackers/api/query-keys';
-import { useTrackerMutations } from '@kugelblitz104/habit-tracker-data/features/trackers/hooks/use-tracker-mutations';
-import { cycleTrackerOptimistically } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/cycle-tracker';
-import { getDisplayStatusForDate } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/tracker-utils';
-import type { DisplayStatus } from '@kugelblitz104/habit-tracker-data/types/types';
-import { getHabitKpis } from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habit-kpis';
-import { reconcileHabitKpis } from '@kugelblitz104/habit-tracker-data/features/trackers/utils/habit-kpi-cache';
-import { toLocalDateString } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
-import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
+} from 'habit-tracker-data/features/trackers/api/query-keys';
+import { useTrackerMutations } from 'habit-tracker-data/features/trackers/hooks/use-tracker-mutations';
+import { cycleTrackerOptimistically } from 'habit-tracker-data/features/trackers/utils/cycle-tracker';
+import { getDisplayStatusForDate } from 'habit-tracker-data/features/trackers/utils/tracker-utils';
+import type { DisplayStatus } from 'habit-tracker-data/types/types';
+import { getHabitKpis } from 'habit-tracker-data/features/habits/api/get-habit-kpis';
+import { reconcileHabitKpis } from 'habit-tracker-data/features/trackers/utils/habit-kpi-cache';
+import { toLocalDateString } from 'habit-tracker-data/lib/date-utils';
+import { apiErrorMessage } from 'habit-tracker-data/lib/api-error-message';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'react-toastify';
