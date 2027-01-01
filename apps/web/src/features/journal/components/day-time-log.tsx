@@ -1,11 +1,4 @@
-import { formatHumanDuration } from '@kugelblitz104/habit-tracker-data/features/time-entries/utils/format-duration';
-import { useEntryContextName } from '@kugelblitz104/habit-tracker-data/features/time-entries/hooks/use-entry-context-name';
-import { useEntryProject } from '@kugelblitz104/habit-tracker-data/features/time-entries/hooks/use-entry-project';
-import { useDayTimeEntries } from '@kugelblitz104/habit-tracker-data/features/journal/api/get-day-time-entries';
-import {
-    localClockLabel,
-    totalTimeSeconds
-} from '@kugelblitz104/habit-tracker-data/features/journal/utils/day-summary';
+import { useDayTimeLog } from '@kugelblitz104/habit-tracker-data/features/journal/hooks/use-day-record';
 import { DayRow, DaySection } from './day-section';
 
 type DayTimeLogProps = {
@@ -22,43 +15,25 @@ type DayTimeLogProps = {
  * totalled. The figure at the top carries the total.
  */
 export const DayTimeLog = ({ profileId, date }: DayTimeLogProps) => {
-    const query = useDayTimeEntries({ profileId, date });
-    const contextNameFor = useEntryContextName({ profileId, includeProjects: true });
-    const projectFor = useEntryProject({ profileId });
-
-    // The server orders most recent first; a day reads forwards.
-    const entries = [...(query.data ?? [])].sort((a, b) =>
-        a.started_at.localeCompare(b.started_at)
-    );
-    const total = totalTimeSeconds(entries);
+    const day = useDayTimeLog({ profileId, date });
 
     return (
         <DaySection
             title='Time'
-            meta={total > 0 ? formatHumanDuration(total) : null}
-            isLoading={query.isLoading}
-            isError={query.isError}
-            isBusy={query.isPlaceholderData}
+            meta={day.figure}
+            isLoading={day.isLoading}
+            isError={day.isError}
+            isBusy={day.isPlaceholderData}
             errorMessage='Failed to load the time logged on this day.'
             emptyMessage='No time was logged on this day.'
-            isEmpty={entries.length === 0}
+            isEmpty={day.rows.length === 0}
         >
-            {entries.map((entry) => (
+            {day.rows.map((row) => (
                 <DayRow
-                    key={entry.id}
-                    dotColor={projectFor(entry)?.color}
-                    // Same naming rule as the timer page's log: the entry's
-                    // own label, else whatever it was attached to.
-                    title={
-                        entry.label?.trim() ||
-                        contextNameFor(entry) ||
-                        (localClockLabel(entry.started_at) ?? 'Untitled')
-                    }
-                    trailing={
-                        entry.is_running
-                            ? 'running'
-                            : formatHumanDuration(entry.duration_seconds ?? 0)
-                    }
+                    key={row.id}
+                    dotColor={row.color}
+                    title={row.title}
+                    trailing={row.trailing}
                 />
             ))}
         </DaySection>

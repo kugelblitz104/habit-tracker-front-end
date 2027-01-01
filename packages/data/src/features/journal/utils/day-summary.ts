@@ -1,4 +1,5 @@
-import type { HabitRead, TaskRead, TimeEntryRead, TrackerRead } from '../../../api';
+import type { CountdownRead, HabitRead, TaskRead, TimeEntryRead, TrackerRead } from '../../../api';
+import { countdownOccursOn } from '../../../features/countdowns/utils/countdown';
 import { formatCompactTime } from '../../../features/tasks/utils/task-format';
 import { isAutoSkipped } from '../../../features/trackers/utils/tracker-utils';
 import { parseLocalDate, parseServerDate, toLocalDateString } from '../../../lib/date-utils';
@@ -84,3 +85,20 @@ export const habitsExpectedOn = (
  */
 export const closedOnCreationDay = (task: TaskRead, date: string): boolean =>
     !!task.closed_date && toLocalDateString(parseServerDate(task.closed_date)) === date;
+
+/**
+ * How many days before a day its trackers must be read from, so that one
+ * request covers the widest habit's range.
+ */
+export const trackerLookback = (habits: HabitRead[]): number =>
+    Math.max(0, ...habits.filter((habit) => !habit.archived).map((habit) => habit.range - 1));
+
+/** Oldest first: the server orders most recent first, but a day reads forwards. */
+export const byStartTime = (entries: TimeEntryRead[]): TimeEntryRead[] =>
+    [...entries].sort((a, b) => a.started_at.localeCompare(b.started_at));
+
+/** The countdowns that land on a day, all-day ones first and then by time. */
+export const countdownsOn = (countdowns: CountdownRead[], date: string): CountdownRead[] =>
+    countdowns
+        .filter((countdown) => countdownOccursOn(countdown.target_date, countdown.repeat, date))
+        .sort((a, b) => (a.target_time ?? '').localeCompare(b.target_time ?? ''));
