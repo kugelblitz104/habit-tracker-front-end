@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/buttons/button';
 import { X } from 'lucide-react';
 import { memo } from 'react';
 import { DAY_QUALITY_GROUPS } from '../utils/day-quality';
+import { JOURNAL_IDS } from './journal-shortcuts';
 
 type DayQualityPickerProps = {
     /** The stored word, or null for a day with no quality yet. */
@@ -57,6 +58,7 @@ export const DayQualityPicker = memo(function DayQualityPicker({
 }: DayQualityPickerProps) {
     return (
         <fieldset
+            id={JOURNAL_IDS.quality}
             disabled={disabled || busy}
             // Only the persistent reason dims. See `busy` above.
             className={`min-w-0 ${disabled ? 'opacity-50' : ''}`}

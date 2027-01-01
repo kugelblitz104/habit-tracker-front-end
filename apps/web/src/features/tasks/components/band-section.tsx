@@ -1,3 +1,4 @@
+import { BAND_LABELS } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
 import type { ProjectRead, TaskRead } from '@kugelblitz104/habit-tracker-data/api';
 import type { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import { ChevronRight } from 'lucide-react';
@@ -15,9 +16,9 @@ type BandMeta = {
 };
 
 const BAND_META: Record<ActiveBand, BandMeta> = {
-    now: { label: 'Needs attention', labelColor: 'var(--color-now-accent)' },
-    soon: { label: 'Soon', labelColor: 'var(--color-soon-label)' },
-    whenever: { label: 'Whenever', labelColor: 'var(--color-whenever-label)' }
+    now: { label: BAND_LABELS.now, labelColor: 'var(--color-now-accent)' },
+    soon: { label: BAND_LABELS.soon, labelColor: 'var(--color-soon-label)' },
+    whenever: { label: BAND_LABELS.whenever, labelColor: 'var(--color-whenever-label)' }
 };
 
 export type BandSectionProps = {

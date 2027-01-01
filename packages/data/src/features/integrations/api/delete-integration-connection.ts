@@ -1,5 +1,6 @@
 import { IntegrationsService } from '../../../api';
 import { defineMutationHook } from '../../../lib/react-query';
+import { invalidateIntegrations } from './query-keys';
 
 export const deleteIntegrationConnection = async (connectionId: number): Promise<unknown> => {
     return await IntegrationsService.deleteIntegrationConnectionIntegrationsConnectionIdDelete(
@@ -10,6 +11,6 @@ export const deleteIntegrationConnection = async (connectionId: number): Promise
 export const useDeleteIntegrationConnection = defineMutationHook(
     deleteIntegrationConnection,
     (queryClient) => {
-        queryClient.invalidateQueries({ queryKey: ['integration-connections'] });
+        invalidateIntegrations(queryClient);
     }
 );

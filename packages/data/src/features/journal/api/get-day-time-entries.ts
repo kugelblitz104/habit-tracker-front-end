@@ -4,6 +4,7 @@ import { localDayUtcBounds } from '../../../lib/date-utils';
 import { pagedList } from '../../../lib/paginate';
 import type { QueryConfig } from '../../../lib/react-query';
 import { keepPreviousData, queryOptions, useQuery } from '@tanstack/react-query';
+import { timeEntryKeys } from '../../time-entries/api/query-keys';
 
 /**
  * The time entries that **started** during one local calendar day.
@@ -45,7 +46,7 @@ export const getDayTimeEntriesQueryOptions = (
 ) => {
     const { from, to } = localDayUtcBounds(date);
     return queryOptions({
-        queryKey: ['time-entries', { profileId, startedFrom: from, startedTo: to }],
+        queryKey: timeEntryKeys.list({ profileId, startedFrom: from, startedTo: to }),
         queryFn: () => getDayTimeEntries(profileId!, date),
         enabled: !!profileId,
         placeholderData: keepPreviousData

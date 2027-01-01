@@ -2,6 +2,7 @@ import type { TrackerCreate, TrackerLite, TrackerRead, TrackerUpdate } from '../
 import { createTracker } from '../api/create-trackers';
 import { updateTracker } from '../api/update-trackers';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { trackerKeys } from '../api/query-keys';
 
 /** Project a full `TrackerRead` into the lite shape kept in component-local state. */
 export const toTrackerLite = (data: TrackerRead): TrackerLite => ({
@@ -16,7 +17,7 @@ type UseTrackerMutationsOptions = {
      *  success, with the persisted row. */
     onSuccess?: (data: TrackerRead) => void;
     /** Runs after the error is logged to the console. */
-    onError?: () => void;
+    onError?: (error: Error) => void;
 };
 
 /**
@@ -39,7 +40,7 @@ export const useTrackerMutations = (options: UseTrackerMutationsOptions = {}) =>
         mutationFn: (tracker: TrackerCreate) => createTracker(tracker),
         onSuccess: async (data) => {
             queryClient.setQueriesData<{ trackers: TrackerRead[] }>(
-                { queryKey: ['trackers', { habitId: data.habit_id }] },
+                { queryKey: trackerKeys.trackers(data.habit_id) },
                 (oldData) => {
                     if (!oldData?.trackers) return oldData;
                     // Only add if not already present
@@ -51,7 +52,7 @@ export const useTrackerMutations = (options: UseTrackerMutationsOptions = {}) =>
         },
         onError: (error) => {
             console.error('Error adding tracker:', error);
-            options.onError?.();
+            options.onError?.(error);
         }
     });
 
@@ -60,7 +61,7 @@ export const useTrackerMutations = (options: UseTrackerMutationsOptions = {}) =>
             updateTracker(id, update),
         onSuccess: async (data) => {
             queryClient.setQueriesData<{ trackers: TrackerRead[] }>(
-                { queryKey: ['trackers', { habitId: data.habit_id }] },
+                { queryKey: trackerKeys.trackers(data.habit_id) },
                 (oldData) => {
                     if (!oldData?.trackers) return oldData;
                     return {
@@ -73,7 +74,7 @@ export const useTrackerMutations = (options: UseTrackerMutationsOptions = {}) =>
         },
         onError: (error) => {
             console.error('Error updating tracker:', error);
-            options.onError?.();
+            options.onError?.(error);
         }
     });
 

@@ -48,45 +48,63 @@ describe('parseRelativeDate', () => {
 });
 
 describe('parseFlexibleDate', () => {
-    it('accepts M-D and M/D with a fallback year', () => {
-        expect(parseFlexibleDate('8-16', 2026)).toBe('2026-08-16');
-        expect(parseFlexibleDate('8/16', 2026)).toBe('2026-08-16');
+    it('accepts M-D and M/D', () => {
+        expect(parseFlexibleDate('8-25', NOW)).toBe('2026-08-25');
+        expect(parseFlexibleDate('8/25', NOW)).toBe('2026-08-25');
+    });
+
+    it('rolls a yearless date that has passed into next year', () => {
+        expect(parseFlexibleDate('1-3', new Date(2026, 11, 28))).toBe('2027-01-03');
+        expect(parseFlexibleDate('8-19', NOW)).toBe('2027-08-19');
+    });
+
+    it('keeps a yearless date matching today as today', () => {
+        expect(parseFlexibleDate('8-20', NOW)).toBe('2026-08-20');
+    });
+
+    it('resolves a yearless leap day to the next leap year', () => {
+        expect(parseFlexibleDate('2-29', NOW)).toBe('2028-02-29');
+    });
+
+    it('keeps an explicit year, even in the past', () => {
+        expect(parseFlexibleDate('1-3-2026', NOW)).toBe('2026-01-03');
+        expect(parseFlexibleDate('2-29-2026', NOW)).toBeNull();
     });
 
     it('maps a two-digit year to 2000+YY', () => {
-        expect(parseFlexibleDate('8-16-27', 2026)).toBe('2027-08-16');
+        expect(parseFlexibleDate('8-16-27', NOW)).toBe('2027-08-16');
     });
 
     it('accepts an explicit four-digit year', () => {
-        expect(parseFlexibleDate('12-25-2026', 2020)).toBe('2026-12-25');
+        expect(parseFlexibleDate('12-25-2026', NOW)).toBe('2026-12-25');
     });
 
     it('rejects an impossible day of month', () => {
-        expect(parseFlexibleDate('2-30', 2026)).toBeNull();
-        expect(parseFlexibleDate('4-31', 2026)).toBeNull();
+        expect(parseFlexibleDate('2-30', NOW)).toBeNull();
+        expect(parseFlexibleDate('4-31', NOW)).toBeNull();
     });
 
     it('rejects an out-of-range month or day', () => {
-        expect(parseFlexibleDate('13-1', 2026)).toBeNull();
-        expect(parseFlexibleDate('1-0', 2026)).toBeNull();
+        expect(parseFlexibleDate('13-1', NOW)).toBeNull();
+        expect(parseFlexibleDate('1-0', NOW)).toBeNull();
     });
 
     it('rejects malformed shapes', () => {
-        expect(parseFlexibleDate('8', 2026)).toBeNull();
-        expect(parseFlexibleDate('1-2-3-4', 2026)).toBeNull();
-        expect(parseFlexibleDate('8-', 2026)).toBeNull();
-        expect(parseFlexibleDate('a-b', 2026)).toBeNull();
+        expect(parseFlexibleDate('8', NOW)).toBeNull();
+        expect(parseFlexibleDate('1-2-3-4', NOW)).toBeNull();
+        expect(parseFlexibleDate('8-', NOW)).toBeNull();
+        expect(parseFlexibleDate('a-b', NOW)).toBeNull();
     });
 });
 
 describe('parseDateToken', () => {
     it('tries the relative form first, then the numeric one', () => {
         expect(parseDateToken('tom', NOW)).toBe('2026-08-21');
-        expect(parseDateToken('8-16', NOW)).toBe('2026-08-16');
+        expect(parseDateToken('8-25', NOW)).toBe('2026-08-25');
     });
 
-    it('defaults a yearless numeric date to the year of `now`', () => {
-        expect(parseDateToken('1-2', NOW)).toBe('2026-01-02');
+    it('resolves a yearless numeric date to its next occurrence', () => {
+        expect(parseDateToken('1-2', NOW)).toBe('2027-01-02');
     });
 
     it('returns null when neither form matches', () => {

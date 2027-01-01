@@ -8,9 +8,9 @@ import { useState } from 'react';
 import { toast } from 'react-toastify';
 import { useCreateTimeEntry } from '@kugelblitz104/habit-tracker-data/features/time-entries/api/create-time-entries';
 import { fromLocalInput } from './editable-time-log';
+import { useEntryTarget } from '../hooks/use-entry-target';
+import { EntryTargetSelect, EntryTargetToggle } from './entry-target-field';
 import { LabelInput } from './label-input';
-import { ProjectSelect } from './project-select';
-import { TaskSelect } from './task-select';
 
 type ManualEntryFormProps = {
     isOpen: boolean;
@@ -30,7 +30,7 @@ const inputStyle: CSSProperties = { ...formFieldStyle, colorScheme: 'dark' };
 /**
  * "Add entry" modal for logging an already-completed time entry with an
  * explicit start and end (as opposed to TimerPanel's live start/stop flow).
- * Reuses TaskSelect/ProjectSelect the same way TimerPanel does — the target
+ * Picks its target the same way TimerPanel does — the target
  * is optional (leave the select on its placeholder for an untethered entry)
  * — and the same datetime-local <-> ISO conversion EntryEditor uses for its
  * start/end fields, so the round-trip stays consistent across the log.
@@ -38,17 +38,13 @@ const inputStyle: CSSProperties = { ...formFieldStyle, colorScheme: 'dark' };
 export const ManualEntryForm = ({ isOpen, onClose, profileId }: ManualEntryFormProps) => {
     const createTimeEntry = useCreateTimeEntry();
 
-    const [targetType, setTargetType] = useState<'task' | 'project'>('task');
-    const [taskId, setTaskId] = useState<number | null>(null);
-    const [projectId, setProjectId] = useState<number | null>(null);
+    const target = useEntryTarget();
     const [label, setLabel] = useState('');
     const [start, setStart] = useState(() => nowLocalInput(-30));
     const [end, setEnd] = useState(() => nowLocalInput(0));
 
     const reset = () => {
-        setTargetType('task');
-        setTaskId(null);
-        setProjectId(null);
+        target.reset();
         setLabel('');
         setStart(nowLocalInput(-30));
         setEnd(nowLocalInput(0));
@@ -73,8 +69,7 @@ export const ManualEntryForm = ({ isOpen, onClose, profileId }: ManualEntryFormP
                 profile_id: profileId,
                 kind: TimeEntryKind.STOPWATCH,
                 label: label.trim() || null,
-                task_id: targetType === 'task' ? taskId : null,
-                project_id: targetType === 'project' ? projectId : null,
+                ...target.payload,
                 started_at: startIso,
                 ended_at: endIso
             },
@@ -99,55 +94,15 @@ export const ManualEntryForm = ({ isOpen, onClose, profileId }: ManualEntryFormP
             <div className='flex flex-col gap-3'>
                 <div>
                     <span className={fieldLabelClass}>Attach to</span>
-                    <div
-                        className='inline-flex items-center gap-1 rounded-chip border p-0.5'
-                        style={{ borderColor: 'var(--surface-input-border)' }}
-                    >
-                        {[
-                            { type: 'task' as const, label: 'Task' },
-                            { type: 'project' as const, label: 'Project' }
-                        ].map((option) => {
-                            const selected = targetType === option.type;
-                            return (
-                                <button
-                                    key={option.type}
-                                    type='button'
-                                    onClick={() => setTargetType(option.type)}
-                                    aria-pressed={selected}
-                                    className='min-h-[24px] rounded-chip px-3 py-1 font-mono text-label uppercase tracking-[0.08em] transition-colors pointer-coarse:min-h-[44px]'
-                                    style={{
-                                        backgroundColor: selected
-                                            ? 'rgba(255,255,255,.06)'
-                                            : 'transparent',
-                                        color: selected
-                                            ? 'var(--color-now-accent)'
-                                            : 'var(--color-text-muted)'
-                                    }}
-                                >
-                                    {option.label}
-                                </button>
-                            );
-                        })}
-                    </div>
+                    <EntryTargetToggle target={target} />
                 </div>
 
-                {targetType === 'task' ? (
-                    <TaskSelect
-                        profileId={profileId}
-                        value={taskId}
-                        onChange={setTaskId}
-                        disabled={createTimeEntry.isPending}
-                        id='manual-entry-task'
-                    />
-                ) : (
-                    <ProjectSelect
-                        profileId={profileId}
-                        value={projectId}
-                        onChange={setProjectId}
-                        disabled={createTimeEntry.isPending}
-                        id='manual-entry-project'
-                    />
-                )}
+                <EntryTargetSelect
+                    target={target}
+                    profileId={profileId}
+                    disabled={createTimeEntry.isPending}
+                    idPrefix='manual-entry'
+                />
 
                 <LabelInput
                     profileId={profileId}

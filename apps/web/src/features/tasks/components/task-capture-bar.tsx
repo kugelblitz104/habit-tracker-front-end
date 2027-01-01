@@ -1,3 +1,4 @@
+import { PRIORITY_LABELS } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-labels';
 import { matchByName } from '@kugelblitz104/habit-tracker-data/lib/match-by-name';
 import { TaskStatus } from '@kugelblitz104/habit-tracker-data/types/types';
 import type { ProjectRead, TaskCreate } from '@kugelblitz104/habit-tracker-data/api';
@@ -8,6 +9,7 @@ import {
     type TokenPill
 } from '@/components/ui/forms/capture-tokens';
 import { formatShortDate } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { parseLocalDate } from '@kugelblitz104/habit-tracker-data/lib/date-utils';
 import { Plus } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
@@ -19,7 +21,6 @@ import {
     parseTaskInput,
     type TaskTokenType
 } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/parse-task-input';
-import { PRIORITY_LABELS } from '../utils/priority-config';
 import { HighlightedInput } from '@/components/ui/forms/highlighted-input';
 import { TASK_TOKEN_COLORS } from './task-token-colors';
 import { ProjectAutocomplete } from './project-autocomplete';
@@ -279,7 +280,8 @@ export const TaskCaptureBar = ({
                 toast.success('Task created');
                 setValue('');
             },
-            onError: () => toast.error('Failed to add task. Please try again.')
+            onError: (error) =>
+                toast.error(apiErrorMessage(error, 'Failed to add task. Please try again.'))
         });
     };
 

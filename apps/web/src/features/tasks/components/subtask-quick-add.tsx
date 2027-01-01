@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import { toast } from 'react-toastify';
 import { markJustCreated } from '@/lib/just-created';
 import { useCreateTask } from '@kugelblitz104/habit-tracker-data/features/tasks/api/create-tasks';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import type { MenuPoint } from './task-context-menu/index';
 
 type SubtaskQuickAddProps = {
@@ -67,7 +68,8 @@ export const SubtaskQuickAdd = ({ profileId, parentId, point, onClose }: Subtask
                     setTitle('');
                     setAddedCount((n) => n + 1);
                 },
-                onError: () => toast.error('Failed to add subtask. Please try again.')
+                onError: (error) =>
+                    toast.error(apiErrorMessage(error, 'Failed to add subtask. Please try again.'))
             }
         );
     };

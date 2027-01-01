@@ -12,7 +12,10 @@ import { useNoteDialog } from '@kugelblitz104/habit-tracker-data/features/habits
 import { getHabitKpis } from '@kugelblitz104/habit-tracker-data/features/habits/api/get-habit-kpis';
 import type { HabitRowData } from '@kugelblitz104/habit-tracker-data/features/habits/utils/habit-row-data';
 import { streakMap } from '@kugelblitz104/habit-tracker-data/features/habits/utils/habit-row-data';
-import { invalidateHabitTrackers } from '@kugelblitz104/habit-tracker-data/features/trackers/api/query-keys';
+import {
+    invalidateHabitTrackers,
+    trackerKeys
+} from '@kugelblitz104/habit-tracker-data/features/trackers/api/query-keys';
 import { useTrackerMutations } from '@kugelblitz104/habit-tracker-data/features/trackers/hooks/use-tracker-mutations';
 import {
     cycleTrackerOptimistically,
@@ -28,6 +31,7 @@ import { Fragment, useCallback, useMemo, useRef } from 'react';
 import { HabitListElement } from './habit-list-element';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { getTracker } from '@kugelblitz104/habit-tracker-data/features/trackers/api/get-trackers';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import { toast } from 'react-toastify';
 
 export type HabitListProps = {
@@ -88,7 +92,7 @@ export const HabitList = ({
     const noteDialog = useNoteDialog<number>();
 
     const selectedTrackerQuery = useQuery({
-        queryKey: ['tracker', noteDialog.trackerId],
+        queryKey: trackerKeys.detail(noteDialog.trackerId),
         queryFn: () => getTracker(noteDialog.trackerId!),
         enabled: !!noteDialog.trackerId && noteDialog.isOpen,
         staleTime: 0
@@ -100,7 +104,8 @@ export const HabitList = ({
     const { trackerCreate: noteTrackerCreate, trackerUpdate: noteTrackerUpdate } =
         useTrackerMutations({
             onSuccess: (data) => invalidateHabitTrackers(queryClient, data.habit_id),
-            onError: () => toast.error('Failed to save note. Please try again.')
+            onError: (error) =>
+                toast.error(apiErrorMessage(error, 'Failed to save note. Please try again.'))
         });
 
     // Cells with a write in flight, keyed by habit and date. One mutation pair
@@ -121,7 +126,8 @@ export const HabitList = ({
             invalidateHabitTrackers(queryClient, data.habit_id);
             void reconcileHabitKpis(queryClient, data.habit_id, getHabitKpis);
         },
-        onError: () => toast.error('Failed to update habit. Please try again.')
+        onError: (error) =>
+            toast.error(apiErrorMessage(error, 'Failed to update habit. Please try again.'))
     });
 
     const handleToggle = useCallback(
@@ -178,7 +184,7 @@ export const HabitList = ({
 
     if (!habits || habits.length === 0) {
         return (
-            <div className='rounded-card border border-dashed border-[var(--habit-container-border)] px-5 py-10 text-center font-mono text-body text-[#8ba3b5]'>
+            <div className='rounded-card border border-dashed border-[var(--habit-container-border)] px-5 py-10 text-center font-mono text-body text-habit-text'>
                 No habits found.
             </div>
         );
@@ -233,7 +239,7 @@ export const HabitList = ({
                 />
             </div>
             {showAllDone ? (
-                <div className='rounded-card border border-dashed border-[var(--habit-container-border)] px-5 py-10 text-center font-mono text-body text-[#8ba3b5]'>
+                <div className='rounded-card border border-dashed border-[var(--habit-container-border)] px-5 py-10 text-center font-mono text-body text-habit-text'>
                     Everything done for today! 🎉
                 </div>
             ) : (
@@ -265,7 +271,7 @@ export const HabitList = ({
                                             className={`w-9 py-3 text-center font-mono text-label ${
                                                 i === 0
                                                     ? 'text-[var(--color-habit-accent)]'
-                                                    : 'text-[#5f7688]'
+                                                    : 'text-habit-text-faint'
                                             }`}
                                         >
                                             {date_formatter.format(
@@ -328,7 +334,7 @@ export const HabitList = ({
                     </div>
                 </div>
             )}
-            <div className='font-mono text-label text-[#5f7688]'>
+            <div className='font-mono text-label text-habit-text-faint'>
                 <span className='pointer-coarse:hidden'>Right click</span>
                 <span className='hidden pointer-coarse:inline'>Long press</span> to add or edit
                 notes

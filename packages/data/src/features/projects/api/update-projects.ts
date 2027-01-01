@@ -1,6 +1,7 @@
 import type { ProjectRead, ProjectUpdate } from '../../../api';
 import { ProjectsService } from '../../../api';
 import { defineMutationHook } from '../../../lib/react-query';
+import { projectKeys } from './query-keys';
 
 export type UpdateProjectInput = {
     projectId: number;
@@ -16,9 +17,9 @@ export const updateProject = async ({
 
 export const useUpdateProject = defineMutationHook(updateProject, (queryClient, data) => {
     queryClient.invalidateQueries({
-        queryKey: ['projects', { profileId: data.profile_id }]
+        queryKey: projectKeys.forProfile(data.profile_id)
     });
     queryClient.invalidateQueries({
-        queryKey: ['project', { projectId: data.id }]
+        queryKey: projectKeys.detail(data.id)
     });
 });

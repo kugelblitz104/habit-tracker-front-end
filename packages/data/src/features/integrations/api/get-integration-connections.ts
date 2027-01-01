@@ -3,6 +3,7 @@ import { IntegrationsService } from '../../../api';
 import type { QueryConfig } from '../../../lib/react-query';
 import { pagedList } from '../../../lib/paginate';
 import { queryOptions, useQuery } from '@tanstack/react-query';
+import { integrationKeys } from './query-keys';
 
 export const getIntegrationConnections = async (
     profileId: number
@@ -23,7 +24,7 @@ export const getIntegrationConnections = async (
 
 export const getIntegrationConnectionsQueryOptions = (profileId: number | null | undefined) => {
     return queryOptions({
-        queryKey: ['integration-connections', { profileId }],
+        queryKey: integrationKeys.list(profileId),
         queryFn: () => getIntegrationConnections(profileId!),
         enabled: !!profileId
     });

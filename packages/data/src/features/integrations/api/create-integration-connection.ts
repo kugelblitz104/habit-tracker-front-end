@@ -1,6 +1,7 @@
 import type { IntegrationConnectionCreate, IntegrationConnectionRead } from '../../../api';
 import { IntegrationsService } from '../../../api';
 import { defineMutationHook } from '../../../lib/react-query';
+import { invalidateIntegrations } from './query-keys';
 
 export const createIntegrationConnection = async (
     connection: IntegrationConnectionCreate
@@ -11,6 +12,6 @@ export const createIntegrationConnection = async (
 export const useCreateIntegrationConnection = defineMutationHook(
     createIntegrationConnection,
     (queryClient) => {
-        queryClient.invalidateQueries({ queryKey: ['integration-connections'] });
+        invalidateIntegrations(queryClient);
     }
 );

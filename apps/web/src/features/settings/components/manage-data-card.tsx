@@ -54,7 +54,7 @@ export const ManageDataCard = () => {
             await exportHabits(false, activeProfile.id);
             toast.success('Habits exported successfully');
         } catch (error) {
-            toast.error(`Failed to export habits: ${error}`);
+            toast.error(apiErrorMessage(error, 'Failed to export habits'));
         } finally {
             setIsExporting(false);
         }
@@ -114,7 +114,7 @@ export const ManageDataCard = () => {
                 });
             }
         } catch (error) {
-            toast.error(`Failed to import habits: ${error}`);
+            toast.error(apiErrorMessage(error, 'Failed to import habits'));
         } finally {
             setIsImporting(false);
             // Reset file input
@@ -145,7 +145,7 @@ export const ManageDataCard = () => {
                 </Button>
             </div>
             <div className='mt-4'>
-                <div className='mb-2 text-meta' style={{ color: '#9a8f81' }}>
+                <div className='mb-2 text-meta text-settings-hint'>
                     Export tasks &mdash; download this profile&apos;s tasks as a Markdown checklist
                 </div>
                 <Button
@@ -158,7 +158,7 @@ export const ManageDataCard = () => {
                 </Button>
             </div>
             <div className='mt-5'>
-                <div className='mb-1 text-meta' style={{ color: '#9a8f81' }}>
+                <div className='mb-1 text-meta text-settings-hint'>
                     Export by type (JSON) &mdash; one entity of this profile at a time
                 </div>
                 <div className='mb-2.5 text-label' style={{ color: '#7d7369' }}>

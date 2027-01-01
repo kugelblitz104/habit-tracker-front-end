@@ -3,6 +3,7 @@ import { CalendarConnectionsService } from '../../../api';
 import type { QueryConfig } from '../../../lib/react-query';
 import { pagedList } from '../../../lib/paginate';
 import { queryOptions, useQuery } from '@tanstack/react-query';
+import { calendarKeys } from './query-keys';
 
 export const getCalendarConnections = async (
     profileId: number
@@ -20,7 +21,7 @@ export const getCalendarConnections = async (
 
 export const getCalendarConnectionsQueryOptions = (profileId: number | null | undefined) => {
     return queryOptions({
-        queryKey: ['calendar-connections', { profileId }],
+        queryKey: calendarKeys.connections(profileId),
         queryFn: () => getCalendarConnections(profileId!),
         enabled: !!profileId
     });

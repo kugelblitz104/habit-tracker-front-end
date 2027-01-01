@@ -3,6 +3,7 @@ import { ProjectsService } from '../../../api';
 import type { QueryConfig } from '../../../lib/react-query';
 import { pagedList } from '../../../lib/paginate';
 import { queryOptions, useQuery } from '@tanstack/react-query';
+import { projectKeys } from './query-keys';
 
 /**
  * Fetch a profile's projects, all of them.
@@ -34,7 +35,7 @@ export const getProjectsQueryOptions = (
     includeArchived = false
 ) => {
     return queryOptions({
-        queryKey: ['projects', { profileId, includeArchived }],
+        queryKey: projectKeys.list(profileId, includeArchived),
         queryFn: () => getProjects(profileId!, includeArchived),
         enabled: !!profileId
     });
@@ -57,7 +58,7 @@ export const getProjectBySlugQueryOptions = (
     profileId: number | null | undefined
 ) => {
     return queryOptions({
-        queryKey: ['project-by-slug', { slug, profileId }],
+        queryKey: projectKeys.bySlug(slug, profileId),
         queryFn: () => getProjectBySlug(slug!, profileId!),
         enabled: !!slug && !!profileId
     });
@@ -65,7 +66,7 @@ export const getProjectBySlugQueryOptions = (
 
 export const getProjectQueryOptions = (projectId: number | null | undefined) => {
     return queryOptions({
-        queryKey: ['project', { projectId }],
+        queryKey: projectKeys.detail(projectId),
         queryFn: () => getProject(projectId!),
         enabled: !!projectId
     });

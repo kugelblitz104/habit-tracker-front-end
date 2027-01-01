@@ -8,6 +8,7 @@ import { ChevronRight } from 'lucide-react';
 import { toast } from 'react-toastify';
 import { passesDateFilter, type TaskControlsState } from '../utils/task-controls';
 import { formatShortDate } from '@kugelblitz104/habit-tracker-data/features/tasks/utils/task-format';
+import { apiErrorMessage } from '@kugelblitz104/habit-tracker-data/lib/api-error-message';
 import type { SluggedEntity } from '@/lib/entity-ref';
 import { StatusControl } from './status-control';
 
@@ -71,7 +72,10 @@ export const CompletedSection = ({
     const handleStatusChange = (taskId: number, status: TaskStatus) => {
         updateTask.mutate(
             { taskId, data: { status } },
-            { onError: () => toast.error('Failed to update task. Please try again.') }
+            {
+                onError: (error) =>
+                    toast.error(apiErrorMessage(error, 'Failed to update task. Please try again.'))
+            }
         );
     };
 

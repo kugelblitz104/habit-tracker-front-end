@@ -90,12 +90,17 @@ export const validationPatterns = {
             message: 'Notes must be less than 1000 characters'
         }
     },
+    // The API enforces the same rules (`validate_new_password`).
     password: {
         validate: {
             hasCapital: (value: string) => /[A-Z]/.test(value) || 'Must have uppercase',
             hasLower: (value: string) => /[a-z]/.test(value) || 'Must have lowercase',
             hasNumber: (value: string) => /\d/.test(value) || 'Must have a number',
-            minLength: (value: string) => value.length >= 8 || 'Must be at least 8 characters'
+            minLength: (value: string) => value.length >= 8 || 'Must be at least 8 characters',
+            // Counted in bytes, because that is how bcrypt limits it.
+            maxLength: (value: string) =>
+                new TextEncoder().encode(value).length <= 72 ||
+                'Too long: use at most 72 characters, or fewer with accents or emoji'
         }
     }
 };

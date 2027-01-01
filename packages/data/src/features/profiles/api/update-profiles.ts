@@ -1,6 +1,7 @@
 import type { ProfileRead, ProfileUpdate } from '../../../api';
 import { ProfilesService } from '../../../api';
 import { defineMutationHook } from '../../../lib/react-query';
+import { invalidateProfiles, profileKeys } from './query-keys';
 
 export type UpdateProfileInput = {
     profileId: number;
@@ -15,8 +16,8 @@ export const updateProfile = async ({
 };
 
 export const useUpdateProfile = defineMutationHook(updateProfile, (queryClient, data) => {
-    queryClient.invalidateQueries({ queryKey: ['profiles'] });
+    invalidateProfiles(queryClient);
     queryClient.invalidateQueries({
-        queryKey: ['profile', { profileId: data.id }]
+        queryKey: profileKeys.detail(data.id)
     });
 });
