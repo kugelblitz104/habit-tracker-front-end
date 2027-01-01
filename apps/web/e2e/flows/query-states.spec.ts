@@ -1,6 +1,6 @@
 import type { Page, Route } from '@playwright/test';
 
-import { DEFAULT_SKELETON_ROWS } from '@/features/tasks/utils/remembered-task-count';
+import { DEFAULT_SKELETON_ROWS } from '@/lib/remembered-count';
 
 import { GOLDEN } from '../fixtures/golden-profile';
 import { expect, gotoAppRoute, taskRowTitle, test } from '../fixtures/test';
