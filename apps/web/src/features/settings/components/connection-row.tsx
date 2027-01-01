@@ -113,7 +113,7 @@ export const ConnectionsSubtitle = ({
     profileName: string;
     children: ReactNode;
 }) => (
-    <div className='mb-2.5 text-meta' style={{ color: '#9a8f81' }}>
+    <div className='mb-2.5 text-meta text-settings-hint'>
         {children} · for{' '}
         <span className='font-semibold text-text-secondary-soft'>{profileName}</span>
     </div>

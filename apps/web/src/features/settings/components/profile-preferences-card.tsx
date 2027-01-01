@@ -159,9 +159,7 @@ export const ProfilePreferencesCard = ({
                     style={index > 0 ? { borderColor: 'rgba(255,255,255,.06)' } : undefined}
                 >
                     <div>
-                        <div className='text-lead font-medium' style={{ color: '#f0e7db' }}>
-                            {row.title}
-                        </div>
+                        <div className='text-lead font-medium text-settings-title'>{row.title}</div>
                         <div className='mt-0.5 text-meta text-text-muted'>{row.description}</div>
                     </div>
                     <EmberToggle
@@ -178,9 +176,7 @@ export const ProfilePreferencesCard = ({
                 style={{ borderColor: 'rgba(255,255,255,.06)' }}
             >
                 <div>
-                    <div className='text-lead font-medium' style={{ color: '#f0e7db' }}>
-                        Default landing
-                    </div>
+                    <div className='text-lead font-medium text-settings-title'>Default landing</div>
                     <div className='mt-0.5 text-meta text-text-muted'>Where this profile opens</div>
                 </div>
                 <Menu as='div' className='relative'>

@@ -37,14 +37,18 @@ export const WeekdayChart = ({ rates, weekStartMonday = true }: WeekdayChartProp
                                     height: `${Math.round(rate * 100)}%`,
                                     minHeight: rate > 0 ? 3 : 0,
                                     background: isStrong
-                                        ? 'var(--habit-detail-accent, #6f9dc0)'
-                                        : 'var(--habit-detail-accent-soft, #3f5a6b)'
+                                        ? 'var(--habit-detail-accent)'
+                                        : 'var(--habit-detail-accent-soft)'
                                 }}
                                 title={`${Math.round(rate * 100)}%`}
                             />
                             <span
                                 className='font-mono text-label'
-                                style={{ color: isStrong ? '#8ba3b5' : '#5f7688' }}
+                                style={{
+                                    color: isStrong
+                                        ? 'var(--color-habit-text)'
+                                        : 'var(--color-habit-text-faint)'
+                                }}
                             >
                                 {col.label}
                             </span>

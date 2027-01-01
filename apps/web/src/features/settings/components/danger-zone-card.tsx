@@ -144,7 +144,7 @@ export const DangerZoneCard = () => {
     return (
         <SettingsCard
             label='Danger zone'
-            labelColor='#d1889a'
+            labelColor='var(--color-danger)'
             labelGapClass='mb-3.5'
             style={{
                 backgroundColor: 'rgba(209,90,110,.05)',
@@ -152,7 +152,7 @@ export const DangerZoneCard = () => {
             }}
         >
             <div>
-                <div className={scopeLabelClass} style={{ color: '#c98a98' }}>
+                <div className={scopeLabelClass} style={{ color: 'var(--color-danger-label)' }}>
                     This profile{activeProfile ? ` — ${activeProfile.name}` : ''}
                 </div>
                 <div className='flex flex-wrap gap-2.5'>
@@ -178,7 +178,7 @@ export const DangerZoneCard = () => {
             </div>
 
             <div className='mt-5 border-t pt-4' style={{ borderColor: 'rgba(209,90,110,.2)' }}>
-                <div className={scopeLabelClass} style={{ color: '#c98a98' }}>
+                <div className={scopeLabelClass} style={{ color: 'var(--color-danger-label)' }}>
                     Account
                 </div>
                 <button

@@ -152,6 +152,14 @@
     --color-text-muted: #a69c8f;
     --color-text-faint: #8c8377;
 
+    /* Settings cards: a row's title, its help text, and the section label */
+    --color-settings-title: #f0e7db;
+    --color-settings-hint: #9a8f81;
+    --color-settings-section: #a5988a;
+
+    /* Today's schedule: event times and places */
+    --color-schedule-text: #8a8177;
+
     /* Now band */
     --color-now-accent: #ff8a45;
     --color-now-meter: #ff5a36;
@@ -181,6 +189,12 @@
     /* Habits (cool) */
     --color-habit-accent: #7fa8c9;
     --color-habit-label: #8ab0cd;
+    --color-habit-text: #8ba3b5;
+    --color-habit-text-dim: #7f93a5;
+    --color-habit-text-faint: #5f7688;
+    --color-habit-separator: #3a4a56;
+    --color-habit-cell: #191d22;
+    --color-habit-cell-border: #2a3138;
 
     /* Azure DevOps link */
     --color-azure: #4a90d9;
@@ -193,6 +207,7 @@
     /* Controls */
     --color-danger: #d1889a;
     --color-danger-solid: #c2566a;
+    --color-danger-label: #c98a98;
 
     /* Radii */
     --radius-card: 14px;
@@ -292,6 +307,14 @@
     --habit-skipped: #6f8494;
     --habit-auto-fill: rgba(127, 168, 201, 0.16);
     --habit-auto-border: rgba(127, 168, 201, 0.4);
+
+    /* ---- Habit detail accent. The detail view overrides these when the
+            habit's own color is the accent. ---- */
+    --habit-detail-accent: #6f9dc0;
+    --habit-detail-accent-bright: #8fc0e0;
+    --habit-detail-accent-soft: #3f5a6b;
+    --habit-detail-accent-ring: #7fa8c9;
+    --habit-detail-accent-ring-dim: #5f8aa8;
 
     /* ---- Azure DevOps link surface ---- */
     --azure-bg: rgba(74, 144, 217, 0.1);

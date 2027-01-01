@@ -74,9 +74,7 @@ export const ConnectionForm = ({
         >
             <div className='grid grid-cols-1 gap-3 md:grid-cols-2'>
                 <label>
-                    <span className='mb-1.5 block text-meta' style={{ color: '#9a8f81' }}>
-                        Name
-                    </span>
+                    <span className='mb-1.5 block text-meta text-settings-hint'>Name</span>
                     <input
                         type='text'
                         value={values.name}
@@ -91,7 +89,7 @@ export const ConnectionForm = ({
                     )}
                 </label>
                 <label>
-                    <span className='mb-1.5 block text-meta' style={{ color: '#9a8f81' }}>
+                    <span className='mb-1.5 block text-meta text-settings-hint'>
                         Provider (optional)
                     </span>
                     <input
@@ -104,9 +102,7 @@ export const ConnectionForm = ({
                     />
                 </label>
                 <label className='md:col-span-2'>
-                    <span className='mb-1.5 block text-meta' style={{ color: '#9a8f81' }}>
-                        ICS URL
-                    </span>
+                    <span className='mb-1.5 block text-meta text-settings-hint'>ICS URL</span>
                     <input
                         type='text'
                         value={values.url}

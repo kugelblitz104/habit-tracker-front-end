@@ -52,7 +52,7 @@ const cellStyle = (status: DisplayStatus, isToday: boolean, isFuture: boolean): 
         switch (status) {
             case DisplayStatus.COMPLETED:
                 style = {
-                    background: 'var(--habit-detail-accent, #6f9dc0)',
+                    background: 'var(--habit-detail-accent)',
                     color: '#0f1418',
                     fontWeight: 600
                 };
@@ -71,12 +71,16 @@ const cellStyle = (status: DisplayStatus, isToday: boolean, isFuture: boolean): 
                     background:
                         'repeating-linear-gradient(45deg, rgba(120,168,205,.10) 0, rgba(120,168,205,.10) 2px, transparent 2px, transparent 5px), #20242a',
                     border: '1px dashed rgba(120,168,205,.5)',
-                    color: '#8ba3b5'
+                    color: 'var(--color-habit-text)'
                 };
                 break;
             case DisplayStatus.NOT_COMPLETED:
             default:
-                style = { background: '#191d22', border: '1px solid #2a3138', color: '#565c63' };
+                style = {
+                    background: 'var(--color-habit-cell)',
+                    border: '1px solid var(--color-habit-cell-border)',
+                    color: '#565c63'
+                };
                 break;
         }
     }
@@ -84,12 +88,12 @@ const cellStyle = (status: DisplayStatus, isToday: boolean, isFuture: boolean): 
     if (isToday) {
         style = {
             ...style,
-            border: '2px solid var(--habit-detail-accent-bright, #8fc0e0)',
+            border: '2px solid var(--habit-detail-accent-bright)',
             // Give an otherwise-empty "today" cell a subtle highlight fill.
             ...(status === DisplayStatus.NOT_COMPLETED && !isFuture
                 ? {
                       background:
-                          'color-mix(in srgb, var(--habit-detail-accent-bright, #8fc0e0) 12%, transparent)',
+                          'color-mix(in srgb, var(--habit-detail-accent-bright) 12%, transparent)',
                       color: '#d7e6f2',
                       fontWeight: 700
                   }
@@ -150,17 +154,14 @@ const DayCell = ({
                 matches the completed chips around it. The dashboard call site keeps
                 passing habit.color to match ITS surroundings. */}
             {tracker?.has_note && (
-                <NotePip
-                    className='absolute -top-1 -right-1'
-                    color='var(--habit-detail-accent, #6f9dc0)'
-                />
+                <NotePip className='absolute -top-1 -right-1' color='var(--habit-detail-accent)' />
             )}
         </div>
     );
 };
 
 const LegendSwatch = ({ label, style }: { label: string; style: CSSProperties }) => (
-    <span className='inline-flex items-center gap-[6px] text-label text-[#8ba3b5]'>
+    <span className='inline-flex items-center gap-[6px] text-label text-habit-text'>
         <span className='h-[11px] w-[11px] rounded-[3px]' style={style} />
         {label}
     </span>
@@ -269,7 +270,7 @@ export const CalendarBoard = ({
     };
 
     if (!habit) {
-        return <DetailPanel className='text-[#8ba3b5]'>No habit selected</DetailPanel>;
+        return <DetailPanel className='text-habit-text'>No habit selected</DetailPanel>;
     }
 
     const isToday = (date: Date) => date.getTime() === today.getTime();
@@ -278,7 +279,7 @@ export const CalendarBoard = ({
     const pagerBtn = (enabled: boolean) =>
         `inline-flex h-6 w-6 items-center justify-center rounded-[6px] border text-body transition-colors ${
             enabled
-                ? 'border-[rgba(120,168,205,.2)] text-[#8ba3b5] hover:bg-[var(--habit-container-bg)]'
+                ? 'border-[rgba(120,168,205,.2)] text-habit-text hover:bg-[var(--habit-container-bg)]'
                 : 'border-[rgba(120,168,205,.12)] text-[#4a5966] cursor-not-allowed'
         }`;
 
@@ -311,7 +312,10 @@ export const CalendarBoard = ({
             <div className='mb-[6px] grid grid-cols-7 gap-[6px]'>
                 {(weekStartMonday ? WEEKDAY_HEADERS_MONDAY : WEEKDAY_HEADERS_SUNDAY).map(
                     (label, i) => (
-                        <span key={i} className='text-center font-mono text-label text-[#5f7688]'>
+                        <span
+                            key={i}
+                            className='text-center font-mono text-label text-habit-text-faint'
+                        >
                             {label}
                         </span>
                     )
@@ -339,7 +343,7 @@ export const CalendarBoard = ({
             <div className='mt-[14px] flex flex-wrap gap-3'>
                 <LegendSwatch
                     label='Completed'
-                    style={{ background: 'var(--habit-detail-accent, #6f9dc0)' }}
+                    style={{ background: 'var(--habit-detail-accent)' }}
                 />
                 <LegendSwatch
                     label='Auto-kept'
@@ -358,10 +362,13 @@ export const CalendarBoard = ({
                 />
                 <LegendSwatch
                     label='Missed'
-                    style={{ background: '#191d22', border: '1px solid #2a3138' }}
+                    style={{
+                        background: 'var(--color-habit-cell)',
+                        border: '1px solid var(--color-habit-cell-border)'
+                    }}
                 />
             </div>
-            <div className='mt-[10px] font-mono text-label text-[#5f7688]'>
+            <div className='mt-[10px] font-mono text-label text-habit-text-faint'>
                 Tap any day to set or backdate its status
             </div>
 
